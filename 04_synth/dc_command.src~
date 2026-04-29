@@ -1,0 +1,52 @@
+#==================== SET SVF ====================
+set_svf ./../report/Booth_Multiplier.svf
+
+#==================== SET DIRECTORY ====================
+set search_path "./../lib"
+set target_library "NangateOpenCellLibrary_typical.db"
+set link_library "* $target_library"
+
+#==================== ANALYSE DESIGN ===================
+analyze -format sverilog "./../../02_rtl/FA.sv"
+analyze -format sverilog "./../../02_rtl/CSA.sv"
+analyze -format sverilog "./../../02_rtl/Booth_Encoder.sv"
+analyze -format sverilog "./../../02_rtl/Wallace_Tree.sv"
+analyze -format sverilog "./../../02_rtl/KSA_top_level.sv"
+analyze -format sverilog "./../../02_rtl/Booth_Multiplier.sv"
+
+# Xây dựng cấu trúc thiết kế
+elaborate Booth_Multiplier
+
+# Kiểm tra lỗi Link
+link 
+
+#==================== CÁC LỆNH GIỮ PIPELINE (QUAN TRỌNG) ====================
+# Không cho phép retiming - DÙNG LỆNH NÀY THAY VÌ -no_retiming
+set_optimize_registers false
+
+# Giữ tất cả pipeline registers
+set_dont_retime [find cell -hierarchical "*PP*_tmp_reg*"] true
+
+# Không flatten các module
+set_boundary_optimization [find cell -hierarchical "Stage2"] false
+set_boundary_optimization [find design "KSA_top_level"] false
+
+# Dừng tối ưu các thanh ghi
+set_dont_touch [find cell -hierarchical "*PP*_tmp_reg*"] true
+
+#==================== SYNTHESIZE =======================
+# Compile với option phù hợp (bỏ -no_retiming)
+compile_ultra -no_boundary_optimization
+
+#================== REPORT & WRITE =====================
+report_area > ./../report/report.area
+report_timing > ./../report/report.timing
+report_power > ./../report/report.power
+
+# Xuất Netlist
+write -format verilog -hierarchy -output ./../report/lab_synth.netlist.v
+
+# TẮT SVF
+set_svf -off
+
+quit

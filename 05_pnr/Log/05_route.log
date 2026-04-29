@@ -1,0 +1,3010 @@
+
+Warning:  Site Information is not available ... Have you run install_site?
+
+
+                                IC Compiler (TM)
+                              IC Compiler-PC (TM)
+                              IC Compiler-XP (TM)
+                              IC Compiler-DP (TM)
+                              IC Compiler-AG (TM)
+
+               Version L-2016.03-SP1 for linux64 - Apr 11, 2016 
+
+                    Copyright (c) 1988 - 2016 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+Initializing...
+# ==========================================================================
+# SCRIPT: 05_route.tcl (Signal Routing)
+# ==========================================================================
+source ./Script/common_setup.tcl
+1
+open_mw_lib $mw_design_lib
+{Booth_Multiplier_top.mw}
+open_mw_cel 04_cts
+Warning: Unit conflict found: Milkyway technology file capacitance unit is pF; main library capacitance unit is fF. (IFS-007)
+Warning: Unit conflict found: Milkyway technology file resistance unit is kOhm; main library resistance unit is MOhm. (IFS-007)
+Warning: Unit conflict found: Milkyway technology file power unit is mW; main library power unit is nW. (IFS-007)
+Information: Opened "04_cts.CEL;1" from "/home/hoangtrang/BTL_TKVMS/05_pnr/Booth_Multiplier_top.mw" library. (MWUI-068)
+{04_cts}
+echo "==========================================================="
+===========================================================
+echo " START ROUTING                                             "
+ START ROUTING                                             
+echo "==========================================================="
+===========================================================
+# --------------------------------------------------------------------------
+# 1. PRE-ROUTE SETUP
+# --------------------------------------------------------------------------
+set_zero_interconnect_delay_mode false
+Loading db file '/home/hoangtrang/Desktop/icc_lab/logical_lib/NangateOpenCellLibrary_typical.db'
+Loading db file '/home/hoangtrang/Tools/L-2016.03-SP1/libraries/syn/gtech.db'
+Loading db file '/home/hoangtrang/Tools/L-2016.03-SP1/libraries/syn/standard.sldb'
+Information: linking reference library : /home/hoangtrang/Desktop/icc_lab/physical_lib/NangateOpenCellLibrary. (PSYN-878)
+Information: linking reference library : /home/hoangtrang/Desktop/icc_lab/physical_lib/RF_2P_ADV64_16. (PSYN-878)
+Information: linking reference library : /home/hoangtrang/Desktop/icc_lab/physical_lib/tpz. (PSYN-878)
+Information: Loading local_link_library attribute {NangateOpenCellLibrary_typical.db}. (MWDC-290)
+
+  Linking design 'Booth_Multiplier'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  Booth_Multiplier            04_cts.CEL
+  NangateOpenCellLibrary_typ (library) /home/hoangtrang/Desktop/icc_lab/logical_lib/NangateOpenCellLibrary_typical.db
+
+# GUI Debug: Building dc from empty. -- Time: 197ms
+Information: Timer is not in zero interconnect delay mode. (TIM-176)
+1
+set auto_wire_load_selection true
+true
+check_legality
+Information: The design has horizontal rows, and Y-symmetry has been used for sites. (MWDC-217)
+Floorplan loading succeeded.
+
+  Loading design 'Booth_Multiplier'
+
+
+[begin initializing data for legality checker]
+
+Initializing Data Structure ...
+INFO: legalizer_via_spacing_check_mode 0
+  Reading technology information ...
+    Technology table contains 10 routable metal layers
+    This is considered as a 10-metal-layer design
+    Reading library information from DB ...
+  Reading misc information ...
+    array <unit> has 0 vertical and 39 horizontal rows
+    4 hard placement blockages
+    10 pre-routes for placement blockage/checking
+    106 pre-routes for map congestion calculation
+  Checking information read in ...
+    design style = Horizontal masters, Horizontal rows
+
+  Preprocessing design ...
+    splitting rows by natural obstacles ...
+... design style 0
+... number of base array 1 0
+INFO:... use original rows...
+[end initializing data for legality checker]
+
+**************************************************** 
+Check_legality: Report for Fixed Placement Cells
+Information: Use the -verbose option to get details about the legality violations. (PSYN-054)
+**************************************************** 
+(fixed placement) Cells Not on Row            : 0
+(fixed placement) Cell Overlaps               : 0
+(fixed placement) Cells overlapping blockages : 0
+(fixed placement) Orientation Violations      : 0
+(fixed placement) Site Violations             : 0
+(fixed placement) Power Strap Violations      : 0
+****************************************************** 
+
+****************************************************** 
+Check_legality: Report for Non-fixed Placement Cells
+Information: Use the -verbose option to get details about the legality violations. (PSYN-054)
+****************************************************** 
+Number of Cells Not on Row            : 0
+Number of Cell Overlaps               : 0
+Number of Cells overlapping blockages : 0
+Number of Orientation Violations      : 0
+Number of Site Violations             : 0
+Number of Power Strap Violations      : 0
+******************************************** 
+
+  Total moveable cell area: 2133.9
+  Total fixed cell area: 0.0
+  Total physical cell area: 2133.9
+  Core area: (16720 16800 126920 126000)
+1
+# --------------------------------------------------------------------------
+# 2. DETAIL ROUTING
+# --------------------------------------------------------------------------
+route_opt -effort low
+Information: Running detail route with timing driven mode save after iteration 1 (route_opt default). (ROPT-020)
+ROPT:    route_opt strategy for the design:
+ROPT:    Stage                                 : auto
+ROPT:    Effort                                : low
+ROPT:    Power mode                            : none
+ROPT:    Search-Repair loops                   : 10 
+ROPT:    ECO Search-Repair loops               : 4 
+ROPT:    Fix Hold Mode                         : route_based 
+ROPT:    Route Violation threshold             : 3000 
+ Routeopt: Using zrt router
+Information: Running global route with timing driven mode true (route_opt default). (ROPT-020)
+Information: Running track_assign with timing driven mode true (route_opt default). (ROPT-020)
+Information: Running detail route with timing driven mode true (route_opt default). (ROPT-020)
+
+  Loading design 'Booth_Multiplier'
+
+
+
+
+Information: Library Manufacturing Grid(GridResolution) : 10
+Information: Time Unit from Milkyway design library: 'ns' 
+Information: Design Library and main library timing units are matched - 1.000 ns. 
+Information: Resistance Unit from Milkyway design library: 'kohm' 
+Warning: Mismatch in the main library and the Milkyway library resistance units. In the main library it is 1000.000 kohm and in the Milkyway design library it is 1.000 kohm. Check and correct the resistance units in the .tf and .db files. (PSYN-476)
+Information: Capacitance Unit from Milkyway design library: 'pf' 
+Warning: Mismatch in the main and the Milkyway library capacitance units. In the main library it is 0.001 pf and in the Milkyway design library it is 1.000 pf. Check and correct the capacitance units in the .tf and .db files. (PSYN-477)
+Information: None of the nets in the design are routed. Estimation of all the nets will be performed. (RCEX-203)
+Information: Start rc update...
+
+TLU+ File = /home/hoangtrang/Desktop/icc_lab/tluplus/NangateOpenCellLibrary.tluplus
+TLU+ File = /home/hoangtrang/Desktop/icc_lab/tluplus/NangateOpenCellLibrary.tluplus
+
+--------- Sanity Check on TLUPlus Files -------------
+1. Checking the conducting layer names in ITF and mapping file ... 
+[ Passed! ]
+2. Checking the via layer names in ITF and mapping file ... 
+[ Passed! ]
+3. Checking the consistency of Min Width and Min Spacing between MW-tech and ITF ... 
+Warning: minWidth value of layer "metal1" (metal1) does not match : ITF (0.065) vs MW-tech (0.070). (TLUP-004)
+----------------- Check Ends ------------------
+****************************************************************
+Information: TLUPlus based RC computation is enabled. (RCEX-141)
+****************************************************************
+Information: The distance unit in Capacitance and Resistance is 1 micron. (RCEX-007)
+Information: The RC model used is TLU+. (RCEX-015)
+Information: Library Derived Cap for layer metal1 : 0.16 0.16 (RCEX-011)
+Information: Library Derived Res for layer metal1 : 5.4e-06 5.4e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal2 : 0.13 0.13 (RCEX-011)
+Information: Library Derived Res for layer metal2 : 3.6e-06 3.6e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal3 : 0.17 0.17 (RCEX-011)
+Information: Library Derived Res for layer metal3 : 3.6e-06 3.6e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal4 : 0.17 0.17 (RCEX-011)
+Information: Library Derived Res for layer metal4 : 1.5e-06 1.5e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal5 : 0.17 0.17 (RCEX-011)
+Information: Library Derived Res for layer metal5 : 1.5e-06 1.5e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal6 : 0.16 0.16 (RCEX-011)
+Information: Library Derived Res for layer metal6 : 1.5e-06 1.5e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal7 : 0.17 0.17 (RCEX-011)
+Information: Library Derived Res for layer metal7 : 1.9e-07 1.9e-07 (RCEX-011)
+Information: Library Derived Cap for layer metal8 : 0.16 0.16 (RCEX-011)
+Information: Library Derived Res for layer metal8 : 1.9e-07 1.9e-07 (RCEX-011)
+Information: Library Derived Cap for layer metal9 : 0.19 0.19 (RCEX-011)
+Information: Library Derived Res for layer metal9 : 3.8e-08 3.8e-08 (RCEX-011)
+Information: Library Derived Cap for layer metal10 : 0.092 0.092 (RCEX-011)
+Information: Library Derived Res for layer metal10 : 3.7e-08 3.7e-08 (RCEX-011)
+Information: Library Derived Horizontal Cap : 0.17 0.17 (RCEX-011)
+Information: Library Derived Horizontal Res : 2.1e-06 2.1e-06 (RCEX-011)
+Information: Library Derived Vertical Cap : 0.14 0.14 (RCEX-011)
+Information: Library Derived Vertical Res : 1.4e-06 1.4e-06 (RCEX-011)
+Information: Using derived R and C coefficients. (RCEX-008)
+Information: Using region-based R and C coefficients. (RCEX-013)
+Information: Library Derived Via Res : 3.1e-06 3.1e-06 (RCEX-011)
+Information: End rc update.
+Information: Updating design information... (UID-85)
+GART: Updated design time.
+****************************************************************
+Information: TLUPlus based RC computation is enabled. (RCEX-141)
+****************************************************************
+Information: The distance unit in Capacitance and Resistance is 1 micron. (RCEX-007)
+Information: The RC model used is TLU+. (RCEX-015)
+Information: Library Derived Cap for layer metal1 : 0.16 0.16 (RCEX-011)
+Information: Library Derived Res for layer metal1 : 5.4e-06 5.4e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal2 : 0.13 0.13 (RCEX-011)
+Information: Library Derived Res for layer metal2 : 3.6e-06 3.6e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal3 : 0.17 0.17 (RCEX-011)
+Information: Library Derived Res for layer metal3 : 3.6e-06 3.6e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal4 : 0.17 0.17 (RCEX-011)
+Information: Library Derived Res for layer metal4 : 1.5e-06 1.5e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal5 : 0.17 0.17 (RCEX-011)
+Information: Library Derived Res for layer metal5 : 1.5e-06 1.5e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal6 : 0.16 0.16 (RCEX-011)
+Information: Library Derived Res for layer metal6 : 1.5e-06 1.5e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal7 : 0.17 0.17 (RCEX-011)
+Information: Library Derived Res for layer metal7 : 1.9e-07 1.9e-07 (RCEX-011)
+Information: Library Derived Cap for layer metal8 : 0.16 0.16 (RCEX-011)
+Information: Library Derived Res for layer metal8 : 1.9e-07 1.9e-07 (RCEX-011)
+Information: Library Derived Cap for layer metal9 : 0.19 0.19 (RCEX-011)
+Information: Library Derived Res for layer metal9 : 3.8e-08 3.8e-08 (RCEX-011)
+Information: Library Derived Cap for layer metal10 : 0.092 0.092 (RCEX-011)
+Information: Library Derived Res for layer metal10 : 3.8e-08 3.8e-08 (RCEX-011)
+Information: Library Derived Horizontal Cap : 0.17 0.17 (RCEX-011)
+Information: Library Derived Horizontal Res : 2.1e-06 2.1e-06 (RCEX-011)
+Information: Library Derived Vertical Cap : 0.14 0.14 (RCEX-011)
+Information: Library Derived Vertical Res : 1.4e-06 1.4e-06 (RCEX-011)
+Information: Using derived R and C coefficients. (RCEX-008)
+Information: Using region-based R and C coefficients. (RCEX-013)
+Information: Library Derived Via Res : 3.1e-06 3.1e-06 (RCEX-011)
+GART: Transferring timing data to the router....
+GART: Done transferring timing data to the router.
+Information: Running global route with timing driven mode true (route_opt default). (ROPT-020)
+Information: Running track_assign with timing driven mode true (route_opt default). (ROPT-020)
+Information: Running detail route with timing driven mode true (route_opt default). (ROPT-020)
+ROPT:    Running Initial Route             Wed Apr 29 04:35:06 2026
+
+  Beginning initial routing 
+  --------------------------
+
+Turn off antenna since no rule is specified
+Cell Min-Routing-Layer = metal1
+Cell Max-Routing-Layer = metal10
+Information: Multiple default contact via1_0 found for layer via1. (ZRT-021)
+Information: Multiple default contact via1_1 found for layer via1. (ZRT-021)
+Information: Multiple default contact via1_3 found for layer via1. (ZRT-021)
+Information: Multiple default contact via1_5 found for layer via1. (ZRT-021)
+Information: Multiple default contact via2_5 found for layer via2. (ZRT-021)
+Information: Multiple default contact via2_6 found for layer via2. (ZRT-021)
+Information: Multiple default contact via2_0 found for layer via2. (ZRT-021)
+Information: Multiple default contact via2_1 found for layer via2. (ZRT-021)
+Information: Multiple default contact via3_0 found for layer via3. (ZRT-021)
+Warning: The 'via1_4' via enclosure width is less than NDR width constraint of 'metal1' layer. (RT-066)
+Warning: The 'via1_4' via enclosure width is less than NDR width constraint of 'metal2' layer. (RT-066)
+Warning: The 'via2_8' via enclosure width is less than NDR width constraint of 'metal2' layer. (RT-066)
+Warning: The 'via2_8' via enclosure width is less than NDR width constraint of 'metal3' layer. (RT-066)
+Warning: The 'via3_2' via enclosure width is less than NDR width constraint of 'metal3' layer. (RT-066)
+Warning: The 'via3_2' via enclosure width is less than NDR width constraint of 'metal4' layer. (RT-066)
+Warning: The 'via4_0' via enclosure width is less than NDR width constraint of 'metal4' layer. (RT-066)
+Warning: The 'via4_0' via enclosure width is less than NDR width constraint of 'metal5' layer. (RT-066)
+Warning: The 'via5_0' via enclosure width is less than NDR width constraint of 'metal5' layer. (RT-066)
+Warning: The 'via5_0' via enclosure width is less than NDR width constraint of 'metal6' layer. (RT-066)
+Warning: The 'via6_0' via enclosure width is less than NDR width constraint of 'metal6' layer. (RT-066)
+Warning: The 'via6_0' via enclosure width is less than NDR width constraint of 'metal7' layer. (RT-066)
+Warning: The 'via7_0' via enclosure width is less than NDR width constraint of 'metal7' layer. (RT-066)
+Warning: The 'via7_0' via enclosure width is less than NDR width constraint of 'metal8' layer. (RT-066)
+Warning: The 'via8_0' via enclosure width is less than NDR width constraint of 'metal8' layer. (RT-066)
+Warning: The 'via8_0' via enclosure width is less than NDR width constraint of 'metal9' layer. (RT-066)
+Warning: The 'via9_0' via enclosure width is less than NDR width constraint of 'metal9' layer. (RT-066)
+Warning: The 'via9_0' via enclosure width is less than NDR width constraint of 'metal10' layer. (RT-066)
+Via on layer (via1) needs more than one tracks
+Warning: Layer metal1 pitch 0.140 may be too small: wire/via-down 0.140, wire/via-up 0.170. (ZRT-026)
+Start Global Route ... 
+[Init] Elapsed real time: 0:00:00 
+[Init] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[Init] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[Init] Total (MB): Used   23  Alloctr   24  Proc 1208 
+Printing options for 'set_route_zrt_common_options'
+
+Printing options for 'set_route_zrt_global_options'
+-timing_driven                                          :	 true                
+
+Begin global routing.
+Constructing data structure ...
+Design statistics:
+Design Bounding Box (0.00,0.00,71.82,71.40)
+Number of routing layers = 10
+layer metal1, dir Hor, min width = 0.07, min space = 0.06 pitch = 0.14
+layer metal2, dir Ver, min width = 0.07, min space = 0.07 pitch = 0.19
+layer metal3, dir Hor, min width = 0.07, min space = 0.07 pitch = 0.14
+layer metal4, dir Ver, min width = 0.14, min space = 0.14 pitch = 0.28
+layer metal5, dir Hor, min width = 0.14, min space = 0.14 pitch = 0.28
+layer metal6, dir Ver, min width = 0.14, min space = 0.14 pitch = 0.28
+layer metal7, dir Hor, min width = 0.40, min space = 0.40 pitch = 0.80
+layer metal8, dir Ver, min width = 0.40, min space = 0.40 pitch = 0.80
+layer metal9, dir Hor, min width = 0.80, min space = 0.80 pitch = 1.60
+layer metal10, dir Ver, min width = 0.80, min space = 0.80 pitch = 1.60
+Current Stage stats:
+[End of Build Tech Data] Elapsed real time: 0:00:00 
+[End of Build Tech Data] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Build Tech Data] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[End of Build Tech Data] Total (MB): Used   24  Alloctr   25  Proc 1208 
+Net statistics:
+Total number of nets     = 1177
+Number of nets to route  = 1175
+2 nets are fully connected,
+ of which 2 are detail routed and 0 are global routed.
+Current Stage stats:
+[End of Build All Nets] Elapsed real time: 0:00:00 
+[End of Build All Nets] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Build All Nets] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[End of Build All Nets] Total (MB): Used   25  Alloctr   25  Proc 1208 
+Average gCell capacity  5.09	 on layer (1)	 metal1
+Average gCell capacity  7.18	 on layer (2)	 metal2
+Average gCell capacity  9.92	 on layer (3)	 metal3
+Average gCell capacity  4.86	 on layer (4)	 metal4
+Average gCell capacity  4.88	 on layer (5)	 metal5
+Average gCell capacity  4.94	 on layer (6)	 metal6
+Average gCell capacity  1.64	 on layer (7)	 metal7
+Average gCell capacity  1.49	 on layer (8)	 metal8
+Average gCell capacity  0.66	 on layer (9)	 metal9
+Average gCell capacity  0.68	 on layer (10)	 metal10
+Average number of tracks per gCell 10.02	 on layer (1)	 metal1
+Average number of tracks per gCell 7.43	 on layer (2)	 metal2
+Average number of tracks per gCell 10.02	 on layer (3)	 metal3
+Average number of tracks per gCell 5.04	 on layer (4)	 metal4
+Average number of tracks per gCell 5.00	 on layer (5)	 metal5
+Average number of tracks per gCell 5.04	 on layer (6)	 metal6
+Average number of tracks per gCell 1.76	 on layer (7)	 metal7
+Average number of tracks per gCell 1.76	 on layer (8)	 metal8
+Average number of tracks per gCell 0.90	 on layer (9)	 metal9
+Average number of tracks per gCell 0.90	 on layer (10)	 metal10
+Number of gCells = 26010
+Current Stage stats:
+[End of Build Congestion map] Elapsed real time: 0:00:00 
+[End of Build Congestion map] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Build Congestion map] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[End of Build Congestion map] Total (MB): Used   25  Alloctr   26  Proc 1208 
+Total stats:
+[End of Build Data] Elapsed real time: 0:00:00 
+[End of Build Data] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Build Data] Stage (MB): Used    1  Alloctr    1  Proc    0 
+[End of Build Data] Total (MB): Used   25  Alloctr   26  Proc 1208 
+Current Stage stats:
+[End of Blocked Pin Detection] Elapsed real time: 0:00:00 
+[End of Blocked Pin Detection] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Blocked Pin Detection] Stage (MB): Used    0  Alloctr    0  Proc    1 
+[End of Blocked Pin Detection] Total (MB): Used   25  Alloctr   26  Proc 1209 
+Information: Using 1 threads for routing. (ZRT-444)
+multi gcell levels ON
+
+Start GR phase 0
+Current Stage stats:
+[End of Initial Routing] Elapsed real time: 0:00:00 
+[End of Initial Routing] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Initial Routing] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[End of Initial Routing] Total (MB): Used   26  Alloctr   26  Proc 1209 
+Initial. Routing result:
+Initial. Both Dirs: Overflow =   113 Max = 3 GRCs =   117 (2.25%)
+Initial. H routing: Overflow =    12 Max = 2 (GRCs =  1) GRCs =    14 (0.54%)
+Initial. V routing: Overflow =   101 Max = 3 (GRCs =  3) GRCs =   103 (3.96%)
+Initial. metal1     Overflow =     4 Max = 1 (GRCs =  2) GRCs =     7 (0.27%)
+Initial. metal2     Overflow =    97 Max = 3 (GRCs =  3) GRCs =    99 (3.81%)
+Initial. metal3     Overflow =     7 Max = 2 (GRCs =  1) GRCs =     6 (0.23%)
+Initial. metal4     Overflow =     4 Max = 1 (GRCs =  4) GRCs =     4 (0.15%)
+Initial. metal5     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+Initial. metal6     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+Initial. metal7     Overflow =     1 Max = 1 (GRCs =  1) GRCs =     1 (0.04%)
+Initial. metal8     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+Initial. metal9     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+Initial. metal10    Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+
+
+Density distribution:
+Layer    0.0  0.1  0.2  0.3  0.4  0.5  0.6  0.7  0.8  0.9  1.0  1.1  1.2  > 1.2 
+metal1   97.4 2.35 0.00 0.04 0.00 0.00 0.00 0.00 0.00 0.00 0.12 0.00 0.00 0.08
+metal2   43.3 9.73 12.3 4.42 6.54 7.61 2.04 4.42 4.65 0.00 3.38 0.73 0.42 0.35
+metal3   42.4 22.4 1.11 16.0 0.73 5.07 3.84 3.38 2.50 1.50 0.62 0.19 0.04 0.00
+metal4   46.5 24.8 0.58 15.2 0.00 0.19 5.54 0.08 4.00 0.00 2.77 0.00 0.15 0.00
+metal5   84.0 9.57 1.00 3.54 0.00 0.50 1.04 0.08 0.19 0.00 0.08 0.00 0.00 0.00
+metal6   88.0 9.30 0.00 1.65 0.00 0.04 0.58 0.00 0.08 0.00 0.27 0.00 0.00 0.00
+metal7   96.5 0.00 0.00 0.00 0.00 2.65 0.00 0.00 0.00 0.00 0.77 0.00 0.00 0.04
+metal8   98.8 0.00 0.00 0.00 0.00 1.08 0.00 0.00 0.00 0.00 0.08 0.00 0.00 0.00
+metal9   98.4 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 1.54 0.00 0.00 0.00
+metal10  95.7 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 4.30 0.00 0.00 0.00
+Total    78.9 7.92 1.52 4.14 0.73 1.73 1.32 0.80 1.15 0.15 1.37 0.09 0.06 0.05
+
+
+Initial. Total Wire Length = 13074.45
+Initial. Layer metal1 wire length = 95.76
+Initial. Layer metal2 wire length = 3538.66
+Initial. Layer metal3 wire length = 5190.31
+Initial. Layer metal4 wire length = 3026.99
+Initial. Layer metal5 wire length = 577.17
+Initial. Layer metal6 wire length = 410.33
+Initial. Layer metal7 wire length = 88.20
+Initial. Layer metal8 wire length = 1.40
+Initial. Layer metal9 wire length = 11.77
+Initial. Layer metal10 wire length = 133.88
+Initial. Total Number of Contacts = 7956
+Initial. Via via1_4 count = 3642
+Initial. Via via2_8 count = 2901
+Initial. Via via3_2 count = 880
+Initial. Via via4_0 count = 236
+Initial. Via via5_0 count = 165
+Initial. Via via6_0 count = 45
+Initial. Via via7_0 count = 29
+Initial. Via via8_0 count = 29
+Initial. Via via9_0 count = 29
+Initial. completed.
+
+Start GR phase 1
+Current Stage stats:
+[End of Phase1 Routing] Elapsed real time: 0:00:00 
+[End of Phase1 Routing] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Phase1 Routing] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[End of Phase1 Routing] Total (MB): Used   26  Alloctr   26  Proc 1209 
+phase1. Routing result:
+phase1. Both Dirs: Overflow =    97 Max = 3 GRCs =    90 (1.73%)
+phase1. H routing: Overflow =     2 Max = 0 (GRCs =  4) GRCs =     4 (0.15%)
+phase1. V routing: Overflow =    95 Max = 3 (GRCs =  6) GRCs =    86 (3.31%)
+phase1. metal1     Overflow =     2 Max = 0 (GRCs =  4) GRCs =     4 (0.15%)
+phase1. metal2     Overflow =    93 Max = 3 (GRCs =  6) GRCs =    84 (3.23%)
+phase1. metal3     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase1. metal4     Overflow =     2 Max = 1 (GRCs =  2) GRCs =     2 (0.08%)
+phase1. metal5     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase1. metal6     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase1. metal7     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase1. metal8     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase1. metal9     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase1. metal10    Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+
+
+Density distribution:
+Layer    0.0  0.1  0.2  0.3  0.4  0.5  0.6  0.7  0.8  0.9  1.0  1.1  1.2  > 1.2 
+metal1   97.3 2.54 0.04 0.04 0.00 0.00 0.00 0.00 0.00 0.00 0.08 0.00 0.00 0.00
+metal2   43.0 9.42 12.4 4.46 6.81 7.80 2.42 4.42 4.46 0.00 3.27 0.73 0.27 0.46
+metal3   42.0 23.3 1.27 16.1 0.88 4.61 4.19 3.38 2.23 1.11 0.81 0.00 0.00 0.00
+metal4   44.2 25.5 0.62 14.3 0.00 0.19 5.96 0.08 3.92 0.00 5.04 0.00 0.00 0.08
+metal5   78.5 10.8 1.38 5.61 0.00 0.77 1.88 0.23 0.65 0.00 0.12 0.00 0.00 0.00
+metal6   85.8 9.80 0.00 2.85 0.00 0.00 1.00 0.00 0.19 0.00 0.35 0.00 0.00 0.00
+metal7   96.6 0.00 0.00 0.00 0.00 2.58 0.00 0.00 0.00 0.00 0.77 0.00 0.00 0.00
+metal8   98.3 0.00 0.00 0.00 0.00 1.61 0.00 0.00 0.00 0.00 0.04 0.00 0.00 0.00
+metal9   98.5 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 1.44 0.00 0.00 0.00
+metal10  94.9 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 5.10 0.00 0.00 0.00
+Total    77.7 8.22 1.59 4.38 0.78 1.77 1.56 0.82 1.16 0.11 1.68 0.07 0.03 0.05
+
+
+phase1. Total Wire Length = 13161.59
+phase1. Layer metal1 wire length = 99.23
+phase1. Layer metal2 wire length = 3322.26
+phase1. Layer metal3 wire length = 4982.14
+phase1. Layer metal4 wire length = 3082.74
+phase1. Layer metal5 wire length = 860.87
+phase1. Layer metal6 wire length = 559.96
+phase1. Layer metal7 wire length = 75.03
+phase1. Layer metal8 wire length = 9.80
+phase1. Layer metal9 wire length = 0.00
+phase1. Layer metal10 wire length = 169.56
+phase1. Total Number of Contacts = 8500
+phase1. Via via1_4 count = 3639
+phase1. Via via2_8 count = 2941
+phase1. Via via3_2 count = 1102
+phase1. Via via4_0 count = 406
+phase1. Via via5_0 count = 249
+phase1. Via via6_0 count = 53
+phase1. Via via7_0 count = 38
+phase1. Via via8_0 count = 36
+phase1. Via via9_0 count = 36
+phase1. completed.
+
+Start GR phase 2
+Current Stage stats:
+[End of Phase2 Routing] Elapsed real time: 0:00:00 
+[End of Phase2 Routing] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Phase2 Routing] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[End of Phase2 Routing] Total (MB): Used   26  Alloctr   26  Proc 1209 
+phase2. Routing result:
+phase2. Both Dirs: Overflow =    28 Max = 2 GRCs =    27 (0.52%)
+phase2. H routing: Overflow =     1 Max = 0 (GRCs =  3) GRCs =     3 (0.12%)
+phase2. V routing: Overflow =    27 Max = 2 (GRCs =  5) GRCs =    24 (0.92%)
+phase2. metal1     Overflow =     1 Max = 0 (GRCs =  3) GRCs =     3 (0.12%)
+phase2. metal2     Overflow =    27 Max = 2 (GRCs =  5) GRCs =    24 (0.92%)
+phase2. metal3     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase2. metal4     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase2. metal5     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase2. metal6     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase2. metal7     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase2. metal8     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase2. metal9     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase2. metal10    Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+
+
+Density distribution:
+Layer    0.0  0.1  0.2  0.3  0.4  0.5  0.6  0.7  0.8  0.9  1.0  1.1  1.2  > 1.2 
+metal1   97.3 2.58 0.00 0.04 0.00 0.00 0.00 0.00 0.00 0.00 0.04 0.00 0.00 0.00
+metal2   43.2 10.9 14.2 4.19 5.73 8.30 2.38 5.23 3.31 0.00 1.85 0.04 0.04 0.50
+metal3   42.0 23.2 1.27 15.7 0.85 3.96 4.42 3.27 2.42 1.65 1.15 0.00 0.00 0.00
+metal4   44.1 25.6 0.62 14.1 0.00 0.19 5.92 0.08 3.96 0.00 5.27 0.00 0.00 0.00
+metal5   78.3 10.7 1.42 5.84 0.00 0.77 2.08 0.19 0.58 0.00 0.04 0.00 0.00 0.00
+metal6   85.6 9.96 0.00 2.88 0.00 0.00 1.00 0.00 0.19 0.00 0.35 0.00 0.00 0.00
+metal7   96.4 0.00 0.00 0.00 0.00 2.65 0.00 0.00 0.00 0.00 0.88 0.00 0.00 0.00
+metal8   98.3 0.00 0.00 0.00 0.00 1.58 0.00 0.00 0.00 0.00 0.04 0.00 0.00 0.00
+metal9   98.6 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 1.40 0.00 0.00 0.00
+metal10  94.7 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 5.22 0.00 0.00 0.00
+Total    77.7 8.38 1.77 4.32 0.66 1.76 1.59 0.88 1.05 0.17 1.61 0.00 0.00 0.05
+
+
+phase2. Total Wire Length = 13191.11
+phase2. Layer metal1 wire length = 98.99
+phase2. Layer metal2 wire length = 3326.89
+phase2. Layer metal3 wire length = 5000.20
+phase2. Layer metal4 wire length = 3097.88
+phase2. Layer metal5 wire length = 858.86
+phase2. Layer metal6 wire length = 551.27
+phase2. Layer metal7 wire length = 80.64
+phase2. Layer metal8 wire length = 9.80
+phase2. Layer metal9 wire length = 0.00
+phase2. Layer metal10 wire length = 166.59
+phase2. Total Number of Contacts = 8499
+phase2. Via via1_4 count = 3640
+phase2. Via via2_8 count = 2942
+phase2. Via via3_2 count = 1106
+phase2. Via via4_0 count = 403
+phase2. Via via5_0 count = 248
+phase2. Via via6_0 count = 53
+phase2. Via via7_0 count = 37
+phase2. Via via8_0 count = 35
+phase2. Via via9_0 count = 35
+phase2. completed.
+
+Start GR phase 3
+Current Stage stats:
+[End of Phase3 Routing] Elapsed real time: 0:00:00 
+[End of Phase3 Routing] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Phase3 Routing] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[End of Phase3 Routing] Total (MB): Used   26  Alloctr   26  Proc 1209 
+phase3. Routing result:
+phase3. Both Dirs: Overflow =    29 Max = 2 GRCs =    27 (0.52%)
+phase3. H routing: Overflow =     1 Max = 0 (GRCs =  3) GRCs =     3 (0.12%)
+phase3. V routing: Overflow =    28 Max = 2 (GRCs =  5) GRCs =    24 (0.92%)
+phase3. metal1     Overflow =     1 Max = 0 (GRCs =  3) GRCs =     3 (0.12%)
+phase3. metal2     Overflow =    28 Max = 2 (GRCs =  5) GRCs =    24 (0.92%)
+phase3. metal3     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase3. metal4     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase3. metal5     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase3. metal6     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase3. metal7     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase3. metal8     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase3. metal9     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase3. metal10    Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+
+
+Density distribution:
+Layer    0.0  0.1  0.2  0.3  0.4  0.5  0.6  0.7  0.8  0.9  1.0  1.1  1.2  > 1.2 
+metal1   97.3 2.58 0.00 0.04 0.00 0.00 0.00 0.00 0.00 0.00 0.04 0.00 0.00 0.00
+metal2   43.2 10.9 14.3 4.15 5.77 8.27 2.42 5.57 2.88 0.00 1.81 0.04 0.04 0.54
+metal3   42.0 23.2 1.27 15.7 0.85 3.92 4.46 3.19 2.50 1.65 1.15 0.00 0.00 0.00
+metal4   44.1 25.6 0.62 14.1 0.00 0.19 5.92 0.08 3.96 0.00 5.27 0.00 0.00 0.00
+metal5   78.2 10.7 1.42 5.88 0.00 0.77 2.08 0.19 0.58 0.00 0.04 0.00 0.00 0.00
+metal6   85.6 9.96 0.00 2.85 0.00 0.00 1.04 0.00 0.19 0.00 0.35 0.00 0.00 0.00
+metal7   96.4 0.00 0.00 0.00 0.00 2.65 0.00 0.00 0.00 0.00 0.88 0.00 0.00 0.00
+metal8   98.3 0.00 0.00 0.00 0.00 1.58 0.00 0.00 0.00 0.00 0.04 0.00 0.00 0.00
+metal9   98.6 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 1.40 0.00 0.00 0.00
+metal10  94.7 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 5.26 0.00 0.00 0.00
+Total    77.7 8.38 1.78 4.32 0.67 1.75 1.61 0.91 1.02 0.17 1.61 0.00 0.00 0.05
+
+
+phase3. Total Wire Length = 13191.11
+phase3. Layer metal1 wire length = 98.99
+phase3. Layer metal2 wire length = 3326.89
+phase3. Layer metal3 wire length = 5000.20
+phase3. Layer metal4 wire length = 3097.88
+phase3. Layer metal5 wire length = 858.86
+phase3. Layer metal6 wire length = 551.27
+phase3. Layer metal7 wire length = 80.64
+phase3. Layer metal8 wire length = 9.80
+phase3. Layer metal9 wire length = 0.00
+phase3. Layer metal10 wire length = 166.59
+phase3. Total Number of Contacts = 8499
+phase3. Via via1_4 count = 3640
+phase3. Via via2_8 count = 2942
+phase3. Via via3_2 count = 1106
+phase3. Via via4_0 count = 403
+phase3. Via via5_0 count = 248
+phase3. Via via6_0 count = 53
+phase3. Via via7_0 count = 37
+phase3. Via via8_0 count = 35
+phase3. Via via9_0 count = 35
+phase3. completed.
+[End of Whole Chip Routing] Elapsed real time: 0:00:00 
+[End of Whole Chip Routing] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Whole Chip Routing] Stage (MB): Used    1  Alloctr    1  Proc    1 
+[End of Whole Chip Routing] Total (MB): Used   26  Alloctr   26  Proc 1209 
+
+Information: Global Routing terminated early: false (ZRT-103)
+
+Congestion utilization per direction:
+Average vertical track utilization   = 15.83 %
+Peak    vertical track utilization   = 120.00 %
+Average horizontal track utilization = 11.35 %
+Peak    horizontal track utilization = 88.89 %
+
+Current Stage stats:
+[GR: Done] Elapsed real time: 0:00:00 
+[GR: Done] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[GR: Done] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[GR: Done] Total (MB): Used   25  Alloctr   26  Proc 1209 
+GR Total stats:
+[GR: Done] Elapsed real time: 0:00:00 
+[GR: Done] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[GR: Done] Stage (MB): Used    2  Alloctr    2  Proc    1 
+[GR: Done] Total (MB): Used   25  Alloctr   26  Proc 1209 
+Updating congestion ...
+Final total stats:
+[End of Global Routing] Elapsed real time: 0:00:00 
+[End of Global Routing] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Global Routing] Stage (MB): Used    0  Alloctr    1  Proc    1 
+[End of Global Routing] Total (MB): Used   24  Alloctr   25  Proc 1209 
+
+Start track assignment
+
+Printing options for 'set_route_zrt_common_options'
+
+Printing options for 'set_route_zrt_track_options'
+-timing_driven                                          :	 true                
+
+Information: Using 1 threads for routing. (ZRT-444)
+
+[Track Assign: Read routes] Elapsed real time: 0:00:00 
+[Track Assign: Read routes] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[Track Assign: Read routes] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[Track Assign: Read routes] Total (MB): Used   25  Alloctr   25  Proc 1209 
+
+Start initial assignment
+
+Assign Horizontal partitions, iteration 0
+Routed partition 1/11      
+Routed partition 2/11      
+Routed partition 3/11      
+Routed partition 4/11      
+Routed partition 5/11      
+Routed partition 6/11      
+Routed partition 7/11      
+Routed partition 8/11      
+Routed partition 9/11      
+Routed partition 10/11     
+Routed partition 11/11     
+
+Assign Vertical partitions, iteration 0
+Routed partition 1/11      
+Routed partition 2/11      
+Routed partition 3/11      
+Routed partition 4/11      
+Routed partition 5/11      
+Routed partition 6/11      
+Routed partition 7/11      
+Routed partition 8/11      
+Routed partition 9/11      
+Routed partition 10/11     
+Routed partition 11/11     
+
+Number of wires with overlap after iteration 0 = 4324 of 11500
+
+
+[Track Assign: Iteration 0] Elapsed real time: 0:00:00 
+[Track Assign: Iteration 0] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[Track Assign: Iteration 0] Stage (MB): Used    0  Alloctr    0  Proc   18 
+[Track Assign: Iteration 0] Total (MB): Used   25  Alloctr   26  Proc 1228 
+
+Reroute to fix overlaps
+
+Assign Horizontal partitions, iteration 1
+Routed partition 1/11      
+Routed partition 2/11      
+Routed partition 3/11      
+Routed partition 4/11      
+Routed partition 5/11      
+Routed partition 6/11      
+Routed partition 7/11      
+Routed partition 8/11      
+Routed partition 9/11      
+Routed partition 10/11     
+Routed partition 11/11     
+
+Assign Vertical partitions, iteration 1
+Routed partition 1/11      
+Routed partition 2/11      
+Routed partition 3/11      
+Routed partition 4/11      
+Routed partition 5/11      
+Routed partition 6/11      
+Routed partition 7/11      
+Routed partition 8/11      
+Routed partition 9/11      
+Routed partition 10/11     
+Routed partition 11/11     
+
+[Track Assign: Iteration 1] Elapsed real time: 0:00:00 
+[Track Assign: Iteration 1] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[Track Assign: Iteration 1] Stage (MB): Used    0  Alloctr    0  Proc   18 
+[Track Assign: Iteration 1] Total (MB): Used   25  Alloctr   26  Proc 1228 
+
+Number of wires with overlap after iteration 1 = 1071 of 7825
+
+
+Wire length and via report:
+---------------------------
+Number of metal1 wires: 317 		  : 0
+Number of metal2 wires: 3717 		 via1_4: 3926
+Number of metal3 wires: 2708 		 via2_8: 3748
+Number of metal4 wires: 616 		 via3_2: 1147
+Number of metal5 wires: 258 		 via4_0: 401
+Number of metal6 wires: 160 		 via5_0: 244
+Number of metal7 wires: 17 		 via6_0: 52
+Number of metal8 wires: 1 		 via7_0: 36
+Number of metal9 wires: 4 		 via8_0: 34
+Number of metal10 wires: 27 		 via9_0: 34
+Total number of wires: 7825 		 vias: 9622
+
+Total metal1 wire length: 133.9
+Total metal2 wire length: 3528.1
+Total metal3 wire length: 5352.1
+Total metal4 wire length: 3037.2
+Total metal5 wire length: 833.8
+Total metal6 wire length: 526.8
+Total metal7 wire length: 86.3
+Total metal8 wire length: 10.4
+Total metal9 wire length: 2.1
+Total metal10 wire length: 165.5
+Total wire length: 13676.3
+
+Longest metal1 wire length: 9.5
+Longest metal2 wire length: 16.7
+Longest metal3 wire length: 37.1
+Longest metal4 wire length: 50.7
+Longest metal5 wire length: 34.2
+Longest metal6 wire length: 28.0
+Longest metal7 wire length: 22.4
+Longest metal8 wire length: 10.4
+Longest metal9 wire length: 0.9
+Longest metal10 wire length: 20.6
+
+
+[Track Assign: Done] Elapsed real time: 0:00:00 
+[Track Assign: Done] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[Track Assign: Done] Stage (MB): Used    0  Alloctr    0  Proc   18 
+[Track Assign: Done] Total (MB): Used   25  Alloctr   25  Proc 1228 
+Printing options for 'set_route_zrt_common_options'
+
+Printing options for 'set_route_zrt_detail_options'
+-save_after_iterations                                  :	 {1 }                
+-save_cell_prefix                                       :	 Booth_Multiplier_INIT_RT
+-timing_driven                                          :	 true                
+
+[Dr init] Elapsed real time: 0:00:00 
+[Dr init] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[Dr init] Stage (MB): Used    3  Alloctr    3  Proc    0 
+[Dr init] Total (MB): Used   28  Alloctr   29  Proc 1228 
+Total number of nets = 1177, of which 0 are not extracted
+Total number of open nets = 0, of which 0 are frozen
+Information: Using 1 threads for routing. (ZRT-444)
+Start DR iteration 0: uniform partition
+Routed	1/25 Partitions, Violations =	9
+Routed	2/25 Partitions, Violations =	4
+Routed	3/25 Partitions, Violations =	4
+Routed	4/25 Partitions, Violations =	6
+Routed	5/25 Partitions, Violations =	28
+Routed	6/25 Partitions, Violations =	34
+Routed	7/25 Partitions, Violations =	49
+Routed	8/25 Partitions, Violations =	69
+Routed	9/25 Partitions, Violations =	82
+Routed	10/25 Partitions, Violations =	83
+Routed	11/25 Partitions, Violations =	83
+Routed	12/25 Partitions, Violations =	50
+Routed	13/25 Partitions, Violations =	48
+Routed	14/25 Partitions, Violations =	50
+Routed	15/25 Partitions, Violations =	50
+Routed	16/25 Partitions, Violations =	47
+Routed	17/25 Partitions, Violations =	45
+Routed	18/25 Partitions, Violations =	56
+Routed	19/25 Partitions, Violations =	53
+Routed	20/25 Partitions, Violations =	54
+Routed	21/25 Partitions, Violations =	47
+Routed	22/25 Partitions, Violations =	45
+Routed	23/25 Partitions, Violations =	34
+Routed	24/25 Partitions, Violations =	34
+Routed	25/25 Partitions, Violations =	32
+
+DRC-SUMMARY:
+	@@@@@@@ TOTAL VIOLATIONS =	32
+	Diff net spacing : 5
+	Diff net via-cut spacing : 3
+	Same net spacing : 2
+	Same net via-cut spacing : 1
+	Short : 9
+	Internal-only types : 12
+
+[Iter 0] Elapsed real time: 0:00:01 
+[Iter 0] Elapsed cpu  time: sys=0:00:00 usr=0:00:01 total=0:00:01
+[Iter 0] Stage (MB): Used    5  Alloctr    5  Proc   17 
+[Iter 0] Total (MB): Used   30  Alloctr   30  Proc 1245 
+
+End DR iteration 0 with 25 parts
+
+Start DR iteration 1: non-uniform partition
+Routed	1/12 Partitions, Violations =	32
+Routed	2/12 Partitions, Violations =	31
+Routed	3/12 Partitions, Violations =	30
+Routed	4/12 Partitions, Violations =	27
+Routed	5/12 Partitions, Violations =	24
+Routed	6/12 Partitions, Violations =	18
+Routed	7/12 Partitions, Violations =	15
+Routed	8/12 Partitions, Violations =	13
+Routed	9/12 Partitions, Violations =	8
+Routed	10/12 Partitions, Violations =	4
+Routed	11/12 Partitions, Violations =	2
+Routed	12/12 Partitions, Violations =	1
+
+DRC-SUMMARY:
+	@@@@@@@ TOTAL VIOLATIONS =	1
+	Diff net spacing : 1
+
+[Iter 1] Elapsed real time: 0:00:01 
+[Iter 1] Elapsed cpu  time: sys=0:00:00 usr=0:00:01 total=0:00:01
+[Iter 1] Stage (MB): Used    5  Alloctr    5  Proc   17 
+[Iter 1] Total (MB): Used   30  Alloctr   30  Proc 1245 
+
+End DR iteration 1 with 12 parts
+
+Updating the database ...
+Saving cell 04_cts.CEL;1 as Booth_Multiplier_INIT_RT_itr1.
+Booth_Multiplier_INIT_RT_itr1 saved successfully.
+Start DR iteration 2: non-uniform partition
+Routed	1/1 Partitions, Violations =	1
+
+DRC-SUMMARY:
+	@@@@@@@ TOTAL VIOLATIONS =	1
+	Diff net spacing : 1
+
+[Iter 2] Elapsed real time: 0:00:01 
+[Iter 2] Elapsed cpu  time: sys=0:00:00 usr=0:00:01 total=0:00:01
+[Iter 2] Stage (MB): Used    5  Alloctr    5  Proc   18 
+[Iter 2] Total (MB): Used   30  Alloctr   30  Proc 1246 
+
+End DR iteration 2 with 1 parts
+
+Start DR iteration 3: non-uniform partition
+Routed	1/1 Partitions, Violations =	1
+
+DRC-SUMMARY:
+	@@@@@@@ TOTAL VIOLATIONS =	1
+	Diff net spacing : 1
+
+[Iter 3] Elapsed real time: 0:00:01 
+[Iter 3] Elapsed cpu  time: sys=0:00:00 usr=0:00:01 total=0:00:01
+[Iter 3] Stage (MB): Used    5  Alloctr    5  Proc   18 
+[Iter 3] Total (MB): Used   30  Alloctr   30  Proc 1246 
+
+End DR iteration 3 with 1 parts
+
+Start DR iteration 4: non-uniform partition
+Routed	1/1 Partitions, Violations =	0
+
+DRC-SUMMARY:
+	@@@@@@@ TOTAL VIOLATIONS =	0
+
+[Iter 4] Elapsed real time: 0:00:01 
+[Iter 4] Elapsed cpu  time: sys=0:00:00 usr=0:00:01 total=0:00:01
+[Iter 4] Stage (MB): Used    5  Alloctr    5  Proc   18 
+[Iter 4] Total (MB): Used   30  Alloctr   30  Proc 1246 
+
+End DR iteration 4 with 1 parts
+
+Finish DR since reached 0 DRC
+
+Information: Detail Routing terminated early because DRCs were not converging: false (ZRT-312)
+[DR] Elapsed real time: 0:00:01 
+[DR] Elapsed cpu  time: sys=0:00:00 usr=0:00:01 total=0:00:01
+[DR] Stage (MB): Used    0  Alloctr    0  Proc   18 
+[DR] Total (MB): Used   25  Alloctr   26  Proc 1246 
+[DR: Done] Elapsed real time: 0:00:01 
+[DR: Done] Elapsed cpu  time: sys=0:00:00 usr=0:00:01 total=0:00:01
+[DR: Done] Stage (MB): Used    0  Alloctr    0  Proc   18 
+[DR: Done] Total (MB): Used   25  Alloctr   26  Proc 1246 
+
+DR finished with 0 open nets, of which 0 are frozen
+
+DR finished with 0 violations
+
+DRC-SUMMARY:
+	@@@@@@@ TOTAL VIOLATIONS =	0
+
+
+
+Total Wire Length =                    13689 micron
+Total Number of Contacts =             9094
+Total Number of Wires =                8074
+Total Number of PtConns =              3
+Total Number of Routed Wires =       8074
+Total Routed Wire Length =           13689 micron
+Total Number of Routed Contacts =       9094
+	Layer      metal1 :        162 micron
+	Layer      metal2 :       3655 micron
+	Layer      metal3 :       5274 micron
+	Layer      metal4 :       3047 micron
+	Layer      metal5 :        829 micron
+	Layer      metal6 :        483 micron
+	Layer      metal7 :         80 micron
+	Layer      metal8 :         15 micron
+	Layer      metal9 :          6 micron
+	Layer     metal10 :        139 micron
+	Via        via9_0 :         30
+	Via        via8_0 :         30
+	Via        via7_0 :         32
+	Via        via6_0 :         47
+	Via        via5_0 :        199
+	Via        via4_0 :        356
+	Via        via3_2 :       1066
+	Via        via2_8 :       3451
+	Via   via2_8(rot) :          5
+	Via        via2_5 :         40
+	Via        via1_4 :       1909
+	Via   via1_4(rot) :       1806
+	Via   via1_3(rot) :          3
+	Via        via1_5 :         36
+	Via   via1_5(rot) :         84
+
+ 
+Redundant via conversion report:
+--------------------------------
+
+  Total optimized via conversion rate =  0.00% (0 / 9094 vias)
+ 
+    Layer via1       =  0.00% (0      / 3838    vias)
+        Un-optimized = 100.00% (3838    vias)
+    Layer via2       =  0.00% (0      / 3496    vias)
+        Un-optimized = 100.00% (3496    vias)
+    Layer via3       =  0.00% (0      / 1066    vias)
+        Un-optimized = 100.00% (1066    vias)
+    Layer via4       =  0.00% (0      / 356     vias)
+        Un-optimized = 100.00% (356     vias)
+    Layer via5       =  0.00% (0      / 199     vias)
+        Un-optimized = 100.00% (199     vias)
+    Layer via6       =  0.00% (0      / 47      vias)
+        Un-optimized = 100.00% (47      vias)
+    Layer via7       =  0.00% (0      / 32      vias)
+        Un-optimized = 100.00% (32      vias)
+    Layer via8       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+    Layer via9       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+ 
+  Total double via conversion rate    =  0.00% (0 / 9094 vias)
+ 
+    Layer via1       =  0.00% (0      / 3838    vias)
+    Layer via2       =  0.00% (0      / 3496    vias)
+    Layer via3       =  0.00% (0      / 1066    vias)
+    Layer via4       =  0.00% (0      / 356     vias)
+    Layer via5       =  0.00% (0      / 199     vias)
+    Layer via6       =  0.00% (0      / 47      vias)
+    Layer via7       =  0.00% (0      / 32      vias)
+    Layer via8       =  0.00% (0      / 30      vias)
+    Layer via9       =  0.00% (0      / 30      vias)
+ 
+  The optimized via conversion rate based on total routed via count =  0.00% (0 / 9094 vias)
+ 
+    Layer via1       =  0.00% (0      / 3838    vias)
+        Un-optimized = 100.00% (3838    vias)
+    Layer via2       =  0.00% (0      / 3496    vias)
+        Un-optimized = 100.00% (3496    vias)
+    Layer via3       =  0.00% (0      / 1066    vias)
+        Un-optimized = 100.00% (1066    vias)
+    Layer via4       =  0.00% (0      / 356     vias)
+        Un-optimized = 100.00% (356     vias)
+    Layer via5       =  0.00% (0      / 199     vias)
+        Un-optimized = 100.00% (199     vias)
+    Layer via6       =  0.00% (0      / 47      vias)
+        Un-optimized = 100.00% (47      vias)
+    Layer via7       =  0.00% (0      / 32      vias)
+        Un-optimized = 100.00% (32      vias)
+    Layer via8       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+    Layer via9       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+ 
+
+Total number of nets = 1177
+0 open nets, of which 0 are frozen
+Total number of excluded ports = 0 ports of 0 unplaced cells connected to 0 nets
+                                 0 ports without pins of 0 cells connected to 0 nets
+                                 0 ports of 0 cover cells connected to 0 non-pg nets
+Total number of DRCs = 0
+Total number of antenna violations = antenna checking not active
+Total number of voltage-area violations = no voltage-areas defined
+Topology ECO iteration 1 ended with 0 qualifying violations.
+Updating the database ...
+Information: RC extraction has been freed. (PSYN-503)
+ROPT:    Initial Route Done             Wed Apr 29 04:35:09 2026
+
+  Loading design 'Booth_Multiplier'
+
+
+
+
+Information: Library Manufacturing Grid(GridResolution) : 10
+Information: Time Unit from Milkyway design library: 'ns' 
+Information: Design Library and main library timing units are matched - 1.000 ns. 
+Information: Resistance Unit from Milkyway design library: 'kohm' 
+Warning: Mismatch in the main library and the Milkyway library resistance units. In the main library it is 1000.000 kohm and in the Milkyway design library it is 1.000 kohm. Check and correct the resistance units in the .tf and .db files. (PSYN-476)
+Information: Capacitance Unit from Milkyway design library: 'pf' 
+Warning: Mismatch in the main and the Milkyway library capacitance units. In the main library it is 0.001 pf and in the Milkyway design library it is 1.000 pf. Check and correct the capacitance units in the .tf and .db files. (PSYN-477)
+Information: The distance unit in Capacitance and Resistance is 1 micron. (RCEX-007)
+Information: The RC model used is detail route TLU+. (RCEX-015)
+Information: Start mixed mode parasitic extraction. (RCEX-023)
+Information: Start rc extraction...
+Memory usage for extraction task 127 Mbytes -- main task 203 Mbytes.
+Information: Parasitic source is LPE. (RCEX-040)
+Information: Parasitic mode is RealRC. (RCEX-041)
+Information: Using virtual shield extraction. (RCEX-081)
+Information: Extraction mode is MIN_MAX. (RCEX-042)
+Information: Extraction derate is 25/25/25. (RCEX-043)
+Information: Coupling capacitances are lumped to ground. (RCEX-044)
+Information: Start back annotation for parasitic extraction. (RCEX-023)
+Information: End back annotation for parasitic extraction. (RCEX-023)
+Information: Start timing update for parasitic extraction. (RCEX-023)
+Information: End timing update for parasitic extraction. (RCEX-023)
+Information: End parasitic extraction. (RCEX-023)
+Information: Updating graph... (UID-83)
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : qor
+Design : Booth_Multiplier
+Version: L-2016.03-SP1
+Date   : Wed Apr 29 04:35:09 2026
+****************************************
+
+
+  Timing Path Group (none)
+  -----------------------------------
+  Levels of Logic:              32.00
+  Critical Path Length:          1.90
+  Critical Path Slack:         uninit
+  Critical Path Clk Period:       n/a
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:          0
+  Hierarchical Port Count:          0
+  Leaf Cell Count:                996
+  Buf/Inv Cell Count:              92
+  Buf Cell Count:                   3
+  Inv Cell Count:                  89
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:       820
+  Sequential Cell Count:          176
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:     1312.444011
+  Noncombinational Area:   821.407982
+  Buf/Inv Area:             50.008000
+  Total Buffer Area:             2.66
+  Total Inverter Area:          47.35
+  Macro/Black Box Area:      0.000000
+  Net Area:                  0.000000
+  Net XLength        :        6605.17
+  Net YLength        :        7235.04
+  -----------------------------------
+  Cell Area:              2133.851993
+  Design Area:            2133.851993
+  Net Length        :        13840.21
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:          1175
+  Nets With Violations:             1
+  Max Trans Violations:             0
+  Max Cap Violations:               1
+  -----------------------------------
+
+
+  Hostname: localhost.localdomain
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    0.00
+  Logic Optimization:                  0.00
+  Mapping Optimization:                0.08
+  -----------------------------------------
+  Overall Compile Time:                0.09
+  Overall Compile Wall Clock Time:     0.10
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  --------------------------------------------------------------------
+
+
+ROPT:    Running Incremental Optimization Stage             Wed Apr 29 04:35:09 2026
+
+  Timing, DRC and Routing Optimization (auto Stage 1)
+  ------------------------------------------------
+
+
+  Loading design 'Booth_Multiplier'
+Information: Design 'Booth_Multiplier' has no optimization constraints set. (OPT-108)
+
+
+
+
+Information: Library Manufacturing Grid(GridResolution) : 10
+Information: Time Unit from Milkyway design library: 'ns' 
+Information: Design Library and main library timing units are matched - 1.000 ns. 
+Information: Resistance Unit from Milkyway design library: 'kohm' 
+Warning: Mismatch in the main library and the Milkyway library resistance units. In the main library it is 1000.000 kohm and in the Milkyway design library it is 1.000 kohm. Check and correct the resistance units in the .tf and .db files. (PSYN-476)
+Information: Capacitance Unit from Milkyway design library: 'pf' 
+Warning: Mismatch in the main and the Milkyway library capacitance units. In the main library it is 0.001 pf and in the Milkyway design library it is 1.000 pf. Check and correct the capacitance units in the .tf and .db files. (PSYN-477)
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  Nets with DRC Violations: 1
+  Total moveable cell area: 2133.9
+  Total fixed cell area: 0.0
+  Total physical cell area: 2133.9
+  Core area: (16720 16800 126920 126000)
+
+
+  No hold constraints
+
+
+  Beginning On-Route Optimization 
+  --------------------------------
+
+  Crosstalk fixing is OFF . Delta-delay: OFF, Delta-Slew: OFF, Static-Noise: OFF.
+
+
+
+  Beginning Phase 1 Design Rule Fixing  (max_capacitance)
+  ------------------------------------
+
+  Beginning Max Capacitance Fix
+  ------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:01    2134.9      0.00       0.0       0.0 n1096                    
+
+  Beginning Post-DRC Delay Recovery
+  ----------------------------------
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+[begin initializing data for legality checker]
+
+Initializing Data Structure ...
+INFO: legalizer_via_spacing_check_mode 0
+  Reading technology information ...
+    Technology table contains 10 routable metal layers
+    This is considered as a 10-metal-layer design
+    Reading library information from DB ...
+  Reading misc information ...
+    array <unit> has 0 vertical and 39 horizontal rows
+    4 hard placement blockages
+    10 pre-routes for placement blockage/checking
+    106 pre-routes for map congestion calculation
+  Checking information read in ...
+    design style = Horizontal masters, Horizontal rows
+
+  Preprocessing design ...
+    splitting rows by natural obstacles ...
+... design style 0
+... number of base array 1 0
+INFO:... use original rows...
+[end initializing data for legality checker]
+ 
+****************************************
+  Report : Chip Summary
+  Design : Booth_Multiplier
+  Version: L-2016.03-SP1
+  Date   : Wed Apr 29 04:35:10 2026
+****************************************
+Std cell utilization: 70.96%  (8026/(11310-0))
+(Non-fixed + Fixed)
+Std cell utilization: 70.96%  (8026/(11310-0))
+(Non-fixed only)
+Chip area:            11310    sites, bbox (8.36 8.40 63.46 63.00) um
+Std cell area:        8026     sites, (non-fixed:8026   fixed:0)
+                      996      cells, (non-fixed:996    fixed:0)
+Macro cell area:      0        sites
+                      0        cells
+Placement blockages:  0        sites, (excluding fixed std cells)
+                      0        sites, (include fixed std cells & chimney area)
+                      0        sites, (complete p/g net blockages)
+Routing blockages:    0        sites, (partial p/g net blockages)
+                      0        sites, (routing blockages and signal pre-route)
+Lib cell count:       28 
+Avg. std cell width:  1.20 um 
+Site array:           unit     (width: 0.19 um, height: 1.40 um, rows: 39)
+Physical DB scale:    2000 db_unit = 1 um 
+
+ 
+****************************************
+  Report : pnet options
+  Design : Booth_Multiplier
+  Version: L-2016.03-SP1
+  Date   : Wed Apr 29 04:35:10 2026
+****************************************
+
+
+--------------------------------------------------------------------
+Layer      Blockage   Min_width   Min_height   Via_additive     Density
+--------------------------------------------------------------------
+metal1     none          ---         ---       via additive      ---
+metal2     none          ---         ---       via additive      ---
+metal3     none          ---         ---       via additive      ---
+metal4     none          ---         ---       via additive      ---
+metal5     none          ---         ---       via additive      ---
+metal6     none          ---         ---       via additive      ---
+metal7     none          ---         ---       via additive      ---
+metal8     none          ---         ---       via additive      ---
+metal9     none          ---         ---       via additive      ---
+metal10    none          ---         ---       via additive      ---
+
+Total 3 (out of 996) illegal cells need to be legalized.
+Finding nearest legal location......100%
+ 
+****************************************
+  Report : Nearest Legal Location
+  Design : Booth_Multiplier
+  Version: L-2016.03-SP1
+  Date   : Wed Apr 29 04:35:10 2026
+****************************************
+
+No cell displacement.
+
+Legalizing 3 illegal cells......100%
+ 
+****************************************
+  Report : Legalize Displacement
+  Design : Booth_Multiplier
+  Version: L-2016.03-SP1
+  Date   : Wed Apr 29 04:35:10 2026
+****************************************
+
+avg cell displacement:    2.066 um ( 1.48 row height)
+max cell displacement:    2.066 um ( 1.48 row height)
+std deviation:            0.000 um ( 0.00 row height)
+number of cell moved:         1 cells (out of 996 cells)
+
+Total 0 cells has large displacement (e.g. > 4.200 um or 3 row height)
+
+
+  On-Route Optimization Complete
+  ------------------------------
+
+[begin initializing data for legality checker]
+
+Initializing Data Structure ...
+INFO: legalizer_via_spacing_check_mode 0
+  Reading technology information ...
+    Technology table contains 10 routable metal layers
+    This is considered as a 10-metal-layer design
+    Reading library information from DB ...
+  Reading misc information ...
+    array <unit> has 0 vertical and 39 horizontal rows
+    4 hard placement blockages
+    10 pre-routes for placement blockage/checking
+    106 pre-routes for map congestion calculation
+  Checking information read in ...
+    design style = Horizontal masters, Horizontal rows
+
+  Preprocessing design ...
+    splitting rows by natural obstacles ...
+... design style 0
+... number of base array 1 0
+INFO:... use original rows...
+[end initializing data for legality checker]
+
+**************************************************** 
+Check_legality: Report for Fixed Placement Cells
+Information: Use the -verbose option to get details about the legality violations. (PSYN-054)
+**************************************************** 
+(fixed placement) Cells Not on Row            : 0
+(fixed placement) Cell Overlaps               : 0
+(fixed placement) Cells overlapping blockages : 0
+(fixed placement) Orientation Violations      : 0
+(fixed placement) Site Violations             : 0
+(fixed placement) Power Strap Violations      : 0
+****************************************************** 
+
+****************************************************** 
+Check_legality: Report for Non-fixed Placement Cells
+Information: Use the -verbose option to get details about the legality violations. (PSYN-054)
+****************************************************** 
+Number of Cells Not on Row            : 0
+Number of Cell Overlaps               : 0
+Number of Cells overlapping blockages : 0
+Number of Orientation Violations      : 0
+Number of Site Violations             : 0
+Number of Power Strap Violations      : 0
+******************************************** 
+Information: Zroute based route preservation is enabled. (ROPT-032)
+Information: Updating database...
+ROPT:    Incremental Optimization Stage Done             Wed Apr 29 04:35:10 2026
+GART: Updated design time.
+GART: Transferring timing data to the router....
+GART: Done transferring timing data to the router.
+ROPT:    Running Incremental Stage Eco Route             Wed Apr 29 04:35:10 2026
+
+  Beginning incremental routing (auto Stage 1)
+  ----------------------------------------------
+
+Turn off antenna since no rule is specified
+Cell Min-Routing-Layer = metal1
+Cell Max-Routing-Layer = metal10
+Information: Multiple default contact via1_0 found for layer via1. (ZRT-021)
+Information: Multiple default contact via1_1 found for layer via1. (ZRT-021)
+Information: Multiple default contact via1_3 found for layer via1. (ZRT-021)
+Information: Multiple default contact via1_5 found for layer via1. (ZRT-021)
+Information: Multiple default contact via2_5 found for layer via2. (ZRT-021)
+Information: Multiple default contact via2_6 found for layer via2. (ZRT-021)
+Information: Multiple default contact via2_0 found for layer via2. (ZRT-021)
+Information: Multiple default contact via2_1 found for layer via2. (ZRT-021)
+Information: Multiple default contact via3_0 found for layer via3. (ZRT-021)
+Warning: The 'via1_4' via enclosure width is less than NDR width constraint of 'metal1' layer. (RT-066)
+Warning: The 'via1_4' via enclosure width is less than NDR width constraint of 'metal2' layer. (RT-066)
+Warning: The 'via2_8' via enclosure width is less than NDR width constraint of 'metal2' layer. (RT-066)
+Warning: The 'via2_8' via enclosure width is less than NDR width constraint of 'metal3' layer. (RT-066)
+Warning: The 'via3_2' via enclosure width is less than NDR width constraint of 'metal3' layer. (RT-066)
+Warning: The 'via3_2' via enclosure width is less than NDR width constraint of 'metal4' layer. (RT-066)
+Warning: The 'via4_0' via enclosure width is less than NDR width constraint of 'metal4' layer. (RT-066)
+Warning: The 'via4_0' via enclosure width is less than NDR width constraint of 'metal5' layer. (RT-066)
+Warning: The 'via5_0' via enclosure width is less than NDR width constraint of 'metal5' layer. (RT-066)
+Warning: The 'via5_0' via enclosure width is less than NDR width constraint of 'metal6' layer. (RT-066)
+Warning: The 'via6_0' via enclosure width is less than NDR width constraint of 'metal6' layer. (RT-066)
+Warning: The 'via6_0' via enclosure width is less than NDR width constraint of 'metal7' layer. (RT-066)
+Warning: The 'via7_0' via enclosure width is less than NDR width constraint of 'metal7' layer. (RT-066)
+Warning: The 'via7_0' via enclosure width is less than NDR width constraint of 'metal8' layer. (RT-066)
+Warning: The 'via8_0' via enclosure width is less than NDR width constraint of 'metal8' layer. (RT-066)
+Warning: The 'via8_0' via enclosure width is less than NDR width constraint of 'metal9' layer. (RT-066)
+Warning: The 'via9_0' via enclosure width is less than NDR width constraint of 'metal9' layer. (RT-066)
+Warning: The 'via9_0' via enclosure width is less than NDR width constraint of 'metal10' layer. (RT-066)
+Via on layer (via1) needs more than one tracks
+Warning: Layer metal1 pitch 0.140 may be too small: wire/via-down 0.140, wire/via-up 0.170. (ZRT-026)
+[ECO: Extraction] Elapsed real time: 0:00:00 
+[ECO: Extraction] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[ECO: Extraction] Stage (MB): Used   18  Alloctr   18  Proc    0 
+[ECO: Extraction] Total (MB): Used   20  Alloctr   21  Proc 1274 
+Num of eco nets = 1177
+Num of open eco nets = 5
+[ECO: Init] Elapsed real time: 0:00:00 
+[ECO: Init] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[ECO: Init] Stage (MB): Used   18  Alloctr   18  Proc    0 
+[ECO: Init] Total (MB): Used   20  Alloctr   21  Proc 1274 
+Start Global Route ... 
+[Init] Elapsed real time: 0:00:00 
+[Init] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[Init] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[Init] Total (MB): Used   24  Alloctr   25  Proc 1274 
+Printing options for 'set_route_zrt_common_options'
+
+Printing options for 'set_route_zrt_global_options'
+-timing_driven                                          :	 true                
+
+Begin global routing.
+Constructing data structure ...
+Design statistics:
+Design Bounding Box (0.00,0.00,71.82,71.40)
+Number of routing layers = 10
+layer metal1, dir Hor, min width = 0.07, min space = 0.06 pitch = 0.14
+layer metal2, dir Ver, min width = 0.07, min space = 0.07 pitch = 0.19
+layer metal3, dir Hor, min width = 0.07, min space = 0.07 pitch = 0.14
+layer metal4, dir Ver, min width = 0.14, min space = 0.14 pitch = 0.28
+layer metal5, dir Hor, min width = 0.14, min space = 0.14 pitch = 0.28
+layer metal6, dir Ver, min width = 0.14, min space = 0.14 pitch = 0.28
+layer metal7, dir Hor, min width = 0.40, min space = 0.40 pitch = 0.80
+layer metal8, dir Ver, min width = 0.40, min space = 0.40 pitch = 0.80
+layer metal9, dir Hor, min width = 0.80, min space = 0.80 pitch = 1.60
+layer metal10, dir Ver, min width = 0.80, min space = 0.80 pitch = 1.60
+Current Stage stats:
+[End of Build Tech Data] Elapsed real time: 0:00:00 
+[End of Build Tech Data] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Build Tech Data] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[End of Build Tech Data] Total (MB): Used   25  Alloctr   26  Proc 1274 
+Net statistics:
+Total number of nets     = 1177
+Number of nets to route  = 5
+5 nets are partially connected,
+ of which 5 are detail routed and 0 are global routed.
+1172 nets are fully connected,
+ of which 1172 are detail routed and 0 are global routed.
+Current Stage stats:
+[End of Build All Nets] Elapsed real time: 0:00:00 
+[End of Build All Nets] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Build All Nets] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[End of Build All Nets] Total (MB): Used   26  Alloctr   26  Proc 1274 
+Average gCell capacity  5.09	 on layer (1)	 metal1
+Average gCell capacity  7.18	 on layer (2)	 metal2
+Average gCell capacity  9.92	 on layer (3)	 metal3
+Average gCell capacity  4.86	 on layer (4)	 metal4
+Average gCell capacity  4.88	 on layer (5)	 metal5
+Average gCell capacity  4.94	 on layer (6)	 metal6
+Average gCell capacity  1.64	 on layer (7)	 metal7
+Average gCell capacity  1.49	 on layer (8)	 metal8
+Average gCell capacity  0.66	 on layer (9)	 metal9
+Average gCell capacity  0.68	 on layer (10)	 metal10
+Average number of tracks per gCell 10.02	 on layer (1)	 metal1
+Average number of tracks per gCell 7.43	 on layer (2)	 metal2
+Average number of tracks per gCell 10.02	 on layer (3)	 metal3
+Average number of tracks per gCell 5.04	 on layer (4)	 metal4
+Average number of tracks per gCell 5.00	 on layer (5)	 metal5
+Average number of tracks per gCell 5.04	 on layer (6)	 metal6
+Average number of tracks per gCell 1.76	 on layer (7)	 metal7
+Average number of tracks per gCell 1.76	 on layer (8)	 metal8
+Average number of tracks per gCell 0.90	 on layer (9)	 metal9
+Average number of tracks per gCell 0.90	 on layer (10)	 metal10
+Number of gCells = 26010
+Current Stage stats:
+[End of Build Congestion map] Elapsed real time: 0:00:00 
+[End of Build Congestion map] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Build Congestion map] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[End of Build Congestion map] Total (MB): Used   26  Alloctr   27  Proc 1274 
+Total stats:
+[End of Build Data] Elapsed real time: 0:00:00 
+[End of Build Data] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Build Data] Stage (MB): Used    1  Alloctr    1  Proc    0 
+[End of Build Data] Total (MB): Used   26  Alloctr   27  Proc 1274 
+Current Stage stats:
+[End of Blocked Pin Detection] Elapsed real time: 0:00:00 
+[End of Blocked Pin Detection] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Blocked Pin Detection] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[End of Blocked Pin Detection] Total (MB): Used   26  Alloctr   27  Proc 1274 
+Information: Using 1 threads for routing. (ZRT-444)
+multi gcell levels ON
+
+Start GR phase 0
+Current Stage stats:
+[End of Initial Routing] Elapsed real time: 0:00:00 
+[End of Initial Routing] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Initial Routing] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[End of Initial Routing] Total (MB): Used   26  Alloctr   27  Proc 1274 
+Initial. Routing result:
+Initial. Both Dirs: Overflow =    56 Max = 6 GRCs =    45 (0.87%)
+Initial. H routing: Overflow =    12 Max = 6 (GRCs =  1) GRCs =     4 (0.15%)
+Initial. V routing: Overflow =    44 Max = 2 (GRCs =  6) GRCs =    41 (1.58%)
+Initial. metal1     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+Initial. metal2     Overflow =    35 Max = 2 (GRCs =  6) GRCs =    31 (1.19%)
+Initial. metal3     Overflow =    11 Max = 6 (GRCs =  1) GRCs =     3 (0.12%)
+Initial. metal4     Overflow =     8 Max = 1 (GRCs =  6) GRCs =    10 (0.38%)
+Initial. metal5     Overflow =     1 Max = 1 (GRCs =  1) GRCs =     1 (0.04%)
+Initial. metal6     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+Initial. metal7     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+Initial. metal8     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+Initial. metal9     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+Initial. metal10    Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+
+
+Density distribution:
+Layer    0.0  0.1  0.2  0.3  0.4  0.5  0.6  0.7  0.8  0.9  1.0  1.1  1.2  > 1.2 
+metal1   98.1 1.73 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.08 0.00 0.00 0.00
+metal2   44.2 11.7 16.3 4.38 6.77 9.15 2.00 2.69 0.73 0.00 1.11 0.15 0.00 0.65
+metal3   42.0 22.9 1.27 17.1 1.04 5.23 4.54 2.77 1.88 0.73 0.27 0.00 0.00 0.08
+metal4   44.9 25.8 0.54 15.4 0.00 0.23 7.69 0.08 3.31 0.00 1.77 0.00 0.19 0.04
+metal5   80.8 10.6 1.58 4.65 0.00 0.62 1.35 0.04 0.27 0.00 0.00 0.00 0.04 0.00
+metal6   87.2 9.88 0.00 2.00 0.00 0.00 0.73 0.00 0.08 0.00 0.12 0.00 0.00 0.00
+metal7   97.6 0.00 0.00 0.00 0.00 1.69 0.00 0.00 0.00 0.00 0.62 0.00 0.00 0.00
+metal8   99.6 0.00 0.00 0.00 0.00 0.31 0.00 0.00 0.00 0.00 0.04 0.00 0.00 0.00
+metal9   99.7 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.26 0.00 0.00 0.00
+metal10  95.2 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 4.73 0.00 0.00 0.00
+Total    78.6 8.45 2.01 4.45 0.80 1.76 1.66 0.57 0.64 0.07 0.87 0.02 0.02 0.08
+
+
+Initial. Total Wire Length = 5.22
+Initial. Layer metal1 wire length = 0.00
+Initial. Layer metal2 wire length = 2.50
+Initial. Layer metal3 wire length = 2.73
+Initial. Layer metal4 wire length = 0.00
+Initial. Layer metal5 wire length = 0.00
+Initial. Layer metal6 wire length = 0.00
+Initial. Layer metal7 wire length = 0.00
+Initial. Layer metal8 wire length = 0.00
+Initial. Layer metal9 wire length = 0.00
+Initial. Layer metal10 wire length = 0.00
+Initial. Total Number of Contacts = 7
+Initial. Via via1_4 count = 5
+Initial. Via via2_8 count = 1
+Initial. Via via3_2 count = 1
+Initial. Via via4_0 count = 0
+Initial. Via via5_0 count = 0
+Initial. Via via6_0 count = 0
+Initial. Via via7_0 count = 0
+Initial. Via via8_0 count = 0
+Initial. Via via9_0 count = 0
+Initial. completed.
+
+Start GR phase 1
+Current Stage stats:
+[End of Phase1 Routing] Elapsed real time: 0:00:00 
+[End of Phase1 Routing] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Phase1 Routing] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[End of Phase1 Routing] Total (MB): Used   26  Alloctr   27  Proc 1274 
+phase1. Routing result:
+phase1. Both Dirs: Overflow =    56 Max = 6 GRCs =    45 (0.87%)
+phase1. H routing: Overflow =    12 Max = 6 (GRCs =  1) GRCs =     4 (0.15%)
+phase1. V routing: Overflow =    44 Max = 2 (GRCs =  6) GRCs =    41 (1.58%)
+phase1. metal1     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase1. metal2     Overflow =    35 Max = 2 (GRCs =  6) GRCs =    31 (1.19%)
+phase1. metal3     Overflow =    11 Max = 6 (GRCs =  1) GRCs =     3 (0.12%)
+phase1. metal4     Overflow =     8 Max = 1 (GRCs =  6) GRCs =    10 (0.38%)
+phase1. metal5     Overflow =     1 Max = 1 (GRCs =  1) GRCs =     1 (0.04%)
+phase1. metal6     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase1. metal7     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase1. metal8     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase1. metal9     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase1. metal10    Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+
+
+Density distribution:
+Layer    0.0  0.1  0.2  0.3  0.4  0.5  0.6  0.7  0.8  0.9  1.0  1.1  1.2  > 1.2 
+metal1   98.1 1.73 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.08 0.00 0.00 0.00
+metal2   44.2 11.7 16.3 4.38 6.77 9.15 2.00 2.69 0.73 0.00 1.11 0.15 0.00 0.65
+metal3   42.0 22.9 1.27 17.1 1.04 5.23 4.54 2.77 1.88 0.73 0.27 0.00 0.00 0.08
+metal4   44.9 25.8 0.54 15.4 0.00 0.23 7.69 0.08 3.31 0.00 1.77 0.00 0.19 0.04
+metal5   80.8 10.6 1.58 4.65 0.00 0.62 1.35 0.04 0.27 0.00 0.00 0.00 0.04 0.00
+metal6   87.2 9.88 0.00 2.00 0.00 0.00 0.73 0.00 0.08 0.00 0.12 0.00 0.00 0.00
+metal7   97.6 0.00 0.00 0.00 0.00 1.69 0.00 0.00 0.00 0.00 0.62 0.00 0.00 0.00
+metal8   99.6 0.00 0.00 0.00 0.00 0.31 0.00 0.00 0.00 0.00 0.04 0.00 0.00 0.00
+metal9   99.7 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.26 0.00 0.00 0.00
+metal10  95.2 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 4.73 0.00 0.00 0.00
+Total    78.6 8.45 2.01 4.45 0.80 1.76 1.66 0.57 0.64 0.07 0.87 0.02 0.02 0.08
+
+
+phase1. Total Wire Length = 5.22
+phase1. Layer metal1 wire length = 0.00
+phase1. Layer metal2 wire length = 2.50
+phase1. Layer metal3 wire length = 2.73
+phase1. Layer metal4 wire length = 0.00
+phase1. Layer metal5 wire length = 0.00
+phase1. Layer metal6 wire length = 0.00
+phase1. Layer metal7 wire length = 0.00
+phase1. Layer metal8 wire length = 0.00
+phase1. Layer metal9 wire length = 0.00
+phase1. Layer metal10 wire length = 0.00
+phase1. Total Number of Contacts = 7
+phase1. Via via1_4 count = 5
+phase1. Via via2_8 count = 1
+phase1. Via via3_2 count = 1
+phase1. Via via4_0 count = 0
+phase1. Via via5_0 count = 0
+phase1. Via via6_0 count = 0
+phase1. Via via7_0 count = 0
+phase1. Via via8_0 count = 0
+phase1. Via via9_0 count = 0
+phase1. completed.
+
+Start GR phase 2
+Current Stage stats:
+[End of Phase2 Routing] Elapsed real time: 0:00:00 
+[End of Phase2 Routing] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Phase2 Routing] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[End of Phase2 Routing] Total (MB): Used   26  Alloctr   27  Proc 1274 
+phase2. Routing result:
+phase2. Both Dirs: Overflow =    56 Max = 6 GRCs =    45 (0.87%)
+phase2. H routing: Overflow =    12 Max = 6 (GRCs =  1) GRCs =     4 (0.15%)
+phase2. V routing: Overflow =    44 Max = 2 (GRCs =  6) GRCs =    41 (1.58%)
+phase2. metal1     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase2. metal2     Overflow =    35 Max = 2 (GRCs =  6) GRCs =    31 (1.19%)
+phase2. metal3     Overflow =    11 Max = 6 (GRCs =  1) GRCs =     3 (0.12%)
+phase2. metal4     Overflow =     8 Max = 1 (GRCs =  6) GRCs =    10 (0.38%)
+phase2. metal5     Overflow =     1 Max = 1 (GRCs =  1) GRCs =     1 (0.04%)
+phase2. metal6     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase2. metal7     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase2. metal8     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase2. metal9     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase2. metal10    Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+
+
+Density distribution:
+Layer    0.0  0.1  0.2  0.3  0.4  0.5  0.6  0.7  0.8  0.9  1.0  1.1  1.2  > 1.2 
+metal1   98.1 1.73 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.08 0.00 0.00 0.00
+metal2   44.2 11.7 16.3 4.38 6.77 9.15 2.00 2.69 0.73 0.00 1.11 0.15 0.00 0.65
+metal3   42.0 22.9 1.27 17.1 1.04 5.23 4.54 2.77 1.88 0.73 0.27 0.00 0.00 0.08
+metal4   44.9 25.8 0.54 15.4 0.00 0.23 7.69 0.08 3.31 0.00 1.77 0.00 0.19 0.04
+metal5   80.8 10.6 1.58 4.65 0.00 0.62 1.35 0.04 0.27 0.00 0.00 0.00 0.04 0.00
+metal6   87.2 9.88 0.00 2.00 0.00 0.00 0.73 0.00 0.08 0.00 0.12 0.00 0.00 0.00
+metal7   97.6 0.00 0.00 0.00 0.00 1.69 0.00 0.00 0.00 0.00 0.62 0.00 0.00 0.00
+metal8   99.6 0.00 0.00 0.00 0.00 0.31 0.00 0.00 0.00 0.00 0.04 0.00 0.00 0.00
+metal9   99.7 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.26 0.00 0.00 0.00
+metal10  95.2 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 4.73 0.00 0.00 0.00
+Total    78.6 8.45 2.01 4.45 0.80 1.76 1.66 0.57 0.64 0.07 0.87 0.02 0.02 0.08
+
+
+phase2. Total Wire Length = 5.22
+phase2. Layer metal1 wire length = 0.00
+phase2. Layer metal2 wire length = 2.50
+phase2. Layer metal3 wire length = 2.73
+phase2. Layer metal4 wire length = 0.00
+phase2. Layer metal5 wire length = 0.00
+phase2. Layer metal6 wire length = 0.00
+phase2. Layer metal7 wire length = 0.00
+phase2. Layer metal8 wire length = 0.00
+phase2. Layer metal9 wire length = 0.00
+phase2. Layer metal10 wire length = 0.00
+phase2. Total Number of Contacts = 7
+phase2. Via via1_4 count = 5
+phase2. Via via2_8 count = 1
+phase2. Via via3_2 count = 1
+phase2. Via via4_0 count = 0
+phase2. Via via5_0 count = 0
+phase2. Via via6_0 count = 0
+phase2. Via via7_0 count = 0
+phase2. Via via8_0 count = 0
+phase2. Via via9_0 count = 0
+phase2. completed.
+[End of Whole Chip Routing] Elapsed real time: 0:00:00 
+[End of Whole Chip Routing] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Whole Chip Routing] Stage (MB): Used    1  Alloctr    1  Proc    0 
+[End of Whole Chip Routing] Total (MB): Used   26  Alloctr   27  Proc 1274 
+
+Information: Global Routing terminated early: true (ZRT-103)
+
+Congestion utilization per direction:
+Average vertical track utilization   = 14.00 %
+Peak    vertical track utilization   = 120.00 %
+Average horizontal track utilization = 10.41 %
+Peak    horizontal track utilization = 93.75 %
+
+Current Stage stats:
+[GR: Done] Elapsed real time: 0:00:00 
+[GR: Done] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[GR: Done] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[GR: Done] Total (MB): Used   26  Alloctr   26  Proc 1274 
+GR Total stats:
+[GR: Done] Elapsed real time: 0:00:00 
+[GR: Done] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[GR: Done] Stage (MB): Used    1  Alloctr    1  Proc    0 
+[GR: Done] Total (MB): Used   26  Alloctr   26  Proc 1274 
+Updating congestion ...
+Final total stats:
+[End of Global Routing] Elapsed real time: 0:00:00 
+[End of Global Routing] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Global Routing] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[End of Global Routing] Total (MB): Used   25  Alloctr   25  Proc 1274 
+[ECO: GR] Elapsed real time: 0:00:00 
+[ECO: GR] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[ECO: GR] Stage (MB): Used   22  Alloctr   22  Proc    0 
+[ECO: GR] Total (MB): Used   25  Alloctr   25  Proc 1274 
+
+Start track assignment
+
+Printing options for 'set_route_zrt_common_options'
+
+Printing options for 'set_route_zrt_track_options'
+-timing_driven                                          :	 true                
+
+Information: Using 1 threads for routing. (ZRT-444)
+
+[Track Assign: Read routes] Elapsed real time: 0:00:00 
+[Track Assign: Read routes] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[Track Assign: Read routes] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[Track Assign: Read routes] Total (MB): Used   21  Alloctr   21  Proc 1274 
+
+Start initial assignment
+
+Assign Horizontal partitions, iteration 0
+Routed partition 1/11      
+Routed partition 2/11      
+Routed partition 3/11      
+Routed partition 4/11      
+Routed partition 5/11      
+Routed partition 6/11      
+Routed partition 7/11      
+Routed partition 8/11      
+Routed partition 9/11      
+Routed partition 10/11     
+Routed partition 11/11     
+
+Assign Vertical partitions, iteration 0
+Routed partition 1/11      
+Routed partition 2/11      
+Routed partition 3/11      
+Routed partition 4/11      
+Routed partition 5/11      
+Routed partition 6/11      
+Routed partition 7/11      
+Routed partition 8/11      
+Routed partition 9/11      
+Routed partition 10/11     
+Routed partition 11/11     
+
+Number of wires with overlap after iteration 0 = 9 of 18
+
+
+[Track Assign: Iteration 0] Elapsed real time: 0:00:00 
+[Track Assign: Iteration 0] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[Track Assign: Iteration 0] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[Track Assign: Iteration 0] Total (MB): Used   21  Alloctr   22  Proc 1274 
+
+Reroute to fix overlaps
+
+Assign Horizontal partitions, iteration 1
+Routed partition 1/11      
+Routed partition 2/11      
+Routed partition 3/11      
+Routed partition 4/11      
+Routed partition 5/11      
+Routed partition 6/11      
+Routed partition 7/11      
+Routed partition 8/11      
+Routed partition 9/11      
+Routed partition 10/11     
+Routed partition 11/11     
+
+Assign Vertical partitions, iteration 1
+Routed partition 1/11      
+Routed partition 2/11      
+Routed partition 3/11      
+Routed partition 4/11      
+Routed partition 5/11      
+Routed partition 6/11      
+Routed partition 7/11      
+Routed partition 8/11      
+Routed partition 9/11      
+Routed partition 10/11     
+Routed partition 11/11     
+
+[Track Assign: Iteration 1] Elapsed real time: 0:00:00 
+[Track Assign: Iteration 1] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[Track Assign: Iteration 1] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[Track Assign: Iteration 1] Total (MB): Used   21  Alloctr   22  Proc 1274 
+
+Number of wires with overlap after iteration 1 = 4 of 11
+
+
+Wire length and via report:
+---------------------------
+Number of metal1 wires: 0 		  : 0
+Number of metal2 wires: 8 		 via1_4: 5
+Number of metal3 wires: 2 		 via2_8: 3
+Number of metal4 wires: 1 		 via3_2: 1
+Number of metal5 wires: 0 		 via4_0: 0
+Number of metal6 wires: 0 		 via5_0: 0
+Number of metal7 wires: 0 		 via6_0: 0
+Number of metal8 wires: 0 		 via7_0: 0
+Number of metal9 wires: 0 		 via8_0: 0
+Number of metal10 wires: 0 		 via9_0: 0
+Total number of wires: 11 		 vias: 9
+
+Total metal1 wire length: 0.0
+Total metal2 wire length: 6.1
+Total metal3 wire length: 4.0
+Total metal4 wire length: 0.1
+Total metal5 wire length: 0.0
+Total metal6 wire length: 0.0
+Total metal7 wire length: 0.0
+Total metal8 wire length: 0.0
+Total metal9 wire length: 0.0
+Total metal10 wire length: 0.0
+Total wire length: 10.1
+
+Longest metal1 wire length: 0.0
+Longest metal2 wire length: 1.4
+Longest metal3 wire length: 2.8
+Longest metal4 wire length: 0.1
+Longest metal5 wire length: 0.0
+Longest metal6 wire length: 0.0
+Longest metal7 wire length: 0.0
+Longest metal8 wire length: 0.0
+Longest metal9 wire length: 0.0
+Longest metal10 wire length: 0.0
+
+
+[Track Assign: Done] Elapsed real time: 0:00:00 
+[Track Assign: Done] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[Track Assign: Done] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[Track Assign: Done] Total (MB): Used   20  Alloctr   21  Proc 1274 
+[ECO: CDR] Elapsed real time: 0:00:00 
+[ECO: CDR] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[ECO: CDR] Stage (MB): Used   18  Alloctr   18  Proc    0 
+[ECO: CDR] Total (MB): Used   20  Alloctr   21  Proc 1274 
+Printing options for 'set_route_zrt_common_options'
+
+Printing options for 'set_route_zrt_detail_options'
+-timing_driven                                          :	 true                
+
+Total number of nets = 1177, of which 0 are not extracted
+Total number of open nets = 0, of which 0 are frozen
+Information: Using 1 threads for routing. (ZRT-444)
+Start DR iteration 0: uniform partition
+Routed	1/25 Partitions, Violations =	0
+Routed	2/25 Partitions, Violations =	0
+Routed	3/25 Partitions, Violations =	0
+Routed	4/25 Partitions, Violations =	0
+Routed	5/25 Partitions, Violations =	0
+Routed	6/25 Partitions, Violations =	0
+Routed	7/25 Partitions, Violations =	0
+Routed	8/25 Partitions, Violations =	0
+Routed	9/25 Partitions, Violations =	0
+Routed	10/25 Partitions, Violations =	0
+Routed	11/25 Partitions, Violations =	0
+Routed	12/25 Partitions, Violations =	0
+Routed	13/25 Partitions, Violations =	0
+Routed	14/25 Partitions, Violations =	0
+Routed	15/25 Partitions, Violations =	0
+Routed	16/25 Partitions, Violations =	0
+Routed	17/25 Partitions, Violations =	13
+Routed	18/25 Partitions, Violations =	13
+Routed	19/25 Partitions, Violations =	13
+Routed	20/25 Partitions, Violations =	4
+Routed	21/25 Partitions, Violations =	4
+Routed	22/25 Partitions, Violations =	4
+Routed	23/25 Partitions, Violations =	4
+Routed	24/25 Partitions, Violations =	4
+Routed	25/25 Partitions, Violations =	4
+
+DRC-SUMMARY:
+	@@@@@@@ TOTAL VIOLATIONS =	4
+	Less than minimum width : 1
+	Short : 3
+
+[Iter 0] Elapsed real time: 0:00:00 
+[Iter 0] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[Iter 0] Stage (MB): Used    4  Alloctr    5  Proc    0 
+[Iter 0] Total (MB): Used   25  Alloctr   26  Proc 1274 
+
+End DR iteration 0 with 25 parts
+
+Start DR iteration 1: non-uniform partition
+Routed	1/1 Partitions, Violations =	0
+
+DRC-SUMMARY:
+	@@@@@@@ TOTAL VIOLATIONS =	0
+
+[Iter 1] Elapsed real time: 0:00:00 
+[Iter 1] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[Iter 1] Stage (MB): Used    5  Alloctr    5  Proc    0 
+[Iter 1] Total (MB): Used   25  Alloctr   26  Proc 1274 
+
+End DR iteration 1 with 1 parts
+
+Finish DR since reached 0 DRC
+
+Information: Detail Routing terminated early because DRCs were not converging: false (ZRT-312)
+
+DR finished with 0 violations
+
+
+DRC-SUMMARY:
+	@@@@@@@ TOTAL VIOLATIONS =	0
+
+
+Total Wire Length =                    13698 micron
+Total Number of Contacts =             9105
+Total Number of Wires =                8076
+Total Number of PtConns =              3
+Total Number of Routed Wires =       8076
+Total Routed Wire Length =           13698 micron
+Total Number of Routed Contacts =       9105
+	Layer      metal1 :        162 micron
+	Layer      metal2 :       3652 micron
+	Layer      metal3 :       5280 micron
+	Layer      metal4 :       3052 micron
+	Layer      metal5 :        829 micron
+	Layer      metal6 :        483 micron
+	Layer      metal7 :         80 micron
+	Layer      metal8 :         15 micron
+	Layer      metal9 :          6 micron
+	Layer     metal10 :        139 micron
+	Via        via9_0 :         30
+	Via        via8_0 :         30
+	Via        via7_0 :         32
+	Via        via6_0 :         47
+	Via        via5_0 :        199
+	Via        via4_0 :        356
+	Via        via3_2 :       1070
+	Via        via2_8 :       3458
+	Via   via2_8(rot) :          5
+	Via        via2_5 :         40
+	Via        via1_4 :       1909
+	Via   via1_4(rot) :       1805
+	Via   via1_3(rot) :          3
+	Via        via1_5 :         37
+	Via   via1_5(rot) :         84
+
+ 
+Redundant via conversion report:
+--------------------------------
+
+  Total optimized via conversion rate =  0.00% (0 / 9105 vias)
+ 
+    Layer via1       =  0.00% (0      / 3838    vias)
+        Un-optimized = 100.00% (3838    vias)
+    Layer via2       =  0.00% (0      / 3503    vias)
+        Un-optimized = 100.00% (3503    vias)
+    Layer via3       =  0.00% (0      / 1070    vias)
+        Un-optimized = 100.00% (1070    vias)
+    Layer via4       =  0.00% (0      / 356     vias)
+        Un-optimized = 100.00% (356     vias)
+    Layer via5       =  0.00% (0      / 199     vias)
+        Un-optimized = 100.00% (199     vias)
+    Layer via6       =  0.00% (0      / 47      vias)
+        Un-optimized = 100.00% (47      vias)
+    Layer via7       =  0.00% (0      / 32      vias)
+        Un-optimized = 100.00% (32      vias)
+    Layer via8       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+    Layer via9       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+ 
+  Total double via conversion rate    =  0.00% (0 / 9105 vias)
+ 
+    Layer via1       =  0.00% (0      / 3838    vias)
+    Layer via2       =  0.00% (0      / 3503    vias)
+    Layer via3       =  0.00% (0      / 1070    vias)
+    Layer via4       =  0.00% (0      / 356     vias)
+    Layer via5       =  0.00% (0      / 199     vias)
+    Layer via6       =  0.00% (0      / 47      vias)
+    Layer via7       =  0.00% (0      / 32      vias)
+    Layer via8       =  0.00% (0      / 30      vias)
+    Layer via9       =  0.00% (0      / 30      vias)
+ 
+  The optimized via conversion rate based on total routed via count =  0.00% (0 / 9105 vias)
+ 
+    Layer via1       =  0.00% (0      / 3838    vias)
+        Un-optimized = 100.00% (3838    vias)
+    Layer via2       =  0.00% (0      / 3503    vias)
+        Un-optimized = 100.00% (3503    vias)
+    Layer via3       =  0.00% (0      / 1070    vias)
+        Un-optimized = 100.00% (1070    vias)
+    Layer via4       =  0.00% (0      / 356     vias)
+        Un-optimized = 100.00% (356     vias)
+    Layer via5       =  0.00% (0      / 199     vias)
+        Un-optimized = 100.00% (199     vias)
+    Layer via6       =  0.00% (0      / 47      vias)
+        Un-optimized = 100.00% (47      vias)
+    Layer via7       =  0.00% (0      / 32      vias)
+        Un-optimized = 100.00% (32      vias)
+    Layer via8       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+    Layer via9       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+ 
+
+
+
+Begin timing optimization in DR ...
+
+Printing options for 'set_route_zrt_common_options'
+
+Printing options for 'set_route_zrt_detail_options'
+-timing_driven                                          :	 true                
+
+[Dr init] Elapsed real time: 0:00:00 
+[Dr init] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[Dr init] Stage (MB): Used    3  Alloctr    3  Proc    0 
+[Dr init] Total (MB): Used   24  Alloctr   25  Proc 1274 
+
+Begin timing soft drc check ...
+
+Created 0 soft drcs
+
+
+DRC-SUMMARY:
+	@@@@@@@ TOTAL VIOLATIONS =	0
+[SOFT DRC] Elapsed real time: 0:00:00 
+[SOFT DRC] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[SOFT DRC] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[SOFT DRC] Total (MB): Used   24  Alloctr   25  Proc 1274 
+[DR] Elapsed real time: 0:00:00 
+[DR] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[DR] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[DR] Total (MB): Used   20  Alloctr   21  Proc 1274 
+[DR: Done] Elapsed real time: 0:00:00 
+[DR: Done] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[DR: Done] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[DR: Done] Total (MB): Used   20  Alloctr   21  Proc 1274 
+
+
+Finished timing optimization in DR ...
+
+
+Nets that have been changed:
+Net 1 = intadd_1\/SUM[1]
+Net 2 = intadd_0\/A[8]
+Net 3 = PP2_tmp[15]
+Net 4 = PP2_tmp[10]
+Net 5 = intadd_0\/A[2]
+Net 6 = intadd_4\/n1
+Net 7 = intadd_2\/SUM[2]
+Net 8 = intadd_3\/n1
+Net 9 = intadd_1\/SUM[2]
+Net 10 = intadd_10\/A[3]
+Net 11 = intadd_6\/A[3]
+Net 12 = intadd_8\/A[3]
+Net 13 = PP2_tmp[18]
+Net 14 = intadd_7\/A[3]
+Net 15 = intadd_7\/A[2]
+Net 16 = PP2_tmp[17]
+Net 17 = intadd_0\/A[9]
+Net 18 = PP2_tmp[16]
+Net 19 = PP8_tmp[22]
+Net 20 = PP5_tmp[21]
+Net 21 = PP5_tmp[20]
+Net 22 = intadd_14\/A[2]
+Net 23 = intadd_13\/A[2]
+Net 24 = PP2_tmp[8]
+Net 25 = PP2_tmp[7]
+Net 26 = PP8_tmp[29]
+Net 27 = intadd_19\/SUM[1]
+Net 28 = PP8_tmp[23]
+Net 29 = PP8_tmp[25]
+Net 30 = intadd_10\/A[2]
+Net 31 = n941
+Net 32 = PP8_tmp[28]
+Net 33 = intadd_11\/A[2]
+Net 34 = intadd_11\/A[3]
+Net 35 = n937
+Net 36 = intadd_21\/A[2]
+Net 37 = n925
+Net 38 = n954
+Net 39 = PP8_tmp[24]
+Net 40 = intadd_19\/A[2]
+Net 41 = intadd_10\/A[1]
+Net 42 = PP8_tmp[27]
+Net 43 = intadd_9\/A[2]
+Net 44 = n980
+Net 45 = intadd_9\/A[3]
+Net 46 = n976
+Net 47 = n968
+Net 48 = n966
+Net 49 = n964
+Net 50 = intadd_16\/A[2]
+Net 51 = PP5_tmp[15]
+Net 52 = intadd_2\/A[1]
+Net 53 = PP8_tmp[17]
+Net 54 = PP5_tmp[16]
+Net 55 = PP8_tmp[18]
+Net 56 = PP5_tmp[17]
+Net 57 = PP8_tmp[20]
+Net 58 = PP5_tmp[19]
+Net 59 = PP2_tmp[6]
+Net 60 = intadd_13\/A[1]
+Net 61 = intadd_14\/A[1]
+Net 62 = intadd_12\/A[1]
+Net 63 = PP5_tmp[10]
+Net 64 = PP5_tmp[11]
+Net 65 = PP2_tmp[5]
+Net 66 = PP4_tmp[7]
+Net 67 = n1020
+Net 68 = PP8_tmp[30]
+Net 69 = intadd_19\/A[0]
+Net 70 = PP8_tmp[26]
+Net 71 = intadd_6\/A[1]
+Net 72 = PP5_tmp[14]
+Net 73 = PP8_tmp[14]
+Net 74 = intadd_4\/A[2]
+Net 75 = PP5_tmp[13]
+Net 76 = PP2_tmp[23]
+Net 77 = PP5_tmp[31]
+Net 78 = N243
+Net 79 = n1096
+Net 80 = n1090
+Net 81 = n1463
+Net 82 = n1084
+Net 83 = n1465
+Net 84 = M_tmp[12]
+Net 85 = M_tmp[11]
+Net 86 = M_tmp[10]
+Net 87 = M_tmp[9]
+Net 88 = n1443
+Total number of changed nets = 88 (out of 1177)
+
+[DR: Done] Elapsed real time: 0:00:00 
+[DR: Done] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[DR: Done] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[DR: Done] Total (MB): Used   20  Alloctr   21  Proc 1274 
+[ECO: DR] Elapsed real time: 0:00:01 
+[ECO: DR] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[ECO: DR] Stage (MB): Used   18  Alloctr   18  Proc    0 
+[ECO: DR] Total (MB): Used   20  Alloctr   21  Proc 1274 
+
+ECO Route finished with 0 open nets, of which 0 are frozen
+
+ECO Route finished with 0 violations
+
+DRC-SUMMARY:
+	@@@@@@@ TOTAL VIOLATIONS =	0
+
+
+
+Total Wire Length =                    13698 micron
+Total Number of Contacts =             9105
+Total Number of Wires =                8076
+Total Number of PtConns =              3
+Total Number of Routed Wires =       8076
+Total Routed Wire Length =           13698 micron
+Total Number of Routed Contacts =       9105
+	Layer      metal1 :        162 micron
+	Layer      metal2 :       3652 micron
+	Layer      metal3 :       5280 micron
+	Layer      metal4 :       3052 micron
+	Layer      metal5 :        829 micron
+	Layer      metal6 :        483 micron
+	Layer      metal7 :         80 micron
+	Layer      metal8 :         15 micron
+	Layer      metal9 :          6 micron
+	Layer     metal10 :        139 micron
+	Via        via9_0 :         30
+	Via        via8_0 :         30
+	Via        via7_0 :         32
+	Via        via6_0 :         47
+	Via        via5_0 :        199
+	Via        via4_0 :        356
+	Via        via3_2 :       1070
+	Via        via2_8 :       3458
+	Via   via2_8(rot) :          5
+	Via        via2_5 :         40
+	Via        via1_4 :       1909
+	Via   via1_4(rot) :       1805
+	Via   via1_3(rot) :          3
+	Via        via1_5 :         37
+	Via   via1_5(rot) :         84
+
+ 
+Redundant via conversion report:
+--------------------------------
+
+  Total optimized via conversion rate =  0.00% (0 / 9105 vias)
+ 
+    Layer via1       =  0.00% (0      / 3838    vias)
+        Un-optimized = 100.00% (3838    vias)
+    Layer via2       =  0.00% (0      / 3503    vias)
+        Un-optimized = 100.00% (3503    vias)
+    Layer via3       =  0.00% (0      / 1070    vias)
+        Un-optimized = 100.00% (1070    vias)
+    Layer via4       =  0.00% (0      / 356     vias)
+        Un-optimized = 100.00% (356     vias)
+    Layer via5       =  0.00% (0      / 199     vias)
+        Un-optimized = 100.00% (199     vias)
+    Layer via6       =  0.00% (0      / 47      vias)
+        Un-optimized = 100.00% (47      vias)
+    Layer via7       =  0.00% (0      / 32      vias)
+        Un-optimized = 100.00% (32      vias)
+    Layer via8       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+    Layer via9       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+ 
+  Total double via conversion rate    =  0.00% (0 / 9105 vias)
+ 
+    Layer via1       =  0.00% (0      / 3838    vias)
+    Layer via2       =  0.00% (0      / 3503    vias)
+    Layer via3       =  0.00% (0      / 1070    vias)
+    Layer via4       =  0.00% (0      / 356     vias)
+    Layer via5       =  0.00% (0      / 199     vias)
+    Layer via6       =  0.00% (0      / 47      vias)
+    Layer via7       =  0.00% (0      / 32      vias)
+    Layer via8       =  0.00% (0      / 30      vias)
+    Layer via9       =  0.00% (0      / 30      vias)
+ 
+  The optimized via conversion rate based on total routed via count =  0.00% (0 / 9105 vias)
+ 
+    Layer via1       =  0.00% (0      / 3838    vias)
+        Un-optimized = 100.00% (3838    vias)
+    Layer via2       =  0.00% (0      / 3503    vias)
+        Un-optimized = 100.00% (3503    vias)
+    Layer via3       =  0.00% (0      / 1070    vias)
+        Un-optimized = 100.00% (1070    vias)
+    Layer via4       =  0.00% (0      / 356     vias)
+        Un-optimized = 100.00% (356     vias)
+    Layer via5       =  0.00% (0      / 199     vias)
+        Un-optimized = 100.00% (199     vias)
+    Layer via6       =  0.00% (0      / 47      vias)
+        Un-optimized = 100.00% (47      vias)
+    Layer via7       =  0.00% (0      / 32      vias)
+        Un-optimized = 100.00% (32      vias)
+    Layer via8       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+    Layer via9       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+ 
+
+Total number of nets = 1177
+0 open nets, of which 0 are frozen
+Total number of excluded ports = 0 ports of 0 unplaced cells connected to 0 nets
+                                 0 ports without pins of 0 cells connected to 0 nets
+                                 0 ports of 0 cover cells connected to 0 non-pg nets
+Total number of DRCs = 0
+Total number of antenna violations = antenna checking not active
+Total number of voltage-area violations = no voltage-areas defined
+Total Wire Length =                    13698 micron
+Total Number of Contacts =             9105
+Total Number of Wires =                8076
+Total Number of PtConns =              3
+Total Number of Routed Wires =       8076
+Total Routed Wire Length =           13698 micron
+Total Number of Routed Contacts =       9105
+	Layer      metal1 :        162 micron
+	Layer      metal2 :       3652 micron
+	Layer      metal3 :       5280 micron
+	Layer      metal4 :       3052 micron
+	Layer      metal5 :        829 micron
+	Layer      metal6 :        483 micron
+	Layer      metal7 :         80 micron
+	Layer      metal8 :         15 micron
+	Layer      metal9 :          6 micron
+	Layer     metal10 :        139 micron
+	Via        via9_0 :         30
+	Via        via8_0 :         30
+	Via        via7_0 :         32
+	Via        via6_0 :         47
+	Via        via5_0 :        199
+	Via        via4_0 :        356
+	Via        via3_2 :       1070
+	Via        via2_8 :       3458
+	Via   via2_8(rot) :          5
+	Via        via2_5 :         40
+	Via        via1_4 :       1909
+	Via   via1_4(rot) :       1805
+	Via   via1_3(rot) :          3
+	Via        via1_5 :         37
+	Via   via1_5(rot) :         84
+
+ 
+Redundant via conversion report:
+--------------------------------
+
+  Total optimized via conversion rate =  0.00% (0 / 9105 vias)
+ 
+    Layer via1       =  0.00% (0      / 3838    vias)
+        Un-optimized = 100.00% (3838    vias)
+    Layer via2       =  0.00% (0      / 3503    vias)
+        Un-optimized = 100.00% (3503    vias)
+    Layer via3       =  0.00% (0      / 1070    vias)
+        Un-optimized = 100.00% (1070    vias)
+    Layer via4       =  0.00% (0      / 356     vias)
+        Un-optimized = 100.00% (356     vias)
+    Layer via5       =  0.00% (0      / 199     vias)
+        Un-optimized = 100.00% (199     vias)
+    Layer via6       =  0.00% (0      / 47      vias)
+        Un-optimized = 100.00% (47      vias)
+    Layer via7       =  0.00% (0      / 32      vias)
+        Un-optimized = 100.00% (32      vias)
+    Layer via8       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+    Layer via9       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+ 
+  Total double via conversion rate    =  0.00% (0 / 9105 vias)
+ 
+    Layer via1       =  0.00% (0      / 3838    vias)
+    Layer via2       =  0.00% (0      / 3503    vias)
+    Layer via3       =  0.00% (0      / 1070    vias)
+    Layer via4       =  0.00% (0      / 356     vias)
+    Layer via5       =  0.00% (0      / 199     vias)
+    Layer via6       =  0.00% (0      / 47      vias)
+    Layer via7       =  0.00% (0      / 32      vias)
+    Layer via8       =  0.00% (0      / 30      vias)
+    Layer via9       =  0.00% (0      / 30      vias)
+ 
+  The optimized via conversion rate based on total routed via count =  0.00% (0 / 9105 vias)
+ 
+    Layer via1       =  0.00% (0      / 3838    vias)
+        Un-optimized = 100.00% (3838    vias)
+    Layer via2       =  0.00% (0      / 3503    vias)
+        Un-optimized = 100.00% (3503    vias)
+    Layer via3       =  0.00% (0      / 1070    vias)
+        Un-optimized = 100.00% (1070    vias)
+    Layer via4       =  0.00% (0      / 356     vias)
+        Un-optimized = 100.00% (356     vias)
+    Layer via5       =  0.00% (0      / 199     vias)
+        Un-optimized = 100.00% (199     vias)
+    Layer via6       =  0.00% (0      / 47      vias)
+        Un-optimized = 100.00% (47      vias)
+    Layer via7       =  0.00% (0      / 32      vias)
+        Un-optimized = 100.00% (32      vias)
+    Layer via8       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+    Layer via9       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+ 
+Topology ECO iteration 1 ended with 0 qualifying violations.
+Updating the database ...
+...updated 88 nets
+[ECO: End] Elapsed real time: 0:00:01 
+[ECO: End] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[ECO: End] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[ECO: End] Total (MB): Used    2  Alloctr    3  Proc 1274 
+Information: RC extraction has been freed. (PSYN-503)
+ROPT:    Incremental Stage Eco Route Done             Wed Apr 29 04:35:11 2026
+
+  Loading design 'Booth_Multiplier'
+
+
+
+
+Information: Library Manufacturing Grid(GridResolution) : 10
+Information: Time Unit from Milkyway design library: 'ns' 
+Information: Design Library and main library timing units are matched - 1.000 ns. 
+Information: Resistance Unit from Milkyway design library: 'kohm' 
+Warning: Mismatch in the main library and the Milkyway library resistance units. In the main library it is 1000.000 kohm and in the Milkyway design library it is 1.000 kohm. Check and correct the resistance units in the .tf and .db files. (PSYN-476)
+Information: Capacitance Unit from Milkyway design library: 'pf' 
+Warning: Mismatch in the main and the Milkyway library capacitance units. In the main library it is 0.001 pf and in the Milkyway design library it is 1.000 pf. Check and correct the capacitance units in the .tf and .db files. (PSYN-477)
+Information: The distance unit in Capacitance and Resistance is 1 micron. (RCEX-007)
+Information: The RC model used is detail route TLU+. (RCEX-015)
+Information: Start mixed mode parasitic extraction. (RCEX-023)
+Information: Start rc extraction...
+Memory usage for extraction task 127 Mbytes -- main task 203 Mbytes.
+Information: Parasitic source is LPE. (RCEX-040)
+Information: Parasitic mode is RealRC. (RCEX-041)
+Information: Using virtual shield extraction. (RCEX-081)
+Information: Extraction mode is MIN_MAX. (RCEX-042)
+Information: Extraction derate is 25/25/25. (RCEX-043)
+Information: Coupling capacitances are lumped to ground. (RCEX-044)
+Information: Start back annotation for parasitic extraction. (RCEX-023)
+Information: End back annotation for parasitic extraction. (RCEX-023)
+Information: Start timing update for parasitic extraction. (RCEX-023)
+Information: End timing update for parasitic extraction. (RCEX-023)
+Information: End parasitic extraction. (RCEX-023)
+Information: Updating graph... (UID-83)
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : qor
+Design : Booth_Multiplier
+Version: L-2016.03-SP1
+Date   : Wed Apr 29 04:35:11 2026
+****************************************
+
+
+  Timing Path Group (none)
+  -----------------------------------
+  Levels of Logic:              32.00
+  Critical Path Length:          1.90
+  Critical Path Slack:         uninit
+  Critical Path Clk Period:       n/a
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:          0
+  Hierarchical Port Count:          0
+  Leaf Cell Count:                996
+  Buf/Inv Cell Count:              92
+  Buf Cell Count:                   3
+  Inv Cell Count:                  89
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:       820
+  Sequential Cell Count:          176
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:     1313.508011
+  Noncombinational Area:   821.407982
+  Buf/Inv Area:             50.008000
+  Total Buffer Area:             2.66
+  Total Inverter Area:          47.35
+  Macro/Black Box Area:      0.000000
+  Net Area:                  0.000000
+  Net XLength        :        6610.30
+  Net YLength        :        7237.68
+  -----------------------------------
+  Cell Area:              2134.915993
+  Design Area:            2134.915993
+  Net Length        :        13847.98
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:          1175
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: localhost.localdomain
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    0.00
+  Logic Optimization:                  0.00
+  Mapping Optimization:                0.11
+  -----------------------------------------
+  Overall Compile Time:                0.13
+  Overall Compile Wall Clock Time:     0.15
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  --------------------------------------------------------------------
+
+
+
+ROPT:    (SETUP) WNS: 0.0000 TNS: 0.0000  Number of Violating Path: 0
+ROPT:    (HOLD) WNS: 0.0000 TNS: 0.0000  Number of Violating Path: 0
+ROPT:    Number of DRC Violating Nets: 0
+ROPT:    Number of Route Violation: 0 
+1
+# --------------------------------------------------------------------------
+# 3. POST-ROUTE FIXING
+# --------------------------------------------------------------------------
+route_zrt_detail -incremental true
+Turn off antenna since no rule is specified
+Cell Min-Routing-Layer = metal1
+Cell Max-Routing-Layer = metal10
+Information: Multiple default contact via1_0 found for layer via1. (ZRT-021)
+Information: Multiple default contact via1_1 found for layer via1. (ZRT-021)
+Information: Multiple default contact via1_3 found for layer via1. (ZRT-021)
+Information: Multiple default contact via1_5 found for layer via1. (ZRT-021)
+Information: Multiple default contact via2_5 found for layer via2. (ZRT-021)
+Information: Multiple default contact via2_6 found for layer via2. (ZRT-021)
+Information: Multiple default contact via2_0 found for layer via2. (ZRT-021)
+Information: Multiple default contact via2_1 found for layer via2. (ZRT-021)
+Information: Multiple default contact via3_0 found for layer via3. (ZRT-021)
+Warning: The 'via1_4' via enclosure width is less than NDR width constraint of 'metal1' layer. (RT-066)
+Warning: The 'via1_4' via enclosure width is less than NDR width constraint of 'metal2' layer. (RT-066)
+Warning: The 'via2_8' via enclosure width is less than NDR width constraint of 'metal2' layer. (RT-066)
+Warning: The 'via2_8' via enclosure width is less than NDR width constraint of 'metal3' layer. (RT-066)
+Warning: The 'via3_2' via enclosure width is less than NDR width constraint of 'metal3' layer. (RT-066)
+Warning: The 'via3_2' via enclosure width is less than NDR width constraint of 'metal4' layer. (RT-066)
+Warning: The 'via4_0' via enclosure width is less than NDR width constraint of 'metal4' layer. (RT-066)
+Warning: The 'via4_0' via enclosure width is less than NDR width constraint of 'metal5' layer. (RT-066)
+Warning: The 'via5_0' via enclosure width is less than NDR width constraint of 'metal5' layer. (RT-066)
+Warning: The 'via5_0' via enclosure width is less than NDR width constraint of 'metal6' layer. (RT-066)
+Warning: The 'via6_0' via enclosure width is less than NDR width constraint of 'metal6' layer. (RT-066)
+Warning: The 'via6_0' via enclosure width is less than NDR width constraint of 'metal7' layer. (RT-066)
+Warning: The 'via7_0' via enclosure width is less than NDR width constraint of 'metal7' layer. (RT-066)
+Warning: The 'via7_0' via enclosure width is less than NDR width constraint of 'metal8' layer. (RT-066)
+Warning: The 'via8_0' via enclosure width is less than NDR width constraint of 'metal8' layer. (RT-066)
+Warning: The 'via8_0' via enclosure width is less than NDR width constraint of 'metal9' layer. (RT-066)
+Warning: The 'via9_0' via enclosure width is less than NDR width constraint of 'metal9' layer. (RT-066)
+Warning: The 'via9_0' via enclosure width is less than NDR width constraint of 'metal10' layer. (RT-066)
+Via on layer (via1) needs more than one tracks
+Warning: Layer metal1 pitch 0.140 may be too small: wire/via-down 0.140, wire/via-up 0.170. (ZRT-026)
+Printing options for 'set_route_zrt_common_options'
+
+Printing options for 'set_route_zrt_detail_options'
+
+
+Begin full DRC check ...
+
+Information: Using 1 threads for routing. (ZRT-444)
+Checked	1/4 Partitions, Violations =	0
+Checked	2/4 Partitions, Violations =	0
+Checked	3/4 Partitions, Violations =	0
+Checked	4/4 Partitions, Violations =	0
+[DRC CHECK] Elapsed real time: 0:00:00 
+[DRC CHECK] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[DRC CHECK] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[DRC CHECK] Total (MB): Used   25  Alloctr   26  Proc 1275 
+Printing options for 'set_route_zrt_common_options'
+
+Printing options for 'set_route_zrt_detail_options'
+
+[Dr init] Elapsed real time: 0:00:00 
+[Dr init] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[Dr init] Stage (MB): Used   21  Alloctr   21  Proc    1 
+[Dr init] Total (MB): Used   24  Alloctr   24  Proc 1275 
+Total number of nets = 1177, of which 0 are not extracted
+Total number of open nets = 0, of which 0 are frozen
+Information: Using 1 threads for routing. (ZRT-444)
+Routing in incremental mode, starting from iteration 5
+
+Finish DR since reached 0 DRC
+
+Information: Detail Routing terminated early because DRCs were not converging: false (ZRT-312)
+[DR] Elapsed real time: 0:00:00 
+[DR] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[DR] Stage (MB): Used   18  Alloctr   18  Proc    1 
+[DR] Total (MB): Used   20  Alloctr   21  Proc 1275 
+[DR: Done] Elapsed real time: 0:00:00 
+[DR: Done] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[DR: Done] Stage (MB): Used   18  Alloctr   18  Proc    1 
+[DR: Done] Total (MB): Used   20  Alloctr   21  Proc 1275 
+
+DR finished with 0 open nets, of which 0 are frozen
+
+DR finished with 0 violations
+
+DRC-SUMMARY:
+	@@@@@@@ TOTAL VIOLATIONS =	0
+
+
+
+Total Wire Length =                    13698 micron
+Total Number of Contacts =             9105
+Total Number of Wires =                8076
+Total Number of PtConns =              3
+Total Number of Routed Wires =       8076
+Total Routed Wire Length =           13698 micron
+Total Number of Routed Contacts =       9105
+	Layer      metal1 :        162 micron
+	Layer      metal2 :       3652 micron
+	Layer      metal3 :       5280 micron
+	Layer      metal4 :       3052 micron
+	Layer      metal5 :        829 micron
+	Layer      metal6 :        483 micron
+	Layer      metal7 :         80 micron
+	Layer      metal8 :         15 micron
+	Layer      metal9 :          6 micron
+	Layer     metal10 :        139 micron
+	Via        via9_0 :         30
+	Via        via8_0 :         30
+	Via        via7_0 :         32
+	Via        via6_0 :         47
+	Via        via5_0 :        199
+	Via        via4_0 :        356
+	Via        via3_2 :       1070
+	Via        via2_8 :       3458
+	Via   via2_8(rot) :          5
+	Via        via2_5 :         40
+	Via        via1_4 :       1909
+	Via   via1_4(rot) :       1805
+	Via   via1_3(rot) :          3
+	Via        via1_5 :         37
+	Via   via1_5(rot) :         84
+
+ 
+Redundant via conversion report:
+--------------------------------
+
+  Total optimized via conversion rate =  0.00% (0 / 9105 vias)
+ 
+    Layer via1       =  0.00% (0      / 3838    vias)
+        Un-optimized = 100.00% (3838    vias)
+    Layer via2       =  0.00% (0      / 3503    vias)
+        Un-optimized = 100.00% (3503    vias)
+    Layer via3       =  0.00% (0      / 1070    vias)
+        Un-optimized = 100.00% (1070    vias)
+    Layer via4       =  0.00% (0      / 356     vias)
+        Un-optimized = 100.00% (356     vias)
+    Layer via5       =  0.00% (0      / 199     vias)
+        Un-optimized = 100.00% (199     vias)
+    Layer via6       =  0.00% (0      / 47      vias)
+        Un-optimized = 100.00% (47      vias)
+    Layer via7       =  0.00% (0      / 32      vias)
+        Un-optimized = 100.00% (32      vias)
+    Layer via8       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+    Layer via9       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+ 
+  Total double via conversion rate    =  0.00% (0 / 9105 vias)
+ 
+    Layer via1       =  0.00% (0      / 3838    vias)
+    Layer via2       =  0.00% (0      / 3503    vias)
+    Layer via3       =  0.00% (0      / 1070    vias)
+    Layer via4       =  0.00% (0      / 356     vias)
+    Layer via5       =  0.00% (0      / 199     vias)
+    Layer via6       =  0.00% (0      / 47      vias)
+    Layer via7       =  0.00% (0      / 32      vias)
+    Layer via8       =  0.00% (0      / 30      vias)
+    Layer via9       =  0.00% (0      / 30      vias)
+ 
+  The optimized via conversion rate based on total routed via count =  0.00% (0 / 9105 vias)
+ 
+    Layer via1       =  0.00% (0      / 3838    vias)
+        Un-optimized = 100.00% (3838    vias)
+    Layer via2       =  0.00% (0      / 3503    vias)
+        Un-optimized = 100.00% (3503    vias)
+    Layer via3       =  0.00% (0      / 1070    vias)
+        Un-optimized = 100.00% (1070    vias)
+    Layer via4       =  0.00% (0      / 356     vias)
+        Un-optimized = 100.00% (356     vias)
+    Layer via5       =  0.00% (0      / 199     vias)
+        Un-optimized = 100.00% (199     vias)
+    Layer via6       =  0.00% (0      / 47      vias)
+        Un-optimized = 100.00% (47      vias)
+    Layer via7       =  0.00% (0      / 32      vias)
+        Un-optimized = 100.00% (32      vias)
+    Layer via8       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+    Layer via9       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+ 
+
+Total number of nets = 1177
+0 open nets, of which 0 are frozen
+Total number of excluded ports = 0 ports of 0 unplaced cells connected to 0 nets
+                                 0 ports without pins of 0 cells connected to 0 nets
+                                 0 ports of 0 cover cells connected to 0 non-pg nets
+Total number of DRCs = 0
+Total number of antenna violations = antenna checking not active
+Total number of voltage-area violations = no voltage-areas defined
+Topology ECO iteration 1 ended with 0 qualifying violations.
+Updating the database ...
+Information: RC extraction has been freed. (PSYN-503)
+1
+# --------------------------------------------------------------------------
+# 4. ROUTE QUALITY CHECK
+# --------------------------------------------------------------------------
+echo "==========================================================="
+===========================================================
+echo " ROUTE QUALITY CHECK"
+ ROUTE QUALITY CHECK
+echo "==========================================================="
+===========================================================
+verify_zrt_route
+Turn off antenna since no rule is specified
+Cell Min-Routing-Layer = metal1
+Cell Max-Routing-Layer = metal10
+Information: Multiple default contact via1_0 found for layer via1. (ZRT-021)
+Information: Multiple default contact via1_1 found for layer via1. (ZRT-021)
+Information: Multiple default contact via1_3 found for layer via1. (ZRT-021)
+Information: Multiple default contact via1_5 found for layer via1. (ZRT-021)
+Information: Multiple default contact via2_5 found for layer via2. (ZRT-021)
+Information: Multiple default contact via2_6 found for layer via2. (ZRT-021)
+Information: Multiple default contact via2_0 found for layer via2. (ZRT-021)
+Information: Multiple default contact via2_1 found for layer via2. (ZRT-021)
+Information: Multiple default contact via3_0 found for layer via3. (ZRT-021)
+Warning: The 'via1_4' via enclosure width is less than NDR width constraint of 'metal1' layer. (RT-066)
+Warning: The 'via1_4' via enclosure width is less than NDR width constraint of 'metal2' layer. (RT-066)
+Warning: The 'via2_8' via enclosure width is less than NDR width constraint of 'metal2' layer. (RT-066)
+Warning: The 'via2_8' via enclosure width is less than NDR width constraint of 'metal3' layer. (RT-066)
+Warning: The 'via3_2' via enclosure width is less than NDR width constraint of 'metal3' layer. (RT-066)
+Warning: The 'via3_2' via enclosure width is less than NDR width constraint of 'metal4' layer. (RT-066)
+Warning: The 'via4_0' via enclosure width is less than NDR width constraint of 'metal4' layer. (RT-066)
+Warning: The 'via4_0' via enclosure width is less than NDR width constraint of 'metal5' layer. (RT-066)
+Warning: The 'via5_0' via enclosure width is less than NDR width constraint of 'metal5' layer. (RT-066)
+Warning: The 'via5_0' via enclosure width is less than NDR width constraint of 'metal6' layer. (RT-066)
+Warning: The 'via6_0' via enclosure width is less than NDR width constraint of 'metal6' layer. (RT-066)
+Warning: The 'via6_0' via enclosure width is less than NDR width constraint of 'metal7' layer. (RT-066)
+Warning: The 'via7_0' via enclosure width is less than NDR width constraint of 'metal7' layer. (RT-066)
+Warning: The 'via7_0' via enclosure width is less than NDR width constraint of 'metal8' layer. (RT-066)
+Warning: The 'via8_0' via enclosure width is less than NDR width constraint of 'metal8' layer. (RT-066)
+Warning: The 'via8_0' via enclosure width is less than NDR width constraint of 'metal9' layer. (RT-066)
+Warning: The 'via9_0' via enclosure width is less than NDR width constraint of 'metal9' layer. (RT-066)
+Warning: The 'via9_0' via enclosure width is less than NDR width constraint of 'metal10' layer. (RT-066)
+Via on layer (via1) needs more than one tracks
+Warning: Layer metal1 pitch 0.140 may be too small: wire/via-down 0.140, wire/via-up 0.170. (ZRT-026)
+
+
+Start checking for open nets ... 
+
+Total number of nets = 1177, of which 0 are not extracted
+Total number of open nets = 0, of which 0 are frozen
+
+Check 1177 nets, 0 have Errors
+
+[CHECK OPEN NETS] Elapsed real time: 0:00:00 
+[CHECK OPEN NETS] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[CHECK OPEN NETS] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[CHECK OPEN NETS] Total (MB): Used   20  Alloctr   21  Proc 1275 
+Printing options for 'set_route_zrt_common_options'
+
+Printing options for 'set_route_zrt_detail_options'
+
+
+Begin full DRC check ...
+
+Information: Using 1 threads for routing. (ZRT-444)
+Checked	1/4 Partitions, Violations =	0
+Checked	2/4 Partitions, Violations =	0
+Checked	3/4 Partitions, Violations =	0
+Checked	4/4 Partitions, Violations =	0
+[DRC CHECK] Elapsed real time: 0:00:00 
+[DRC CHECK] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[DRC CHECK] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[DRC CHECK] Total (MB): Used   25  Alloctr   26  Proc 1275 
+Warning: No antenna rules defined, Skip antenna analysis. (ZRT-309)
+
+DRC-SUMMARY:
+	@@@@@@@ TOTAL VIOLATIONS =	0
+
+
+Total Wire Length =                    13698 micron
+Total Number of Contacts =             9105
+Total Number of Wires =                8076
+Total Number of PtConns =              3
+Total Number of Routed Wires =       8076
+Total Routed Wire Length =           13698 micron
+Total Number of Routed Contacts =       9105
+	Layer      metal1 :        162 micron
+	Layer      metal2 :       3652 micron
+	Layer      metal3 :       5280 micron
+	Layer      metal4 :       3052 micron
+	Layer      metal5 :        829 micron
+	Layer      metal6 :        483 micron
+	Layer      metal7 :         80 micron
+	Layer      metal8 :         15 micron
+	Layer      metal9 :          6 micron
+	Layer     metal10 :        139 micron
+	Via        via9_0 :         30
+	Via        via8_0 :         30
+	Via        via7_0 :         32
+	Via        via6_0 :         47
+	Via        via5_0 :        199
+	Via        via4_0 :        356
+	Via        via3_2 :       1070
+	Via        via2_8 :       3458
+	Via   via2_8(rot) :          5
+	Via        via2_5 :         40
+	Via        via1_4 :       1909
+	Via   via1_4(rot) :       1805
+	Via   via1_3(rot) :          3
+	Via        via1_5 :         37
+	Via   via1_5(rot) :         84
+
+ 
+Redundant via conversion report:
+--------------------------------
+
+  Total optimized via conversion rate =  0.00% (0 / 9105 vias)
+ 
+    Layer via1       =  0.00% (0      / 3838    vias)
+        Un-optimized = 100.00% (3838    vias)
+    Layer via2       =  0.00% (0      / 3503    vias)
+        Un-optimized = 100.00% (3503    vias)
+    Layer via3       =  0.00% (0      / 1070    vias)
+        Un-optimized = 100.00% (1070    vias)
+    Layer via4       =  0.00% (0      / 356     vias)
+        Un-optimized = 100.00% (356     vias)
+    Layer via5       =  0.00% (0      / 199     vias)
+        Un-optimized = 100.00% (199     vias)
+    Layer via6       =  0.00% (0      / 47      vias)
+        Un-optimized = 100.00% (47      vias)
+    Layer via7       =  0.00% (0      / 32      vias)
+        Un-optimized = 100.00% (32      vias)
+    Layer via8       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+    Layer via9       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+ 
+  Total double via conversion rate    =  0.00% (0 / 9105 vias)
+ 
+    Layer via1       =  0.00% (0      / 3838    vias)
+    Layer via2       =  0.00% (0      / 3503    vias)
+    Layer via3       =  0.00% (0      / 1070    vias)
+    Layer via4       =  0.00% (0      / 356     vias)
+    Layer via5       =  0.00% (0      / 199     vias)
+    Layer via6       =  0.00% (0      / 47      vias)
+    Layer via7       =  0.00% (0      / 32      vias)
+    Layer via8       =  0.00% (0      / 30      vias)
+    Layer via9       =  0.00% (0      / 30      vias)
+ 
+  The optimized via conversion rate based on total routed via count =  0.00% (0 / 9105 vias)
+ 
+    Layer via1       =  0.00% (0      / 3838    vias)
+        Un-optimized = 100.00% (3838    vias)
+    Layer via2       =  0.00% (0      / 3503    vias)
+        Un-optimized = 100.00% (3503    vias)
+    Layer via3       =  0.00% (0      / 1070    vias)
+        Un-optimized = 100.00% (1070    vias)
+    Layer via4       =  0.00% (0      / 356     vias)
+        Un-optimized = 100.00% (356     vias)
+    Layer via5       =  0.00% (0      / 199     vias)
+        Un-optimized = 100.00% (199     vias)
+    Layer via6       =  0.00% (0      / 47      vias)
+        Un-optimized = 100.00% (47      vias)
+    Layer via7       =  0.00% (0      / 32      vias)
+        Un-optimized = 100.00% (32      vias)
+    Layer via8       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+    Layer via9       =  0.00% (0      / 30      vias)
+        Un-optimized = 100.00% (30      vias)
+ 
+
+
+Verify Summary:
+
+Total number of nets = 1177, of which 0 are not extracted
+Total number of open nets = 0, of which 0 are frozen
+Total number of excluded ports = 0 ports of 0 unplaced cells connected to 0 nets
+                                 0 ports without pins of 0 cells connected to 0 nets
+                                 0 ports of 0 cover cells connected to 0 non-pg nets
+Total number of DRCs = 0
+Total number of antenna violations = no antenna rules defined
+Total number of voltage-area violations = no voltage-areas defined
+Total number of tie to rail violations = not checked
+Total number of tie to rail directly violations = not checked
+
+1
+verify_lvs
+Create error cell 04_cts_lvs.err ...
+
+-- LVS START : --
+Total area error in layer 0 is 0.  Elapsed =    0:00:00, CPU =    0:00:00
+Total area error in layer 1 is 0.  Elapsed =    0:00:00, CPU =    0:00:00
+Total area error in layer 2 is 0.  Elapsed =    0:00:00, CPU =    0:00:00
+Total area error in layer 3 is 0.  Elapsed =    0:00:00, CPU =    0:00:00
+Total area error in layer 4 is 0.  Elapsed =    0:00:00, CPU =    0:00:00
+Total area error in layer 5 is 0.  Elapsed =    0:00:00, CPU =    0:00:00
+Total area error in layer 6 is 0.  Elapsed =    0:00:00, CPU =    0:00:00
+Total area error in layer 7 is 0.  Elapsed =    0:00:00, CPU =    0:00:00
+Total area error in layer 8 is 0.  Elapsed =    0:00:00, CPU =    0:00:00
+Total area error in layer 9 is 0.  Elapsed =    0:00:00, CPU =    0:00:00
+Total area error in layer 10 is 0.  Elapsed =    0:00:00, CPU =    0:00:00
+Total area error in layer 11 is 0.  Elapsed =    0:00:00, CPU =    0:00:00
+Total area error in layer 12 is 0.  Elapsed =    0:00:00, CPU =    0:00:00
+Total area error in layer 13 is 0.  Elapsed =    0:00:00, CPU =    0:00:00
+Total area error in layer 14 is 0.  Elapsed =    0:00:00, CPU =    0:00:00
+Total area error in layer 15 is 0.  Elapsed =    0:00:00, CPU =    0:00:00
+ERROR : OUTPUT PortInst PP1_tmp_reg[1] QN doesn't connect to any net.
+
+ERROR : OUTPUT PortInst Q_tmp_reg[14] QN doesn't connect to any net.
+
+ERROR : OUTPUT PortInst Q_tmp_reg[10] QN doesn't connect to any net.
+
+ERROR : OUTPUT PortInst PP1_tmp_reg[0] QN doesn't connect to any net.
+
+ERROR : OUTPUT PortInst Q_tmp_reg[6] QN doesn't connect to any net.
+
+ERROR : OUTPUT PortInst Q_tmp_reg[2] QN doesn't connect to any net.
+
+ERROR : OUTPUT PortInst M_tmp_reg[15] QN doesn't connect to any net.
+
+ERROR : OUTPUT PortInst M_tmp_reg[4] QN doesn't connect to any net.
+
+ERROR : OUTPUT PortInst PP5_tmp_reg[8] QN doesn't connect to any net.
+
+ERROR : OUTPUT PortInst PP1_tmp_reg[2] QN doesn't connect to any net.
+
+ERROR : OUTPUT PortInst Q_tmp_reg[12] QN doesn't connect to any net.
+
+ERROR : OUTPUT PortInst Q_tmp_reg[8] QN doesn't connect to any net.
+
+ERROR : OUTPUT PortInst PP3_tmp_reg[5] QN doesn't connect to any net.
+
+ERROR : OUTPUT PortInst Q_tmp_reg[1] QN doesn't connect to any net.
+
+ERROR : OUTPUT PortInst Q_tmp_reg[4] QN doesn't connect to any net.
+
+ERROR : OUTPUT PortInst M_tmp_reg[1] QN doesn't connect to any net.
+
+ERROR : OUTPUT PortInst M_tmp_reg[14] QN doesn't connect to any net.
+
+ERROR : OUTPUT PortInst M_tmp_reg[2] QN doesn't connect to any net.
+
+ERROR : OUTPUT PortInst M_tmp_reg[6] QN doesn't connect to any net.
+
+ERROR : OUTPUT PortInst PP4_tmp_reg[7] QN doesn't connect to any net.
+
+ERROR : There are more errors than default Max Error Number 20.
+** Total Floating ports are 20.
+** Total Floating Nets are 0.
+ERROR : There are 2 nets short together.
+	NULL (0).
+	VDD (38413).
+
+ERROR : There are 2 nets short together.
+	NULL (0).
+	VSS (38414).
+
+ERROR : There are 2 nets short together.
+	NULL (0).
+	VDD (38413).
+
+ERROR : There are 2 nets short together.
+	NULL (0).
+	VSS (38414).
+
+ERROR : There are 2 nets short together.
+	NULL (0).
+	VSS (38414).
+
+ERROR : There are 2 nets short together.
+	NULL (0).
+	VSS (38414).
+
+ERROR : There are 2 nets short together.
+	NULL (0).
+	VDD (38413).
+
+** Total SHORT Nets are 7.
+ERROR : Logical Net VSS is open.
+	Node 1344 is in the region ((1,1),(70,70)).
+	Node 1340 is in the region ((8,24),(37,25)).
+	Node 1336 is in the region ((8,33),(34,34)).
+	Node 1339 is in the region ((8,27),(40,28)).
+	Node 1337 is in the region ((47,30),(63,31)).
+	Total seperated nodes are 5.
+	Potential connection region ((33, 24), (48, 34)).
+ERROR : Logical Net VDD is open.
+	Node 1345 is in the region ((4,4),(66,66)).
+	Node 1334 is in the region ((40,37),(63,38)).
+	Node 1342 is in the region ((46,20),(63,21)).
+	Total seperated nodes are 3.
+	Potential connection region ((45, 20), (64, 38)).
+** Total OPEN Nets are 2.
+** Total Electrical Equivalent Error are 0.
+** Total Must Joint Error are 0.
+
+-- LVS END : --
+Elapsed =    0:00:00, CPU =    0:00:00
+Update error cell ...
+1
+report_constraint -all_violators -significant_digits 4
+
+  Loading design 'Booth_Multiplier'
+
+
+
+
+Information: Library Manufacturing Grid(GridResolution) : 10
+Information: Time Unit from Milkyway design library: 'ns' 
+Information: Design Library and main library timing units are matched - 1.000 ns. 
+Information: Resistance Unit from Milkyway design library: 'kohm' 
+Warning: Mismatch in the main library and the Milkyway library resistance units. In the main library it is 1000.000 kohm and in the Milkyway design library it is 1.000 kohm. Check and correct the resistance units in the .tf and .db files. (PSYN-476)
+Information: Capacitance Unit from Milkyway design library: 'pf' 
+Warning: Mismatch in the main and the Milkyway library capacitance units. In the main library it is 0.001 pf and in the Milkyway design library it is 1.000 pf. Check and correct the capacitance units in the .tf and .db files. (PSYN-477)
+Information: The distance unit in Capacitance and Resistance is 1 micron. (RCEX-007)
+Information: The RC model used is detail route TLU+. (RCEX-015)
+Information: Start mixed mode parasitic extraction. (RCEX-023)
+Information: Start rc extraction...
+Memory usage for extraction task 127 Mbytes -- main task 203 Mbytes.
+Information: Parasitic source is LPE. (RCEX-040)
+Information: Parasitic mode is RealRC. (RCEX-041)
+Information: Using virtual shield extraction. (RCEX-081)
+Information: Extraction mode is MIN_MAX. (RCEX-042)
+Information: Extraction derate is 25/25/25. (RCEX-043)
+Information: Coupling capacitances are lumped to ground. (RCEX-044)
+Information: Start back annotation for parasitic extraction. (RCEX-023)
+Information: End back annotation for parasitic extraction. (RCEX-023)
+Information: Start timing update for parasitic extraction. (RCEX-023)
+Information: End timing update for parasitic extraction. (RCEX-023)
+Information: End parasitic extraction. (RCEX-023)
+Information: Updating graph... (UID-83)
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : Booth_Multiplier
+Version: L-2016.03-SP1
+Date   : Wed Apr 29 04:35:13 2026
+****************************************
+
+	Parasitic source    : LPE
+	Parasitic mode      : RealRC
+	Extraction mode     : MIN_MAX
+	Extraction derating : 25/25/25
+This design has no violated constraints.
+
+1
+group_path -name reg2reg -from [all_registers] -to [all_registers]
+1
+group_path -name in2reg -from [all_inputs] -to [all_registers]
+1
+group_path -name reg2out -from [all_registers] -to [all_outputs]
+1
+group_path -name in2out -from [all_inputs] -to [all_outputs]
+1
+# --------------------------------------------------------------------------
+# 5. WRITE NETLIST, SDC
+# --------------------------------------------------------------------------
+sh mkdir -p output
+write_verilog ./output/timer_top_chipfinish.v
+Generating description for top level cell.
+Processing module Booth_Multiplier
+Elapsed =    0:00:00, CPU =    0:00:00
+Write verilog completed successfully.
+1
+write_sdc ./output/timer_top_chipfinish.sdc
+1
+# --------------------------------------------------------------------------
+# 6. SAVE DATABASE
+# --------------------------------------------------------------------------
+save_mw_cel -as 05_route
+Information: Performing CEL netlist consistency check. (MWDC-118)
+Information: CEL consistency check PASSED. (MWDC-119)
+Information: Saved design named 05_route. (UIG-5)
+1
+close_mw_lib
+Removing physical design 'Booth_Multiplier'
+1
+exit
+
+Memory usage for main task 203 Mbytes.
+Memory usage for this session 203 Mbytes.
+CPU usage for this session 7 seconds ( 0.00 hours ).
+
+Thank you...
+Exit IC Compiler!

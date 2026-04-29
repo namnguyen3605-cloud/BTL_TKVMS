@@ -1,0 +1,1797 @@
+
+Warning:  Site Information is not available ... Have you run install_site?
+
+
+                                IC Compiler (TM)
+                              IC Compiler-PC (TM)
+                              IC Compiler-XP (TM)
+                              IC Compiler-DP (TM)
+                              IC Compiler-AG (TM)
+
+               Version L-2016.03-SP1 for linux64 - Apr 11, 2016 
+
+                    Copyright (c) 1988 - 2016 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+Initializing...
+# ===================================================================
+# SCRIPT: 03_placement.tcl
+# ===================================================================
+######################################################################
+# 1. LOAD DATA FROM POWERPLAN
+######################################################################
+source ./Script/common_setup.tcl
+1
+open_mw_lib $mw_design_lib
+{Booth_Multiplier_top.mw}
+open_mw_cel 02_powerplan
+Warning: Unit conflict found: Milkyway technology file capacitance unit is pF; main library capacitance unit is fF. (IFS-007)
+Warning: Unit conflict found: Milkyway technology file resistance unit is kOhm; main library resistance unit is MOhm. (IFS-007)
+Warning: Unit conflict found: Milkyway technology file power unit is mW; main library power unit is nW. (IFS-007)
+Information: Opened "02_powerplan.CEL;1" from "/home/hoangtrang/BTL_TKVMS/05_pnr/Booth_Multiplier_top.mw" library. (MWUI-068)
+{02_powerplan}
+######################################################################
+# 2. PRE-PLACEMENT CHECKS
+######################################################################
+echo "=================================================="
+==================================================
+echo "          DATABASE QUALITY CHECK                  "
+          DATABASE QUALITY CHECK                  
+echo "=================================================="
+==================================================
+check_physical_design -stage pre_place_opt
+Loading db file '/home/hoangtrang/Desktop/icc_lab/logical_lib/NangateOpenCellLibrary_typical.db'
+Loading db file '/home/hoangtrang/Tools/L-2016.03-SP1/libraries/syn/gtech.db'
+Loading db file '/home/hoangtrang/Tools/L-2016.03-SP1/libraries/syn/standard.sldb'
+Information: linking reference library : /home/hoangtrang/Desktop/icc_lab/physical_lib/NangateOpenCellLibrary. (PSYN-878)
+Information: linking reference library : /home/hoangtrang/Desktop/icc_lab/physical_lib/RF_2P_ADV64_16. (PSYN-878)
+Information: linking reference library : /home/hoangtrang/Desktop/icc_lab/physical_lib/tpz. (PSYN-878)
+
+  Linking design 'Booth_Multiplier'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  Booth_Multiplier            02_powerplan.CEL
+  NangateOpenCellLibrary_typ (library) /home/hoangtrang/Desktop/icc_lab/logical_lib/NangateOpenCellLibrary_typical.db
+
+# GUI Debug: Building dc from empty. -- Time: 217ms
+Information: The design has horizontal rows, and Y-symmetry has been used for sites. (MWDC-217)
+Floorplan loading succeeded.
+Information: Disabling timing checks inside check_ilm 
+Information: Disabling timing checks inside check_block_abstraction 
+checking tluplus...
+CPD_Runtime: ::check_tlu_plus_files CPU:          0 s (  0.00 hr) MEM 127 Mb
+checking physical objects...
+CPD_Runtime: ::get_placement_area CPU:          0 s (  0.00 hr) MEM 127 Mb
+CPD_Runtime: report_routing_metal_info CPU:          0 s (  0.00 hr) MEM 127 Mb
+CPD_Runtime: check_track_and_unit CPU:          0 s (  0.00 hr) MEM 128 Mb
+CPD_Runtime: check_layer_direction CPU:          0 s (  0.00 hr) MEM 129 Mb
+CPD_Runtime: check_physical_only_ports CPU:          0 s (  0.00 hr) MEM 129 Mb
+checking database...
+CPD_Runtime: ::check_database CPU:          0 s (  0.00 hr) MEM 130 Mb
+CPD_Runtime: report_taint -dump_errors CPU:          0 s (  0.00 hr) MEM 130 Mb
+Information: Disabling check_timing in check_physical_design
+checking HFN/ideal/dont_touch nets...
+CPD_Runtime: check_for_HFN_dont_touch_nets CPU:          0 s (  0.00 hr) MEM 130 Mb
+Information: Disabling timing checks inside check_block_abstraction
+CPD_Runtime: check_block_abstraction -stage pre_place_opt CPU:          0 s (  0.00 hr) MEM 130 Mb
+checking placement constraints...
+CPD_Runtime: check_placement_utilization_violation CPU:          0 s (  0.00 hr) MEM 131 Mb
+checking for unconnected tie pins...
+CPD_Runtime: cpd_check_tie_connection CPU:          0 s (  0.00 hr) MEM 131 Mb
+checking for too many Restricted cells...
+CPD_Runtime: cpd_check_cells_restrictions CPU:          0 s (  0.00 hr) MEM 131 Mb
+check bounds...
+CPD_Runtime: check_bound_utilization CPU:          0 s (  0.00 hr) MEM 131 Mb
+CPD_Runtime: check_bounds CPU:          0 s (  0.00 hr) MEM 131 Mb
+CPD_Runtime: cpd_check_bounds_overlap CPU:          0 s (  0.00 hr) MEM 131 Mb
+check voltage area...
+CPD_Runtime: check_va_utilization CPU:          0 s (  0.00 hr) MEM 131 Mb
+CPD_Runtime: placement_check CPU:          1 s (  0.00 hr) MEM 141 Mb
+CPD_Runtime: report_fp_placement CPU:          0 s (  0.00 hr) MEM 141 Mb
+CPD_Runtime: ::check_physical_constraints CPU:          0 s (  0.00 hr) MEM 141 Mb
+Number of Undocumented Errors: 0
+**************************************************
+Report : check_physical_design
+Stage  : pre_place_opt
+Design : Booth_Multiplier
+Version: L-2016.03-SP1
+Date   : Wed Apr 29 04:34:36 2026
+**************************************************
+Total messages: 0 errors, 12 warnings
+
+-----------------------------------------
+Warning Summary for check_physical_design
+-----------------------------------------
+
+  ---------------------------------------------------------------------------
+  ID		Occurrences	Title
+  ---------------------------------------------------------------------------
+  TLUP-004	1		layer mis-match between TF and ITF (minWidth)
+  ---------------------------------------------------------------------------
+
+-----------------------------------------------
+Other Warning Summary for check_physical_design
+-----------------------------------------------
+
+  ---------------------------------------------------------------------------
+  ID		Occurrences	Title
+  ---------------------------------------------------------------------------
+  PSYN-260	6		Resistance of layer %s varies more than the spe...
+  PSYN-261	5		Capacitance of layer %s varies more than the sp...
+  ---------------------------------------------------------------------------
+dump check_physical_design result to file ./cpd_pre_place_opt_2026Apr29043436_5835/index.html
+1
+#####################################################################
+# 3. ÉP OPERATING CONDITION
+######################################################################
+echo "=================================================="
+==================================================
+echo "          TIMING ENGINE                           "
+          TIMING ENGINE                           
+echo "=================================================="
+==================================================
+set auto_wire_load_selection true
+true
+set logic_lib [lindex [get_object_name [get_libs * -filter "is_physical==false"]] 0]
+set op_cond [get_attribute [get_libs $logic_lib] default_operating_conditions]
+Warning: no object specified for get attribute on (MWUI-203)
+if {$op_cond != ""} {
+    set_operating_conditions $op_cond
+    echo "Thành công: Đã chốt PVT -> $op_cond (từ thư viện $logic_lib)"
+} else {
+    set_operating_conditions typical
+    echo "Cảnh báo: Đã chốt PVT -> typical (Chế độ Fallback cứng)"
+}
+Using operating conditions 'typical' found in library 'NangateOpenCellLibrary_typ'.
+Cảnh báo: Đã chốt PVT -> typical (Chế độ Fallback cứng)
+#####################################################################
+# 4. IDEAL NETWORK
+######################################################################
+set high_fanout_nets [get_nets -hierarchical -quiet -filter "net_type == clock || net_type == reset"]
+if {[sizeof_collection $high_fanout_nets] > 0} {
+    set_ideal_network $high_fanout_nets
+    }
+######################################################################
+# 5. PLACE_OPT
+######################################################################
+echo "=================================================="
+==================================================
+echo "          START PLACE_OPT                         "
+          START PLACE_OPT                         
+echo "=================================================="
+==================================================
+set_zero_interconnect_delay_mode true
+Warning: Timer is in zero interconnect delay mode. (TIM-177)
+1
+place_opt -effort low
+
+The options for place_opt:
+--------------------------
+POPT:  place_opt effort level               : low
+POPT:  Congestion removal                   : No
+POPT:  Layer Optimization                   : Yes
+POPT:  Area recovery                        : No
+POPT:  Optimize dft                         : No
+POPT:  Clock Tree Synthesis                 : No
+POPT:  Optimize power                       : No
+---------------------------------------------------
+
+Settings of some common used Tcl variables for place_opt:
+---------------------------------------------------------
+---------------------------------------------------------
+
+  Loading design 'Booth_Multiplier'
+
+
+
+
+Information: Library Manufacturing Grid(GridResolution) : 10
+Information: Time Unit from Milkyway design library: 'ns' 
+Information: Design Library and main library timing units are matched - 1.000 ns. 
+Information: Resistance Unit from Milkyway design library: 'kohm' 
+Warning: Mismatch in the main library and the Milkyway library resistance units. In the main library it is 1000.000 kohm and in the Milkyway design library it is 1.000 kohm. Check and correct the resistance units in the .tf and .db files. (PSYN-476)
+Information: Capacitance Unit from Milkyway design library: 'pf' 
+Warning: Mismatch in the main and the Milkyway library capacitance units. In the main library it is 0.001 pf and in the Milkyway design library it is 1.000 pf. Check and correct the capacitance units in the .tf and .db files. (PSYN-477)
+
+TLU+ File = /home/hoangtrang/Desktop/icc_lab/tluplus/NangateOpenCellLibrary.tluplus
+TLU+ File = /home/hoangtrang/Desktop/icc_lab/tluplus/NangateOpenCellLibrary.tluplus
+
+--------- Sanity Check on TLUPlus Files -------------
+1. Checking the conducting layer names in ITF and mapping file ... 
+[ Passed! ]
+2. Checking the via layer names in ITF and mapping file ... 
+[ Passed! ]
+3. Checking the consistency of Min Width and Min Spacing between MW-tech and ITF ... 
+Warning: minWidth value of layer "metal1" (metal1) does not match : ITF (0.065) vs MW-tech (0.070). (TLUP-004)
+----------------- Check Ends ------------------
+****************************************************************
+Information: TLUPlus based RC computation is enabled. (RCEX-141)
+****************************************************************
+Information: The distance unit in Capacitance and Resistance is 1 micron. (RCEX-007)
+Information: The RC model used is TLU+. (RCEX-015)
+Information: Library Derived Cap for layer metal1 : 0.16 0.16 (RCEX-011)
+Information: Library Derived Res for layer metal1 : 5.4e-06 5.4e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal2 : 0.13 0.13 (RCEX-011)
+Information: Library Derived Res for layer metal2 : 3.6e-06 3.6e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal3 : 0.17 0.17 (RCEX-011)
+Information: Library Derived Res for layer metal3 : 3.6e-06 3.6e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal4 : 0.17 0.17 (RCEX-011)
+Information: Library Derived Res for layer metal4 : 1.5e-06 1.5e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal5 : 0.17 0.17 (RCEX-011)
+Information: Library Derived Res for layer metal5 : 1.5e-06 1.5e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal6 : 0.16 0.16 (RCEX-011)
+Information: Library Derived Res for layer metal6 : 1.5e-06 1.5e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal7 : 0.17 0.17 (RCEX-011)
+Information: Library Derived Res for layer metal7 : 1.9e-07 1.9e-07 (RCEX-011)
+Information: Library Derived Cap for layer metal8 : 0.16 0.16 (RCEX-011)
+Information: Library Derived Res for layer metal8 : 1.9e-07 1.9e-07 (RCEX-011)
+Information: Library Derived Cap for layer metal9 : 0.19 0.19 (RCEX-011)
+Information: Library Derived Res for layer metal9 : 3.8e-08 3.8e-08 (RCEX-011)
+Information: Library Derived Cap for layer metal10 : 0.092 0.092 (RCEX-011)
+Information: Library Derived Res for layer metal10 : 3.7e-08 3.7e-08 (RCEX-011)
+Information: Library Derived Horizontal Cap : 0.17 0.17 (RCEX-011)
+Information: Library Derived Horizontal Res : 2.1e-06 2.1e-06 (RCEX-011)
+Information: Library Derived Vertical Cap : 0.14 0.14 (RCEX-011)
+Information: Library Derived Vertical Res : 1.4e-06 1.4e-06 (RCEX-011)
+Information: Using derived R and C coefficients. (RCEX-008)
+Information: Using region-based R and C coefficients. (RCEX-013)
+Information: Library Derived Via Res : 3.1e-06 3.1e-06 (RCEX-011)
+
+ Beginning Coarse Placement
+  --------------------------
+
+Information: Running stand-alone coarse placer in a separate process using temp directory '/tmp'. (PSYN-605)
+Information: Executable name is '/home/hoangtrang/Tools/L-2016.03-SP1/linux64/syn/bin/rpsa_exec'.  (PSYN-877)
+Warning: Scan DEF information is required. (PSYN-1099)
+...33%...67%...100% done.
+Memory usage for placement task 27 Mbytes -- main task 186 Mbytes.
+
+  Coarse Placement Complete
+  --------------------------
+
+
+ Beginning Buffering Optimizations
+ ---------------------------------
+
+ Estimating Design ...... 
+ Done
+
+ Updating Timing ........ 
+ Done
+
+ Collecting Buffer Trees ... Found 67
+
+ Processing Buffer Trees ... 
+
+    [7]  10% ...
+    [14]  20% ...
+    [21]  30% ...
+    [28]  40% ...
+    [35]  50% ...
+    [42]  60% ...
+    [49]  70% ...
+    [56]  80% ...
+    [63]  90% ...
+    [67] 100% Done ...
+
+
+Information: Automatic high-fanout synthesis deletes 26 cells. (HFS-802)
+Information: Automatic high-fanout synthesis adds 29 new cells. (PSYN-864)
+
+
+Information: Analyzing channel congestion ... 
+Information: Channel congestion analysis found no blockages
+
+
+  ------------------------------------------
+  Automatic minimum/maximum layer assignment
+  ------------------------------------------
+    Derived Minimum Lower Layer   : metal9
+    Derived Maximum Upper Layer   : metal10
+  ------------------------------------------
+  No net to be assigned.
+
+
+
+
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  Nets with DRC Violations: 0
+  Total moveable cell area: 2142.4
+  Total fixed cell area: 0.0
+  Total physical cell area: 2142.4
+  Core area: (16720 16800 126920 126000)
+
+
+  No hold constraints
+
+
+  Timing and DRC Optimization (Stage 1)
+  --------------------------------------
+
+
+
+  Beginning Timing Optimizations
+  ------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:02    2142.4      0.00       0.0       0.0                          
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+
+
+  Beginning Timing Optimizations
+  ------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:02    2142.4      0.00       0.0       0.0                          
+    0:00:02    2133.9      0.00       0.0       0.0                          
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  Nets with DRC Violations: 0
+  Total moveable cell area: 2133.9
+  Total fixed cell area: 0.0
+  Total physical cell area: 2133.9
+  Core area: (16720 16800 126920 126000)
+
+
+  No hold constraints
+
+
+
+
+
+
+ Beginning Coarse Placement
+  --------------------------
+
+Information: Running stand-alone coarse placer in a separate process using temp directory '/tmp'. (PSYN-605)
+Information: Executable name is '/home/hoangtrang/Tools/L-2016.03-SP1/linux64/syn/bin/rpsa_exec'.  (PSYN-877)
+Warning: Scan DEF information is required. (PSYN-1099)
+Warning: Circuit has no valid timing end points. (PSYN-415)
+60%...80%...100% done.
+Memory usage for placement task 32 Mbytes -- main task 188 Mbytes.
+
+  Coarse Placement Complete
+  --------------------------
+
+[begin initializing data for legality checker]
+
+Initializing Data Structure ...
+INFO: legalizer_via_spacing_check_mode 0
+  Reading technology information ...
+    Technology table contains 10 routable metal layers
+    This is considered as a 10-metal-layer design
+    Reading library information from DB ...
+  Reading misc information ...
+    array <unit> has 0 vertical and 39 horizontal rows
+    4 hard placement blockages
+    10 pre-routes for placement blockage/checking
+    10 pre-routes for map congestion calculation
+  Checking information read in ...
+    design style = Horizontal masters, Horizontal rows
+
+  Preprocessing design ...
+    splitting rows by natural obstacles ...
+... design style 0
+... number of base array 1 0
+INFO:... use original rows...
+[end initializing data for legality checker]
+ 
+****************************************
+  Report : Chip Summary
+  Design : Booth_Multiplier
+  Version: L-2016.03-SP1
+  Date   : Wed Apr 29 04:34:40 2026
+****************************************
+Std cell utilization: 70.93%  (8022/(11310-0))
+(Non-fixed + Fixed)
+Std cell utilization: 70.93%  (8022/(11310-0))
+(Non-fixed only)
+Chip area:            11310    sites, bbox (8.36 8.40 63.46 63.00) um
+Std cell area:        8022     sites, (non-fixed:8022   fixed:0)
+                      996      cells, (non-fixed:996    fixed:0)
+Macro cell area:      0        sites
+                      0        cells
+Placement blockages:  0        sites, (excluding fixed std cells)
+                      0        sites, (include fixed std cells & chimney area)
+                      0        sites, (complete p/g net blockages)
+Routing blockages:    0        sites, (partial p/g net blockages)
+                      0        sites, (routing blockages and signal pre-route)
+Lib cell count:       28 
+Avg. std cell width:  1.17 um 
+Site array:           unit     (width: 0.19 um, height: 1.40 um, rows: 39)
+Physical DB scale:    2000 db_unit = 1 um 
+
+ 
+****************************************
+  Report : pnet options
+  Design : Booth_Multiplier
+  Version: L-2016.03-SP1
+  Date   : Wed Apr 29 04:34:40 2026
+****************************************
+
+
+--------------------------------------------------------------------
+Layer      Blockage   Min_width   Min_height   Via_additive     Density
+--------------------------------------------------------------------
+metal1     none          ---         ---       via additive      ---
+metal2     none          ---         ---       via additive      ---
+metal3     none          ---         ---       via additive      ---
+metal4     none          ---         ---       via additive      ---
+metal5     none          ---         ---       via additive      ---
+metal6     none          ---         ---       via additive      ---
+metal7     none          ---         ---       via additive      ---
+metal8     none          ---         ---       via additive      ---
+metal9     none          ---         ---       via additive      ---
+metal10    none          ---         ---       via additive      ---
+Legalizing 996 illegal cells...
+Starting legalizer.
+Initial legalization:  100% (0 sec)
+Optimizations pass 1: 10% 20% 30% 40% 50% 60% 70% 80% 90% 100% (0.0 sec)
+Optimizations pass 2: 10% 20% 30% 40% 50% 60% 70% 80% 90% 100% (0.0 sec)
+Optimizations pass 3: 10% 20% 30% 40% 50% 60% 70% 80% 90% 100% (0.0 sec)
+Legalization complete (0 total sec)
+ 
+****************************************
+  Report : Legalize Displacement
+  Design : Booth_Multiplier
+  Version: L-2016.03-SP1
+  Date   : Wed Apr 29 04:34:40 2026
+****************************************
+
+avg cell displacement:    0.410 um ( 0.29 row height)
+max cell displacement:    1.670 um ( 1.19 row height)
+std deviation:            0.216 um ( 0.15 row height)
+number of cell moved:       996 cells (out of 996 cells)
+
+Total 0 cells has large displacement (e.g. > 4.200 um or 3 row height)
+
+
+Information: Analyzing channel congestion ... 
+Information: Channel congestion analysis found no blockages
+
+
+
+
+
+
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  Nets with DRC Violations: 0
+  Total moveable cell area: 2133.9
+  Total fixed cell area: 0.0
+  Total physical cell area: 2133.9
+  Core area: (16720 16800 126920 126000)
+
+
+  No hold constraints
+
+
+  Timing and DRC Optimization (Stage 1)
+  --------------------------------------
+
+
+
+  Beginning Timing Optimizations
+  ------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:04    2133.9      0.00       0.0       0.0                          
+Warning: Warning: Target library does not have any constant lib_cells so tool cannot replace virtual constants.  (OPT-223)
+Warning: Warning: Target library does not have any constant lib_cells so tool cannot replace virtual constants.  (OPT-223)
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+
+  Placement Optimization (Stage 1)
+  ---------------------------------
+
+[begin initializing data for legality checker]
+
+Initializing Data Structure ...
+INFO: legalizer_via_spacing_check_mode 0
+  Reading technology information ...
+    Technology table contains 10 routable metal layers
+    This is considered as a 10-metal-layer design
+    Reading library information from DB ...
+  Reading misc information ...
+    array <unit> has 0 vertical and 39 horizontal rows
+    4 hard placement blockages
+    10 pre-routes for placement blockage/checking
+    10 pre-routes for map congestion calculation
+  Checking information read in ...
+    design style = Horizontal masters, Horizontal rows
+
+  Preprocessing design ...
+    splitting rows by natural obstacles ...
+... design style 0
+... number of base array 1 0
+INFO:... use original rows...
+[end initializing data for legality checker]
+ 
+****************************************
+  Report : Chip Summary
+  Design : Booth_Multiplier
+  Version: L-2016.03-SP1
+  Date   : Wed Apr 29 04:34:40 2026
+****************************************
+Std cell utilization: 70.93%  (8022/(11310-0))
+(Non-fixed + Fixed)
+Std cell utilization: 70.93%  (8022/(11310-0))
+(Non-fixed only)
+Chip area:            11310    sites, bbox (8.36 8.40 63.46 63.00) um
+Std cell area:        8022     sites, (non-fixed:8022   fixed:0)
+                      996      cells, (non-fixed:996    fixed:0)
+Macro cell area:      0        sites
+                      0        cells
+Placement blockages:  0        sites, (excluding fixed std cells)
+                      0        sites, (include fixed std cells & chimney area)
+                      0        sites, (complete p/g net blockages)
+Routing blockages:    0        sites, (partial p/g net blockages)
+                      0        sites, (routing blockages and signal pre-route)
+Lib cell count:       28 
+Avg. std cell width:  1.17 um 
+Site array:           unit     (width: 0.19 um, height: 1.40 um, rows: 39)
+Physical DB scale:    2000 db_unit = 1 um 
+
+ 
+****************************************
+  Report : pnet options
+  Design : Booth_Multiplier
+  Version: L-2016.03-SP1
+  Date   : Wed Apr 29 04:34:40 2026
+****************************************
+
+
+--------------------------------------------------------------------
+Layer      Blockage   Min_width   Min_height   Via_additive     Density
+--------------------------------------------------------------------
+metal1     none          ---         ---       via additive      ---
+metal2     none          ---         ---       via additive      ---
+metal3     none          ---         ---       via additive      ---
+metal4     none          ---         ---       via additive      ---
+metal5     none          ---         ---       via additive      ---
+metal6     none          ---         ---       via additive      ---
+metal7     none          ---         ---       via additive      ---
+metal8     none          ---         ---       via additive      ---
+metal9     none          ---         ---       via additive      ---
+metal10    none          ---         ---       via additive      ---
+ 
+****************************************
+  Report : Legalize Displacement
+  Design : Booth_Multiplier
+  Version: L-2016.03-SP1
+  Date   : Wed Apr 29 04:34:40 2026
+****************************************
+
+No cell displacement.
+
+
+  Placement Optimization Complete
+  -------------------------------
+
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  Nets with DRC Violations: 0
+  Total moveable cell area: 2133.9
+  Total fixed cell area: 0.0
+  Total physical cell area: 2133.9
+  Core area: (16720 16800 126920 126000)
+
+
+  No hold constraints
+
+[begin initializing data for legality checker]
+
+Initializing Data Structure ...
+INFO: legalizer_via_spacing_check_mode 0
+  Reading technology information ...
+    Technology table contains 10 routable metal layers
+    This is considered as a 10-metal-layer design
+    Reading library information from DB ...
+  Reading misc information ...
+    array <unit> has 0 vertical and 39 horizontal rows
+    4 hard placement blockages
+    10 pre-routes for placement blockage/checking
+    10 pre-routes for map congestion calculation
+  Checking information read in ...
+    design style = Horizontal masters, Horizontal rows
+
+  Preprocessing design ...
+    splitting rows by natural obstacles ...
+... design style 0
+... number of base array 1 0
+INFO:... use original rows...
+[end initializing data for legality checker]
+
+**************************************************** 
+Check_legality: Report for Fixed Placement Cells
+Information: Use the -verbose option to get details about the legality violations. (PSYN-054)
+**************************************************** 
+(fixed placement) Cells Not on Row            : 0
+(fixed placement) Cell Overlaps               : 0
+(fixed placement) Cells overlapping blockages : 0
+(fixed placement) Orientation Violations      : 0
+(fixed placement) Site Violations             : 0
+(fixed placement) Power Strap Violations      : 0
+****************************************************** 
+
+****************************************************** 
+Check_legality: Report for Non-fixed Placement Cells
+Information: Use the -verbose option to get details about the legality violations. (PSYN-054)
+****************************************************** 
+Number of Cells Not on Row            : 0
+Number of Cell Overlaps               : 0
+Number of Cells overlapping blockages : 0
+Number of Orientation Violations      : 0
+Number of Site Violations             : 0
+Number of Power Strap Violations      : 0
+******************************************** 
+--------------------------------------------------
+QoR Report for physical synthesis (Final Placement)
+--------------------------------------------------
+CPU: 3, MEM: 197615616
+
+
+  Timing Path Group (none)
+  -----------------------------------
+  Levels of Logic:              32.00
+  Critical Path Length:          1.83
+  Critical Path Slack:         uninit
+  Critical Path Clk Period:       n/a
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:          0
+  Hierarchical Port Count:          0
+  Leaf Cell Count:                996
+  Buf/Inv Cell Count:              92
+  Buf Cell Count:                   3
+  Inv Cell Count:                  89
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:       820
+  Sequential Cell Count:          176
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:         1312.44
+  Noncombinational Area:       821.41
+  Buf/Inv Area:                 50.01
+  Total Buffer Area:             2.66
+  Total Inverter Area:          47.35
+  Macro/Black Box Area:          0.00
+  Net Area:                      0.00
+  Net XLength        :        6216.22
+  Net YLength        :        7052.55
+  -----------------------------------
+  Cell Area:                  2133.85
+  Design Area:                2133.85
+  Net Length        :        13268.77
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:          1175
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: localhost.localdomain
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    0.00
+  Logic Optimization:                  0.00
+  Mapping Optimization:                0.08
+  -----------------------------------------
+  Overall Compile Time:                0.09
+  Overall Compile Wall Clock Time:     0.10
+
+
+
+Information: Updating database...
+1
+set_zero_interconnect_delay_mode false
+Information: Timer is not in zero interconnect delay mode. (TIM-176)
+1
+######################################################################
+# 6. PLACEMENT QUALITY CHECK
+######################################################################
+echo "=================================================="
+==================================================
+echo "             REPORT SAU KHI PLACEMENT             "
+             REPORT SAU KHI PLACEMENT             
+echo "=================================================="
+==================================================
+preroute_standard_cells -nets {VDD VSS} -connect horizontal
+Using [6 x 6] Fat Wire Table for metal1
+Using [6 x 6] Fat Wire Table for metal2
+Using [6 x 6] Fat Wire Table for metal3
+Using [5 x 5] Fat Wire Table for metal4
+Using [5 x 5] Fat Wire Table for metal5
+Using [5 x 5] Fat Wire Table for metal6
+Using [4 x 4] Fat Wire Table for metal7
+Using [4 x 4] Fat Wire Table for metal8
+Using [3 x 3] Fat Wire Table for metal9
+Using [3 x 3] Fat Wire Table for metal10
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal3]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal3]
+
+Prerouting standard cells horizontally: 
+ [10.24%]  
+Warning: wire dropped because obstruction, ((42.560 16.730) (45.050 16.870)) (Net: VSS) (Layer: metal1 [11]) is blocked by ((45.070 16.885) (45.140 17.225)) (Net: null) (Layer: metal1 [11]). (PGRT-030)
+Warning: wire dropped because obstruction, ((42.560 16.730) (45.085 16.870)) (Net: VSS) (Layer: metal1 [11]) is blocked by ((45.070 16.885) (45.140 17.225)) (Net: null) (Layer: metal1 [11]). (PGRT-030)
+Warning: wire dropped because obstruction, ((42.560 16.730) (45.085 16.870)) (Net: VSS) (Layer: metal1 [11]) is blocked by ((45.070 16.885) (45.140 17.225)) (Net: null) (Layer: metal1 [11]). (PGRT-030)
+Warning: wire dropped because obstruction, ((42.560 16.730) (45.050 16.870)) (Net: VSS) (Layer: metal1 [11]) is blocked by ((45.070 16.885) (45.140 17.225)) (Net: null) (Layer: metal1 [11]). (PGRT-030)
+Warning: wire dropped because obstruction, ((42.560 16.730) (45.050 16.870)) (Net: VSS) (Layer: metal1 [11]) is blocked by ((45.070 16.885) (45.140 17.225)) (Net: null) (Layer: metal1 [11]). (PGRT-030)
+Warning: wire dropped because obstruction, ((45.410 16.715) (63.395 16.885)) (Net: VSS) (Layer: metal1 [11]) is blocked by ((48.495 16.580) (48.935 16.650)) (Net: null) (Layer: metal1 [11]). (PGRT-030)
+Warning: wire dropped because obstruction, ((45.410 16.715) (63.395 16.885)) (Net: VSS) (Layer: metal1 [11]) is blocked by ((48.495 16.580) (48.935 16.650)) (Net: null) (Layer: metal1 [11]). (PGRT-030)
+Warning: wire dropped because obstruction, ((45.410 16.715) (63.395 16.885)) (Net: VSS) (Layer: metal1 [11]) is blocked by ((48.495 16.580) (48.935 16.650)) (Net: null) (Layer: metal1 [11]). (PGRT-030)
+Warning: wire dropped because obstruction, ((45.410 16.715) (63.395 16.885)) (Net: VSS) (Layer: metal1 [11]) is blocked by ((48.495 16.580) (48.935 16.650)) (Net: null) (Layer: metal1 [11]). (PGRT-030)
+Warning: wire dropped because obstruction, ((45.410 16.715) (63.395 16.885)) (Net: VSS) (Layer: metal1 [11]) is blocked by ((48.495 16.580) (48.935 16.650)) (Net: null) (Layer: metal1 [11]). (PGRT-030)
+Warning: wire dropped because obstruction, ((45.410 16.715) (63.395 16.885)) (Net: VSS) (Layer: metal1 [11]) is blocked by ((48.495 16.580) (48.935 16.650)) (Net: null) (Layer: metal1 [11]). (PGRT-030)
+Warning: wire dropped because obstruction, ((45.410 16.715) (63.395 16.885)) (Net: VSS) (Layer: metal1 [11]) is blocked by ((48.495 16.580) (48.935 16.650)) (Net: null) (Layer: metal1 [11]). (PGRT-030)
+ [23.49%]  
+Warning: wire dropped because obstruction, ((45.410 16.715) (63.395 16.885)) (Net: VSS) (Layer: metal1 [11]) is blocked by ((48.495 16.580) (48.935 16.650)) (Net: null) (Layer: metal1 [11]). (PGRT-030)
+ [34.04%]  
+ [45.08%]  
+ [55.62%]  
+ [67.57%]  
+ [77.61%]  
+ [88.25%]  
+ [100.00%]  
+ [done] 
+WARNING: 67 rail segments curtailed due to DRC errors
+WARNING: 57 floating rail segments 
+
+[Prerouter] CPU = 00:00:00, Elapsed = 00:00:00
+	Peak Memory =      186M Data =        0M
+1
+verify_pg_nets
+Cell 02_powerplan.err existed already. Delete it ...
+Using [6 x 6] Fat Wire Table for metal1
+Using [6 x 6] Fat Wire Table for metal2
+Using [6 x 6] Fat Wire Table for metal3
+Using [5 x 5] Fat Wire Table for metal4
+Using [5 x 5] Fat Wire Table for metal5
+Using [5 x 5] Fat Wire Table for metal6
+Using [4 x 4] Fat Wire Table for metal7
+Using [4 x 4] Fat Wire Table for metal8
+Using [3 x 3] Fat Wire Table for metal9
+Using [3 x 3] Fat Wire Table for metal10
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal3]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal3]
+
+Checking [VSS]:
+	ERROR: There are 18 floating shapes
+	ERROR: There are 256 floating pins
+Checking [VDD]:
+	ERROR: There are 22 floating shapes
+	ERROR: There are 223 floating pins
+Checked 2 nets, 2 have Errors
+Update error cell ...
+1
+check_legality
+
+  Loading design 'Booth_Multiplier'
+
+
+[begin initializing data for legality checker]
+
+Initializing Data Structure ...
+INFO: legalizer_via_spacing_check_mode 0
+  Reading technology information ...
+    Technology table contains 10 routable metal layers
+    This is considered as a 10-metal-layer design
+    Reading library information from DB ...
+  Reading misc information ...
+    array <unit> has 0 vertical and 39 horizontal rows
+    4 hard placement blockages
+    10 pre-routes for placement blockage/checking
+    106 pre-routes for map congestion calculation
+  Checking information read in ...
+    design style = Horizontal masters, Horizontal rows
+
+  Preprocessing design ...
+    splitting rows by natural obstacles ...
+... design style 0
+... number of base array 1 0
+INFO:... use original rows...
+[end initializing data for legality checker]
+
+**************************************************** 
+Check_legality: Report for Fixed Placement Cells
+Information: Use the -verbose option to get details about the legality violations. (PSYN-054)
+**************************************************** 
+(fixed placement) Cells Not on Row            : 0
+(fixed placement) Cell Overlaps               : 0
+(fixed placement) Cells overlapping blockages : 0
+(fixed placement) Orientation Violations      : 0
+(fixed placement) Site Violations             : 0
+(fixed placement) Power Strap Violations      : 0
+****************************************************** 
+
+****************************************************** 
+Check_legality: Report for Non-fixed Placement Cells
+Information: Use the -verbose option to get details about the legality violations. (PSYN-054)
+****************************************************** 
+Number of Cells Not on Row            : 0
+Number of Cell Overlaps               : 0
+Number of Cells overlapping blockages : 0
+Number of Orientation Violations      : 0
+Number of Site Violations             : 0
+Number of Power Strap Violations      : 0
+******************************************** 
+
+  Total moveable cell area: 2133.9
+  Total fixed cell area: 0.0
+  Total physical cell area: 2133.9
+  Core area: (16720 16800 126920 126000)
+1
+report_placement_utilization
+ 
+****************************************
+  Report : Chip Summary
+  Design : Booth_Multiplier
+  Version: L-2016.03-SP1
+  Date   : Wed Apr 29 04:34:41 2026
+****************************************
+Std cell utilization: 70.93%  (8022/(11310-0))
+(Non-fixed + Fixed)
+Std cell utilization: 70.93%  (8022/(11310-0))
+(Non-fixed only)
+Chip area:            11310    sites, bbox (8.36 8.40 63.46 63.00) um
+Std cell area:        8022     sites, (non-fixed:8022   fixed:0)
+                      996      cells, (non-fixed:996    fixed:0)
+Macro cell area:      0        sites
+                      0        cells
+Placement blockages:  0        sites, (excluding fixed std cells)
+                      0        sites, (include fixed std cells & chimney area)
+                      0        sites, (complete p/g net blockages)
+Routing blockages:    0        sites, (partial p/g net blockages)
+                      0        sites, (routing blockages and signal pre-route)
+Lib cell count:       28 
+Avg. std cell width:  1.17 um 
+Site array:           unit     (width: 0.19 um, height: 1.40 um, rows: 39)
+Physical DB scale:    2000 db_unit = 1 um 
+
+ 
+****************************************
+  Report : pnet options
+  Design : Booth_Multiplier
+  Version: L-2016.03-SP1
+  Date   : Wed Apr 29 04:34:41 2026
+****************************************
+
+
+--------------------------------------------------------------------
+Layer      Blockage   Min_width   Min_height   Via_additive     Density
+--------------------------------------------------------------------
+metal1     none          ---         ---       via additive      ---
+metal2     none          ---         ---       via additive      ---
+metal3     none          ---         ---       via additive      ---
+metal4     none          ---         ---       via additive      ---
+metal5     none          ---         ---       via additive      ---
+metal6     none          ---         ---       via additive      ---
+metal7     none          ---         ---       via additive      ---
+metal8     none          ---         ---       via additive      ---
+metal9     none          ---         ---       via additive      ---
+metal10    none          ---         ---       via additive      ---
+
+**********************************
+      Sub-Region Utilization      
+**********************************
+Number of regions with placement utilization 0 - 0.125 is 0 (0.00%)
+Number of regions with placement utilization 0.125 - 0.25 is 0 (0.00%)
+Number of regions with placement utilization 0.25 - 0.375 is 0 (0.00%)
+Number of regions with placement utilization 0.375 - 0.5 is 0 (0.00%)
+Number of regions with placement utilization 0.5 - 0.625 is 2 (3.12%)
+Number of regions with placement utilization 0.625 - 0.75 is 47 (73.44%)
+Number of regions with placement utilization 0.75 - 0.875 is 15 (23.44%)
+Number of regions with placement utilization 0.875 - 1 is 0 (0.00%)
+1
+report_congestion -grc_based -by_layer -routing_stage global
+[begin initializing data for legality checker]
+
+Initializing Data Structure ...
+INFO: legalizer_via_spacing_check_mode 0
+  Reading technology information ...
+    Technology table contains 10 routable metal layers
+    This is considered as a 10-metal-layer design
+    Reading library information from DB ...
+  Reading misc information ...
+    array <unit> has 0 vertical and 39 horizontal rows
+    4 hard placement blockages
+    10 pre-routes for placement blockage/checking
+    106 pre-routes for map congestion calculation
+  Checking information read in ...
+    design style = Horizontal masters, Horizontal rows
+
+  Preprocessing design ...
+    splitting rows by natural obstacles ...
+... design style 0
+... number of base array 1 0
+INFO:... use original rows...
+[end initializing data for legality checker]
+Running global router for congestion map ...
+Start Global Route ... 
+[Init] Elapsed real time: 0:00:00 
+[Init] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[Init] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[Init] Total (MB): Used    6  Alloctr    6  Proc 1229 
+Printing options for 'set_route_zrt_common_options'
+
+Printing options for 'set_route_zrt_global_options'
+
+Begin global routing.
+Turn off antenna since no rule is specified
+Cell Min-Routing-Layer = metal1
+Cell Max-Routing-Layer = metal10
+Information: Multiple default contact via1_0 found for layer via1. (ZRT-021)
+Information: Multiple default contact via1_1 found for layer via1. (ZRT-021)
+Information: Multiple default contact via1_3 found for layer via1. (ZRT-021)
+Information: Multiple default contact via1_5 found for layer via1. (ZRT-021)
+Information: Multiple default contact via2_5 found for layer via2. (ZRT-021)
+Information: Multiple default contact via2_6 found for layer via2. (ZRT-021)
+Information: Multiple default contact via2_0 found for layer via2. (ZRT-021)
+Information: Multiple default contact via2_1 found for layer via2. (ZRT-021)
+Information: Multiple default contact via3_0 found for layer via3. (ZRT-021)
+Via on layer (via1) needs more than one tracks
+Warning: Layer metal1 pitch 0.140 may be too small: wire/via-down 0.140, wire/via-up 0.170. (ZRT-026)
+Current Stage stats:
+[End of Read DB] Elapsed real time: 0:00:00 
+[End of Read DB] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Read DB] Stage (MB): Used   17  Alloctr   17  Proc    0 
+[End of Read DB] Total (MB): Used   24  Alloctr   24  Proc 1229 
+Constructing data structure ...
+Design statistics:
+Design Bounding Box (0.00,0.00,71.82,71.40)
+Number of routing layers = 10
+layer metal1, dir Hor, min width = 0.07, min space = 0.06 pitch = 0.14
+layer metal2, dir Ver, min width = 0.07, min space = 0.07 pitch = 0.19
+layer metal3, dir Hor, min width = 0.07, min space = 0.07 pitch = 0.14
+layer metal4, dir Ver, min width = 0.14, min space = 0.14 pitch = 0.28
+layer metal5, dir Hor, min width = 0.14, min space = 0.14 pitch = 0.28
+layer metal6, dir Ver, min width = 0.14, min space = 0.14 pitch = 0.28
+layer metal7, dir Hor, min width = 0.40, min space = 0.40 pitch = 0.80
+layer metal8, dir Ver, min width = 0.40, min space = 0.40 pitch = 0.80
+layer metal9, dir Hor, min width = 0.80, min space = 0.80 pitch = 1.60
+layer metal10, dir Ver, min width = 0.80, min space = 0.80 pitch = 1.60
+Current Stage stats:
+[End of Build Tech Data] Elapsed real time: 0:00:00 
+[End of Build Tech Data] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Build Tech Data] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[End of Build Tech Data] Total (MB): Used   24  Alloctr   25  Proc 1229 
+Net statistics:
+Total number of nets     = 1177
+Number of nets to route  = 1175
+2 nets are fully connected,
+ of which 2 are detail routed and 0 are global routed.
+Current Stage stats:
+[End of Build All Nets] Elapsed real time: 0:00:00 
+[End of Build All Nets] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Build All Nets] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[End of Build All Nets] Total (MB): Used   24  Alloctr   25  Proc 1229 
+Average gCell capacity  5.09	 on layer (1)	 metal1
+Average gCell capacity  7.18	 on layer (2)	 metal2
+Average gCell capacity  9.92	 on layer (3)	 metal3
+Average gCell capacity  4.86	 on layer (4)	 metal4
+Average gCell capacity  4.88	 on layer (5)	 metal5
+Average gCell capacity  4.94	 on layer (6)	 metal6
+Average gCell capacity  1.64	 on layer (7)	 metal7
+Average gCell capacity  1.49	 on layer (8)	 metal8
+Average gCell capacity  0.66	 on layer (9)	 metal9
+Average gCell capacity  0.68	 on layer (10)	 metal10
+Average number of tracks per gCell 10.02	 on layer (1)	 metal1
+Average number of tracks per gCell 7.43	 on layer (2)	 metal2
+Average number of tracks per gCell 10.02	 on layer (3)	 metal3
+Average number of tracks per gCell 5.04	 on layer (4)	 metal4
+Average number of tracks per gCell 5.00	 on layer (5)	 metal5
+Average number of tracks per gCell 5.04	 on layer (6)	 metal6
+Average number of tracks per gCell 1.76	 on layer (7)	 metal7
+Average number of tracks per gCell 1.76	 on layer (8)	 metal8
+Average number of tracks per gCell 0.90	 on layer (9)	 metal9
+Average number of tracks per gCell 0.90	 on layer (10)	 metal10
+Number of gCells = 26010
+Current Stage stats:
+[End of Build Congestion map] Elapsed real time: 0:00:00 
+[End of Build Congestion map] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Build Congestion map] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[End of Build Congestion map] Total (MB): Used   25  Alloctr   25  Proc 1229 
+Total stats:
+[End of Build Data] Elapsed real time: 0:00:00 
+[End of Build Data] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Build Data] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[End of Build Data] Total (MB): Used   25  Alloctr   25  Proc 1229 
+Current Stage stats:
+[End of Blocked Pin Detection] Elapsed real time: 0:00:00 
+[End of Blocked Pin Detection] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Blocked Pin Detection] Stage (MB): Used    0  Alloctr    0  Proc    1 
+[End of Blocked Pin Detection] Total (MB): Used   25  Alloctr   25  Proc 1230 
+Information: Using 1 threads for routing. (ZRT-444)
+multi gcell levels ON
+
+Start GR phase 0
+Current Stage stats:
+[End of Initial Routing] Elapsed real time: 0:00:00 
+[End of Initial Routing] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Initial Routing] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[End of Initial Routing] Total (MB): Used   25  Alloctr   26  Proc 1230 
+Initial. Routing result:
+Initial. Both Dirs: Overflow =    99 Max = 3 GRCs =   113 (2.17%)
+Initial. H routing: Overflow =    20 Max = 3 (GRCs =  1) GRCs =    17 (0.65%)
+Initial. V routing: Overflow =    79 Max = 2 (GRCs =  6) GRCs =    96 (3.69%)
+Initial. metal1     Overflow =     1 Max = 1 (GRCs =  1) GRCs =     1 (0.04%)
+Initial. metal2     Overflow =    77 Max = 2 (GRCs =  6) GRCs =    94 (3.61%)
+Initial. metal3     Overflow =    19 Max = 3 (GRCs =  1) GRCs =    16 (0.62%)
+Initial. metal4     Overflow =     2 Max = 1 (GRCs =  2) GRCs =     2 (0.08%)
+Initial. metal5     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+Initial. metal6     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+Initial. metal7     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+Initial. metal8     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+Initial. metal9     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+Initial. metal10    Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+
+Initial. Total Wire Length = 12860.72
+Initial. Layer metal1 wire length = 55.47
+Initial. Layer metal2 wire length = 3911.15
+Initial. Layer metal3 wire length = 5543.66
+Initial. Layer metal4 wire length = 2889.97
+Initial. Layer metal5 wire length = 269.18
+Initial. Layer metal6 wire length = 191.30
+Initial. Layer metal7 wire length = 0.00
+Initial. Layer metal8 wire length = 0.00
+Initial. Layer metal9 wire length = 0.00
+Initial. Layer metal10 wire length = 0.00
+Initial. Total Number of Contacts = 7434
+Initial. Via via1_4 count = 3650
+Initial. Via via2_8 count = 2998
+Initial. Via via3_2 count = 697
+Initial. Via via4_0 count = 58
+Initial. Via via5_0 count = 31
+Initial. Via via6_0 count = 0
+Initial. Via via7_0 count = 0
+Initial. Via via8_0 count = 0
+Initial. Via via9_0 count = 0
+Initial. completed.
+
+Start GR phase 1
+Current Stage stats:
+[End of Phase1 Routing] Elapsed real time: 0:00:00 
+[End of Phase1 Routing] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Phase1 Routing] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[End of Phase1 Routing] Total (MB): Used   25  Alloctr   26  Proc 1230 
+phase1. Routing result:
+phase1. Both Dirs: Overflow =    34 Max = 2 GRCs =    51 (0.98%)
+phase1. H routing: Overflow =     1 Max = 1 (GRCs =  1) GRCs =     1 (0.04%)
+phase1. V routing: Overflow =    33 Max = 2 (GRCs =  2) GRCs =    50 (1.92%)
+phase1. metal1     Overflow =     1 Max = 1 (GRCs =  1) GRCs =     1 (0.04%)
+phase1. metal2     Overflow =    33 Max = 2 (GRCs =  2) GRCs =    50 (1.92%)
+phase1. metal3     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase1. metal4     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase1. metal5     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase1. metal6     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase1. metal7     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase1. metal8     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase1. metal9     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase1. metal10    Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+
+phase1. Total Wire Length = 12971.58
+phase1. Layer metal1 wire length = 54.27
+phase1. Layer metal2 wire length = 3751.70
+phase1. Layer metal3 wire length = 5518.01
+phase1. Layer metal4 wire length = 3004.96
+phase1. Layer metal5 wire length = 359.33
+phase1. Layer metal6 wire length = 283.31
+phase1. Layer metal7 wire length = 0.00
+phase1. Layer metal8 wire length = 0.00
+phase1. Layer metal9 wire length = 0.00
+phase1. Layer metal10 wire length = 0.00
+phase1. Total Number of Contacts = 7562
+phase1. Via via1_4 count = 3647
+phase1. Via via2_8 count = 2987
+phase1. Via via3_2 count = 779
+phase1. Via via4_0 count = 97
+phase1. Via via5_0 count = 52
+phase1. Via via6_0 count = 0
+phase1. Via via7_0 count = 0
+phase1. Via via8_0 count = 0
+phase1. Via via9_0 count = 0
+phase1. completed.
+
+Start GR phase 2
+Current Stage stats:
+[End of Phase2 Routing] Elapsed real time: 0:00:00 
+[End of Phase2 Routing] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Phase2 Routing] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[End of Phase2 Routing] Total (MB): Used   25  Alloctr   26  Proc 1230 
+phase2. Routing result:
+phase2. Both Dirs: Overflow =    12 Max = 2 GRCs =    11 (0.21%)
+phase2. H routing: Overflow =     1 Max = 1 (GRCs =  1) GRCs =     1 (0.04%)
+phase2. V routing: Overflow =    11 Max = 2 (GRCs =  3) GRCs =    10 (0.38%)
+phase2. metal1     Overflow =     1 Max = 1 (GRCs =  1) GRCs =     1 (0.04%)
+phase2. metal2     Overflow =    11 Max = 2 (GRCs =  3) GRCs =    10 (0.38%)
+phase2. metal3     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase2. metal4     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase2. metal5     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase2. metal6     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase2. metal7     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase2. metal8     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase2. metal9     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase2. metal10    Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+
+phase2. Total Wire Length = 12971.58
+phase2. Layer metal1 wire length = 54.27
+phase2. Layer metal2 wire length = 3751.70
+phase2. Layer metal3 wire length = 5518.01
+phase2. Layer metal4 wire length = 3004.96
+phase2. Layer metal5 wire length = 359.33
+phase2. Layer metal6 wire length = 283.31
+phase2. Layer metal7 wire length = 0.00
+phase2. Layer metal8 wire length = 0.00
+phase2. Layer metal9 wire length = 0.00
+phase2. Layer metal10 wire length = 0.00
+phase2. Total Number of Contacts = 7562
+phase2. Via via1_4 count = 3647
+phase2. Via via2_8 count = 2987
+phase2. Via via3_2 count = 779
+phase2. Via via4_0 count = 97
+phase2. Via via5_0 count = 52
+phase2. Via via6_0 count = 0
+phase2. Via via7_0 count = 0
+phase2. Via via8_0 count = 0
+phase2. Via via9_0 count = 0
+phase2. completed.
+
+Start GR phase 3
+Current Stage stats:
+[End of Phase3 Routing] Elapsed real time: 0:00:00 
+[End of Phase3 Routing] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Phase3 Routing] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[End of Phase3 Routing] Total (MB): Used   25  Alloctr   26  Proc 1230 
+phase3. Routing result:
+phase3. Both Dirs: Overflow =    12 Max = 2 GRCs =    11 (0.21%)
+phase3. H routing: Overflow =     1 Max = 1 (GRCs =  1) GRCs =     1 (0.04%)
+phase3. V routing: Overflow =    11 Max = 2 (GRCs =  3) GRCs =    10 (0.38%)
+phase3. metal1     Overflow =     1 Max = 1 (GRCs =  1) GRCs =     1 (0.04%)
+phase3. metal2     Overflow =    11 Max = 2 (GRCs =  3) GRCs =    10 (0.38%)
+phase3. metal3     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase3. metal4     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase3. metal5     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase3. metal6     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase3. metal7     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase3. metal8     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase3. metal9     Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+phase3. metal10    Overflow =     0 Max = 0 (GRCs =  0) GRCs =     0 (0.00%)
+
+phase3. Total Wire Length = 12971.58
+phase3. Layer metal1 wire length = 54.27
+phase3. Layer metal2 wire length = 3751.70
+phase3. Layer metal3 wire length = 5518.01
+phase3. Layer metal4 wire length = 3004.96
+phase3. Layer metal5 wire length = 359.33
+phase3. Layer metal6 wire length = 283.31
+phase3. Layer metal7 wire length = 0.00
+phase3. Layer metal8 wire length = 0.00
+phase3. Layer metal9 wire length = 0.00
+phase3. Layer metal10 wire length = 0.00
+phase3. Total Number of Contacts = 7562
+phase3. Via via1_4 count = 3647
+phase3. Via via2_8 count = 2987
+phase3. Via via3_2 count = 779
+phase3. Via via4_0 count = 97
+phase3. Via via5_0 count = 52
+phase3. Via via6_0 count = 0
+phase3. Via via7_0 count = 0
+phase3. Via via8_0 count = 0
+phase3. Via via9_0 count = 0
+phase3. completed.
+[End of Whole Chip Routing] Elapsed real time: 0:00:00 
+[End of Whole Chip Routing] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Whole Chip Routing] Stage (MB): Used    1  Alloctr    1  Proc    1 
+[End of Whole Chip Routing] Total (MB): Used   25  Alloctr   26  Proc 1230 
+
+Information: Global Routing terminated early: false (ZRT-103)
+
+Congestion utilization per direction:
+Average vertical track utilization   = 14.72 %
+Peak    vertical track utilization   = 120.00 %
+Average horizontal track utilization = 10.43 %
+Peak    horizontal track utilization = 82.35 %
+
+Current Stage stats:
+[GR: Done] Elapsed real time: 0:00:00 
+[GR: Done] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[GR: Done] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[GR: Done] Total (MB): Used   25  Alloctr   26  Proc 1230 
+GR Total stats:
+[GR: Done] Elapsed real time: 0:00:00 
+[GR: Done] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[GR: Done] Stage (MB): Used   18  Alloctr   19  Proc    1 
+[GR: Done] Total (MB): Used   25  Alloctr   26  Proc 1230 
+Writing out congestion map...
+Updating congestion ...
+[DBOUT] Elapsed real time: 0:00:00 
+[DBOUT] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[DBOUT] Stage (MB): Used  -18  Alloctr  -18  Proc    0 
+[DBOUT] Total (MB): Used    6  Alloctr    7  Proc 1230 
+Final total stats:
+[End of Global Routing] Elapsed real time: 0:00:00 
+[End of Global Routing] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[End of Global Routing] Stage (MB): Used    0  Alloctr    0  Proc    1 
+[End of Global Routing] Total (MB): Used    6  Alloctr    7  Proc 1230 
+
+Information: Reporting global route congestion data from Milkyway...
+
+++++++++++++++++++++++++++++++++++++++++++++++++
+Layer metal1 Congestion Map Data:
+++++++++++++++++++++++++++++++++++++++++++++++++
+There are 2601 GRCs (Global Route Cell) in this design
+****************************************************************
+****************** GRC based congestion report *****************
+****************************************************************
+  1 GRCs with overflow: 1 with H overflow and 0 with V overflow
+
+++++++++ Top 10 congested GRCs ++++++++
+ GRC {97920 67200 100720 70000}: H routing capacity/demand =  0/1 (occupy rate = inf), V routing capacity/demand =  0/0 (occupy rate = inf) with overflow 1
+ GRC {5520 98000 8320 100800}: H routing capacity/demand =  10/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {2720 98000 5520 100800}: H routing capacity/demand =  10/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {0 98000 2720 100800}: H routing capacity/demand =  10/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {139920 95200 143640 98000}: H routing capacity/demand =  10/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {137120 95200 139920 98000}: H routing capacity/demand =  10/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {134320 95200 137120 98000}: H routing capacity/demand =  10/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {131520 95200 134320 98000}: H routing capacity/demand =  10/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {128720 95200 131520 98000}: H routing capacity/demand =  10/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {125920 95200 128720 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  0/0 (occupy rate = inf) 
+
+++++++++ Top 10 horizontally congested GRCs ++++++++
+ GRC {97920 67200 100720 70000}: H routing capacity/demand =  0/1 (occupy rate = inf) with overflow 1
+ GRC {117520 72800 120320 75600}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {114720 72800 117520 75600}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {111920 72800 114720 75600}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {109120 72800 111920 75600}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {106320 72800 109120 75600}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {103520 72800 106320 75600}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {100720 72800 103520 75600}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {97920 72800 100720 75600}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {95120 72800 97920 75600}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+
+++++++++ Top 10 vertically congested GRCs ++++++++
+ GRC {2720 98000 5520 100800}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {0 98000 2720 100800}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {139920 95200 143640 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {137120 95200 139920 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {134320 95200 137120 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {131520 95200 134320 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {128720 95200 131520 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {125920 95200 128720 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {123120 95200 125920 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {120320 95200 123120 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+++++++++++++++++++++++++++++++++++++++++++++++++
+Layer metal2 Congestion Map Data:
+++++++++++++++++++++++++++++++++++++++++++++++++
+There are 2601 GRCs (Global Route Cell) in this design
+****************************************************************
+****************** GRC based congestion report *****************
+****************************************************************
+  6 GRCs with overflow: 0 with H overflow and 6 with V overflow
+
+++++++++ Top 10 congested GRCs ++++++++
+ GRC {89520 81200 92320 84000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  3/5 (occupy rate = 1.67) with overflow 2
+ GRC {92320 70000 95120 72800}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  2/4 (occupy rate = 2.00) with overflow 2
+ GRC {92320 67200 95120 70000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  2/4 (occupy rate = 2.00) with overflow 2
+ GRC {92320 78400 95120 81200}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  2/3 (occupy rate = 1.50) with overflow 1
+ GRC {89520 50400 92320 53200}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  1/2 (occupy rate = 2.00) with overflow 1
+ GRC {92320 64400 95120 67200}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  2/3 (occupy rate = 1.50) with overflow 1
+ GRC {0 98000 2720 100800}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  7/0 (occupy rate = 0.00) 
+ GRC {139920 95200 143640 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  9/0 (occupy rate = 0.00) 
+ GRC {137120 95200 139920 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  7/0 (occupy rate = 0.00) 
+ GRC {134320 95200 137120 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  8/0 (occupy rate = 0.00) 
+
+++++++++ Top 10 horizontally congested GRCs ++++++++
+ GRC {2720 98000 5520 100800}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {0 98000 2720 100800}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {139920 95200 143640 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {137120 95200 139920 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {134320 95200 137120 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {131520 95200 134320 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {128720 95200 131520 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {125920 95200 128720 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {123120 95200 125920 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {120320 95200 123120 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+
+++++++++ Top 10 vertically congested GRCs ++++++++
+ GRC {92320 67200 95120 70000}: V routing capacity/demand =  2/4 (occupy rate = 2.00) with overflow 2
+ GRC {89520 81200 92320 84000}: V routing capacity/demand =  3/5 (occupy rate = 1.67) with overflow 2
+ GRC {92320 70000 95120 72800}: V routing capacity/demand =  2/4 (occupy rate = 2.00) with overflow 2
+ GRC {92320 64400 95120 67200}: V routing capacity/demand =  2/3 (occupy rate = 1.50) with overflow 1
+ GRC {92320 78400 95120 81200}: V routing capacity/demand =  2/3 (occupy rate = 1.50) with overflow 1
+ GRC {89520 50400 92320 53200}: V routing capacity/demand =  1/2 (occupy rate = 2.00) with overflow 1
+ GRC {92320 44800 95120 47600}: V routing capacity/demand =  2/2 (occupy rate = 1.00) 
+ GRC {89520 72800 92320 75600}: V routing capacity/demand =  1/1 (occupy rate = 1.00) 
+ GRC {89520 67200 92320 70000}: V routing capacity/demand =  1/1 (occupy rate = 1.00) 
+ GRC {89520 100800 92320 103600}: V routing capacity/demand =  1/1 (occupy rate = 1.00) 
+++++++++++++++++++++++++++++++++++++++++++++++++
+Layer metal3 Congestion Map Data:
+++++++++++++++++++++++++++++++++++++++++++++++++
+There are 2601 GRCs (Global Route Cell) in this design
+****************************************************************
+****************** GRC based congestion report *****************
+****************************************************************
+  0 GRCs with overflow: 0 with H overflow and 0 with V overflow
+
+++++++++ Top 10 congested GRCs ++++++++
+ GRC {2720 98000 5520 100800}: H routing capacity/demand =  10/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {0 98000 2720 100800}: H routing capacity/demand =  10/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {139920 95200 143640 98000}: H routing capacity/demand =  10/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {137120 95200 139920 98000}: H routing capacity/demand =  10/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {134320 95200 137120 98000}: H routing capacity/demand =  10/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {131520 95200 134320 98000}: H routing capacity/demand =  10/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {128720 95200 131520 98000}: H routing capacity/demand =  10/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {125920 95200 128720 98000}: H routing capacity/demand =  10/1 (occupy rate = 0.10), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {123120 95200 125920 98000}: H routing capacity/demand =  10/1 (occupy rate = 0.10), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {120320 95200 123120 98000}: H routing capacity/demand =  10/1 (occupy rate = 0.10), V routing capacity/demand =  0/0 (occupy rate = inf) 
+
+++++++++ Top 10 horizontally congested GRCs ++++++++
+ GRC {92320 53200 95120 56000}: H routing capacity/demand =  9/9 (occupy rate = 1.00) 
+ GRC {100720 86800 103520 89600}: H routing capacity/demand =  10/10 (occupy rate = 1.00) 
+ GRC {89520 53200 92320 56000}: H routing capacity/demand =  9/9 (occupy rate = 1.00) 
+ GRC {72720 81200 75520 84000}: H routing capacity/demand =  10/10 (occupy rate = 1.00) 
+ GRC {58720 42000 61520 44800}: H routing capacity/demand =  10/10 (occupy rate = 1.00) 
+ GRC {69920 75600 72720 78400}: H routing capacity/demand =  10/10 (occupy rate = 1.00) 
+ GRC {72720 75600 75520 78400}: H routing capacity/demand =  10/10 (occupy rate = 1.00) 
+ GRC {86720 50400 89520 53200}: H routing capacity/demand =  10/10 (occupy rate = 1.00) 
+ GRC {92320 50400 95120 53200}: H routing capacity/demand =  9/9 (occupy rate = 1.00) 
+ GRC {89520 50400 92320 53200}: H routing capacity/demand =  9/9 (occupy rate = 1.00) 
+
+++++++++ Top 10 vertically congested GRCs ++++++++
+ GRC {2720 98000 5520 100800}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {0 98000 2720 100800}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {139920 95200 143640 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {137120 95200 139920 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {134320 95200 137120 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {131520 95200 134320 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {128720 95200 131520 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {125920 95200 128720 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {123120 95200 125920 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {120320 95200 123120 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+++++++++++++++++++++++++++++++++++++++++++++++++
+Layer metal4 Congestion Map Data:
+++++++++++++++++++++++++++++++++++++++++++++++++
+There are 2601 GRCs (Global Route Cell) in this design
+****************************************************************
+****************** GRC based congestion report *****************
+****************************************************************
+  0 GRCs with overflow: 0 with H overflow and 0 with V overflow
+
+++++++++ Top 10 congested GRCs ++++++++
+ GRC {2720 98000 5520 100800}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  5/0 (occupy rate = 0.00) 
+ GRC {0 98000 2720 100800}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  4/0 (occupy rate = 0.00) 
+ GRC {139920 95200 143640 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  6/0 (occupy rate = 0.00) 
+ GRC {137120 95200 139920 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  5/0 (occupy rate = 0.00) 
+ GRC {134320 95200 137120 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  5/0 (occupy rate = 0.00) 
+ GRC {131520 95200 134320 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  5/0 (occupy rate = 0.00) 
+ GRC {128720 95200 131520 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  5/0 (occupy rate = 0.00) 
+ GRC {125920 95200 128720 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  5/0 (occupy rate = 0.00) 
+ GRC {123120 95200 125920 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  5/0 (occupy rate = 0.00) 
+ GRC {120320 95200 123120 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  5/0 (occupy rate = 0.00) 
+
+++++++++ Top 10 horizontally congested GRCs ++++++++
+ GRC {2720 98000 5520 100800}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {0 98000 2720 100800}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {139920 95200 143640 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {137120 95200 139920 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {134320 95200 137120 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {131520 95200 134320 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {128720 95200 131520 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {125920 95200 128720 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {123120 95200 125920 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {120320 95200 123120 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+
+++++++++ Top 10 vertically congested GRCs ++++++++
+ GRC {86720 61600 89520 64400}: V routing capacity/demand =  5/5 (occupy rate = 1.00) 
+ GRC {89520 61600 92320 64400}: V routing capacity/demand =  5/5 (occupy rate = 1.00) 
+ GRC {92320 61600 95120 64400}: V routing capacity/demand =  1/1 (occupy rate = 1.00) 
+ GRC {95120 61600 97920 64400}: V routing capacity/demand =  5/5 (occupy rate = 1.00) 
+ GRC {36320 16800 39120 19600}: V routing capacity/demand =  3/3 (occupy rate = 1.00) 
+ GRC {78320 61600 81120 64400}: V routing capacity/demand =  5/5 (occupy rate = 1.00) 
+ GRC {75520 61600 78320 64400}: V routing capacity/demand =  5/5 (occupy rate = 1.00) 
+ GRC {72720 64400 75520 67200}: V routing capacity/demand =  5/5 (occupy rate = 1.00) 
+ GRC {86720 64400 89520 67200}: V routing capacity/demand =  5/5 (occupy rate = 1.00) 
+ GRC {89520 64400 92320 67200}: V routing capacity/demand =  5/5 (occupy rate = 1.00) 
+++++++++++++++++++++++++++++++++++++++++++++++++
+Layer metal5 Congestion Map Data:
+++++++++++++++++++++++++++++++++++++++++++++++++
+There are 2601 GRCs (Global Route Cell) in this design
+****************************************************************
+****************** GRC based congestion report *****************
+****************************************************************
+  0 GRCs with overflow: 0 with H overflow and 0 with V overflow
+
+++++++++ Top 10 congested GRCs ++++++++
+ GRC {2720 98000 5520 100800}: H routing capacity/demand =  5/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {0 98000 2720 100800}: H routing capacity/demand =  5/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {139920 95200 143640 98000}: H routing capacity/demand =  5/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {137120 95200 139920 98000}: H routing capacity/demand =  5/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {134320 95200 137120 98000}: H routing capacity/demand =  5/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {131520 95200 134320 98000}: H routing capacity/demand =  5/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {128720 95200 131520 98000}: H routing capacity/demand =  5/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {125920 95200 128720 98000}: H routing capacity/demand =  5/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {123120 95200 125920 98000}: H routing capacity/demand =  5/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {120320 95200 123120 98000}: H routing capacity/demand =  5/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+
+++++++++ Top 10 horizontally congested GRCs ++++++++
+ GRC {92320 53200 95120 56000}: H routing capacity/demand =  4/4 (occupy rate = 1.00) 
+
+++++++++ Top 10 vertically congested GRCs ++++++++
+ GRC {2720 98000 5520 100800}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {0 98000 2720 100800}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {139920 95200 143640 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {137120 95200 139920 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {134320 95200 137120 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {131520 95200 134320 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {128720 95200 131520 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {125920 95200 128720 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {123120 95200 125920 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {120320 95200 123120 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+++++++++++++++++++++++++++++++++++++++++++++++++
+Layer metal6 Congestion Map Data:
+++++++++++++++++++++++++++++++++++++++++++++++++
+There are 2601 GRCs (Global Route Cell) in this design
+****************************************************************
+****************** GRC based congestion report *****************
+****************************************************************
+  0 GRCs with overflow: 0 with H overflow and 0 with V overflow
+
+++++++++ Top 10 congested GRCs ++++++++
+ GRC {2720 98000 5520 100800}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  5/0 (occupy rate = 0.00) 
+ GRC {0 98000 2720 100800}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  4/0 (occupy rate = 0.00) 
+ GRC {139920 95200 143640 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  6/0 (occupy rate = 0.00) 
+ GRC {137120 95200 139920 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  5/0 (occupy rate = 0.00) 
+ GRC {134320 95200 137120 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  5/0 (occupy rate = 0.00) 
+ GRC {131520 95200 134320 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  5/0 (occupy rate = 0.00) 
+ GRC {128720 95200 131520 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  5/0 (occupy rate = 0.00) 
+ GRC {125920 95200 128720 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  5/0 (occupy rate = 0.00) 
+ GRC {123120 95200 125920 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  5/0 (occupy rate = 0.00) 
+ GRC {120320 95200 123120 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  5/0 (occupy rate = 0.00) 
+
+++++++++ Top 10 horizontally congested GRCs ++++++++
+ GRC {2720 98000 5520 100800}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {0 98000 2720 100800}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {139920 95200 143640 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {137120 95200 139920 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {134320 95200 137120 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {131520 95200 134320 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {128720 95200 131520 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {125920 95200 128720 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {123120 95200 125920 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {120320 95200 123120 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+
+++++++++ Top 10 vertically congested GRCs ++++++++
+ GRC {92320 61600 95120 64400}: V routing capacity/demand =  1/1 (occupy rate = 1.00) 
+ GRC {92320 67200 95120 70000}: V routing capacity/demand =  1/1 (occupy rate = 1.00) 
+ GRC {95120 67200 97920 70000}: V routing capacity/demand =  5/5 (occupy rate = 1.00) 
+ GRC {95120 64400 97920 67200}: V routing capacity/demand =  5/5 (occupy rate = 1.00) 
+++++++++++++++++++++++++++++++++++++++++++++++++
+Layer metal7 Congestion Map Data:
+++++++++++++++++++++++++++++++++++++++++++++++++
+There are 2601 GRCs (Global Route Cell) in this design
+****************************************************************
+****************** GRC based congestion report *****************
+****************************************************************
+  0 GRCs with overflow: 0 with H overflow and 0 with V overflow
+
+++++++++ Top 10 congested GRCs ++++++++
+ GRC {2720 98000 5520 100800}: H routing capacity/demand =  2/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {0 98000 2720 100800}: H routing capacity/demand =  2/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {139920 95200 143640 98000}: H routing capacity/demand =  2/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {137120 95200 139920 98000}: H routing capacity/demand =  2/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {134320 95200 137120 98000}: H routing capacity/demand =  2/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {131520 95200 134320 98000}: H routing capacity/demand =  2/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {128720 95200 131520 98000}: H routing capacity/demand =  2/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {125920 95200 128720 98000}: H routing capacity/demand =  2/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {123120 95200 125920 98000}: H routing capacity/demand =  2/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {120320 95200 123120 98000}: H routing capacity/demand =  2/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+
+++++++++ Top 10 horizontally congested GRCs ++++++++
+ GRC {92320 14000 95120 16800}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {92320 58800 95120 61600}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {89520 58800 92320 61600}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {36320 114800 39120 117600}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {89520 25200 92320 28000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {39120 114800 41920 117600}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {92320 114800 95120 117600}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {92320 25200 95120 28000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {89520 47600 92320 50400}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {36320 58800 39120 61600}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+
+++++++++ Top 10 vertically congested GRCs ++++++++
+ GRC {2720 98000 5520 100800}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {0 98000 2720 100800}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {139920 95200 143640 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {137120 95200 139920 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {134320 95200 137120 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {131520 95200 134320 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {128720 95200 131520 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {125920 95200 128720 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {123120 95200 125920 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {120320 95200 123120 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+++++++++++++++++++++++++++++++++++++++++++++++++
+Layer metal8 Congestion Map Data:
+++++++++++++++++++++++++++++++++++++++++++++++++
+There are 2601 GRCs (Global Route Cell) in this design
+****************************************************************
+****************** GRC based congestion report *****************
+****************************************************************
+  0 GRCs with overflow: 0 with H overflow and 0 with V overflow
+
+++++++++ Top 10 congested GRCs ++++++++
+ GRC {2720 98000 5520 100800}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  1/0 (occupy rate = 0.00) 
+ GRC {0 98000 2720 100800}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  2/0 (occupy rate = 0.00) 
+ GRC {139920 95200 143640 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  1/0 (occupy rate = 0.00) 
+ GRC {137120 95200 139920 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  1/0 (occupy rate = 0.00) 
+ GRC {134320 95200 137120 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  2/0 (occupy rate = 0.00) 
+ GRC {131520 95200 134320 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  2/0 (occupy rate = 0.00) 
+ GRC {128720 95200 131520 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  2/0 (occupy rate = 0.00) 
+ GRC {125920 95200 128720 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  1/0 (occupy rate = 0.00) 
+ GRC {123120 95200 125920 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  2/0 (occupy rate = 0.00) 
+ GRC {120320 95200 123120 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  2/0 (occupy rate = 0.00) 
+
+++++++++ Top 10 horizontally congested GRCs ++++++++
+ GRC {2720 98000 5520 100800}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {0 98000 2720 100800}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {139920 95200 143640 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {137120 95200 139920 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {134320 95200 137120 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {131520 95200 134320 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {128720 95200 131520 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {125920 95200 128720 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {123120 95200 125920 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {120320 95200 123120 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+
+++++++++ Top 10 vertically congested GRCs ++++++++
+ GRC {39120 72800 41920 75600}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {36320 72800 39120 75600}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {95120 120400 97920 123200}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {95120 30800 97920 33600}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {92320 30800 95120 33600}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {89520 30800 92320 33600}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {86720 30800 89520 33600}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {95120 112000 97920 114800}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {86720 44800 89520 47600}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {89520 44800 92320 47600}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+++++++++++++++++++++++++++++++++++++++++++++++++
+Layer metal9 Congestion Map Data:
+++++++++++++++++++++++++++++++++++++++++++++++++
+There are 2601 GRCs (Global Route Cell) in this design
+****************************************************************
+****************** GRC based congestion report *****************
+****************************************************************
+  0 GRCs with overflow: 0 with H overflow and 0 with V overflow
+
+++++++++ Top 10 congested GRCs ++++++++
+ GRC {2720 98000 5520 100800}: H routing capacity/demand =  1/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {0 98000 2720 100800}: H routing capacity/demand =  1/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {139920 95200 143640 98000}: H routing capacity/demand =  1/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {137120 95200 139920 98000}: H routing capacity/demand =  1/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {134320 95200 137120 98000}: H routing capacity/demand =  1/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {131520 95200 134320 98000}: H routing capacity/demand =  1/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {128720 95200 131520 98000}: H routing capacity/demand =  1/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {125920 95200 128720 98000}: H routing capacity/demand =  1/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {123120 95200 125920 98000}: H routing capacity/demand =  1/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {120320 95200 123120 98000}: H routing capacity/demand =  1/0 (occupy rate = 0.00), V routing capacity/demand =  0/0 (occupy rate = inf) 
+
+++++++++ Top 10 horizontally congested GRCs ++++++++
+ GRC {92320 81200 95120 84000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {95120 81200 97920 84000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {97920 81200 100720 84000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {100720 81200 103520 84000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {103520 81200 106320 84000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {106320 81200 109120 84000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {109120 81200 111920 84000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {111920 81200 114720 84000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {114720 81200 117520 84000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {117520 81200 120320 84000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+
+++++++++ Top 10 vertically congested GRCs ++++++++
+ GRC {2720 98000 5520 100800}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {0 98000 2720 100800}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {139920 95200 143640 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {137120 95200 139920 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {134320 95200 137120 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {131520 95200 134320 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {128720 95200 131520 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {125920 95200 128720 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {123120 95200 125920 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {120320 95200 123120 98000}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+++++++++++++++++++++++++++++++++++++++++++++++++
+Layer metal10 Congestion Map Data:
+++++++++++++++++++++++++++++++++++++++++++++++++
+There are 2601 GRCs (Global Route Cell) in this design
+****************************************************************
+****************** GRC based congestion report *****************
+****************************************************************
+  0 GRCs with overflow: 0 with H overflow and 0 with V overflow
+
+++++++++ Top 10 congested GRCs ++++++++
+ GRC {2720 98000 5520 100800}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {0 98000 2720 100800}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {139920 95200 143640 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {137120 95200 139920 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {134320 95200 137120 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {131520 95200 134320 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {128720 95200 131520 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {125920 95200 128720 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {123120 95200 125920 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  1/0 (occupy rate = 0.00) 
+ GRC {120320 95200 123120 98000}: H routing capacity/demand =  0/0 (occupy rate = inf), V routing capacity/demand =  1/0 (occupy rate = 0.00) 
+
+++++++++ Top 10 horizontally congested GRCs ++++++++
+ GRC {2720 98000 5520 100800}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {0 98000 2720 100800}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {139920 95200 143640 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {137120 95200 139920 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {134320 95200 137120 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {131520 95200 134320 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {128720 95200 131520 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {125920 95200 128720 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {123120 95200 125920 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {120320 95200 123120 98000}: H routing capacity/demand =  0/0 (occupy rate = inf) 
+
+++++++++ Top 10 vertically congested GRCs ++++++++
+ GRC {8320 112000 11120 114800}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {5520 112000 8320 114800}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {2720 112000 5520 114800}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {0 112000 2720 114800}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {125920 42000 128720 44800}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {128720 42000 131520 44800}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {131520 42000 134320 44800}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {134320 42000 137120 44800}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {137120 42000 139920 44800}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+ GRC {139920 42000 143640 44800}: V routing capacity/demand =  0/0 (occupy rate = inf) 
+++++++++++++++++++++++++++++++++++++++++++++++++
+ Overall Congestion Map Data:
+++++++++++++++++++++++++++++++++++++++++++++++++
+There are 2601 GRCs (Global Route Cell) in this design
+****************************************************************
+****************** GRC based congestion report *****************
+****************************************************************
+  1 GRCs with overflow: 0 with H overflow and 1 with V overflow
+
+++++++++ Top 10 congested GRCs ++++++++
+ GRC {92320 67200 95120 70000}: H routing capacity/demand =  15/9 (occupy rate = 0.60), V routing capacity/demand =  5/6 (occupy rate = 1.20) with overflow 1
+
+++++++++ Top 10 horizontally congested GRCs ++++++++
+
+++++++++ Top 10 vertically congested GRCs ++++++++
+ GRC {92320 67200 95120 70000}: V routing capacity/demand =  5/6 (occupy rate = 1.20) with overflow 1
+
+1
+######################################################################
+# 7. SAVE
+######################################################################
+save_mw_cel -as 03_placement
+Information: Performing CEL netlist consistency check. (MWDC-118)
+Information: CEL consistency check PASSED. (MWDC-119)
+Information: Saved design named 03_placement. (UIG-5)
+1
+close_mw_lib
+Removing physical design 'Booth_Multiplier'
+1
+exit
+
+Memory usage for main task 188 Mbytes.
+Memory usage for this session 188 Mbytes.
+CPU usage for this session 3 seconds ( 0.00 hours ).
+
+Thank you...
+Exit IC Compiler!

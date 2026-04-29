@@ -1,0 +1,7 @@
+/home/albert/BTL_TKVMS/02_rtl/Booth_Encoder.sv
+/home/albert/BTL_TKVMS/02_rtl/Booth_Multiplier.sv
+/home/albert/BTL_TKVMS/02_rtl/CSA.sv
+/home/albert/BTL_TKVMS/02_rtl/FA.sv
+/home/albert/BTL_TKVMS/02_rtl/KSA_top_level.sv
+/home/albert/BTL_TKVMS/02_rtl/Wallace_Tree.sv
+/home/albert/BTL_TKVMS/03_verif/verif/sv/Booth_Multiplier_Testbench.sv

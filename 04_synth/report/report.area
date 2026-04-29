@@ -1,0 +1,31 @@
+ 
+****************************************
+Report : area
+Design : Booth_Multiplier
+Version: L-2016.03-SP1
+Date   : Tue Apr 28 20:42:28 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    NangateOpenCellLibrary_typ (File: /home/albert/BTL_TKVMS/04_synth/lib/NangateOpenCellLibrary_typical.db)
+
+Number of ports:                           66
+Number of nets:                          1173
+Number of cells:                          994
+Number of combinational cells:            818
+Number of sequential cells:               176
+Number of macros/black boxes:               0
+Number of buf/inv:                         90
+Number of references:                      26
+
+Combinational area:               1311.380011
+Buf/Inv area:                       47.880000
+Noncombinational area:             821.407982
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                  2132.787993
+Total area:                 undefined
+1

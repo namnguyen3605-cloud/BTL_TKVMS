@@ -1,0 +1,366 @@
+
+Warning:  Site Information is not available ... Have you run install_site?
+
+
+                                IC Compiler (TM)
+                              IC Compiler-PC (TM)
+                              IC Compiler-XP (TM)
+                              IC Compiler-DP (TM)
+                              IC Compiler-AG (TM)
+
+               Version L-2016.03-SP1 for linux64 - Apr 11, 2016 
+
+                    Copyright (c) 1988 - 2016 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+Initializing...
+# SCRIPT: 04_cts.tcl (Clock Tree Synthesis)
+# ==========================================================================
+# ==========================================================================
+# 1. LOAD ENVIRONMENT VARIABLES & DATA FROM PLACEMENT
+# ==========================================================================
+source ./Script/common_setup.tcl
+1
+open_mw_lib $mw_design_lib
+{Booth_Multiplier_top.mw}
+open_mw_cel 03_placement
+Warning: Unit conflict found: Milkyway technology file capacitance unit is pF; main library capacitance unit is fF. (IFS-007)
+Warning: Unit conflict found: Milkyway technology file resistance unit is kOhm; main library resistance unit is MOhm. (IFS-007)
+Warning: Unit conflict found: Milkyway technology file power unit is mW; main library power unit is nW. (IFS-007)
+Information: Opened "03_placement.CEL;1" from "/home/hoangtrang/BTL_TKVMS/05_pnr/Booth_Multiplier_top.mw" library. (MWUI-068)
+{03_placement}
+echo "==========================================================="
+===========================================================
+echo " START CLOCK TREE SYNTHESIS (CTS)                          "
+ START CLOCK TREE SYNTHESIS (CTS)                          
+echo "==========================================================="
+===========================================================
+# ==========================================================================
+# 2. Pre-CTS Checks
+# ==========================================================================
+set auto_wire_load_selection true
+true
+set_zero_interconnect_delay_mode false
+Loading db file '/home/hoangtrang/Desktop/icc_lab/logical_lib/NangateOpenCellLibrary_typical.db'
+Loading db file '/home/hoangtrang/Tools/L-2016.03-SP1/libraries/syn/gtech.db'
+Loading db file '/home/hoangtrang/Tools/L-2016.03-SP1/libraries/syn/standard.sldb'
+Information: linking reference library : /home/hoangtrang/Desktop/icc_lab/physical_lib/NangateOpenCellLibrary. (PSYN-878)
+Information: linking reference library : /home/hoangtrang/Desktop/icc_lab/physical_lib/RF_2P_ADV64_16. (PSYN-878)
+Information: linking reference library : /home/hoangtrang/Desktop/icc_lab/physical_lib/tpz. (PSYN-878)
+Information: Loading local_link_library attribute {NangateOpenCellLibrary_typical.db}. (MWDC-290)
+
+  Linking design 'Booth_Multiplier'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  Booth_Multiplier            03_placement.CEL
+  NangateOpenCellLibrary_typ (library) /home/hoangtrang/Desktop/icc_lab/logical_lib/NangateOpenCellLibrary_typical.db
+
+# GUI Debug: Building dc from empty. -- Time: 197ms
+Information: Timer is not in zero interconnect delay mode. (TIM-176)
+1
+# ==========================================================================
+# 3. Non-Default Rules - NDR
+# ==========================================================================
+define_routing_rule CLOCK_NDR     -default_reference_rule     -multiplier_spacing 2.0     -multiplier_width 2.0
+Information: creating wire rule 'CLOCK_NDR'...
+1
+set_clock_tree_options -routing_rule CLOCK_NDR -layer_list {metal4 metal5 metal6 metal7}
+Information: The design has horizontal rows, and Y-symmetry has been used for sites. (MWDC-217)
+Floorplan loading succeeded.
+Setting global CTS options...
+1
+# ==========================================================================
+# 4. CTS Constraints
+# ==========================================================================
+remove_ideal_network [get_ports clk]
+1
+set_propagated_clock [all_clocks]
+Error: Value for list 'object_list' must have 1 elements. (CMD-036)
+0
+set_clock_tree_options -target_skew 0.1
+Setting global CTS options...
+1
+set_clock_tree_options -max_transition 0.2
+Setting global CTS options...
+1
+set_clock_tree_options -max_fanout 20
+Setting global CTS options...
+1
+# ==========================================================================
+# 5. EXECUTE CTS
+# ==========================================================================
+compile_clock_tree
+Information: There is no scenario with cts_mode set to true, CTS will use old cts_scenario flow. (CTS-1115)
+CTS Operating Condition(s): MAX(Worst) 
+
+  Loading design 'Booth_Multiplier'
+Information: Design 'Booth_Multiplier' has no optimization constraints set. (OPT-108)
+
+
+
+
+Information: Library Manufacturing Grid(GridResolution) : 10
+Information: Time Unit from Milkyway design library: 'ns' 
+Information: Design Library and main library timing units are matched - 1.000 ns. 
+Information: Resistance Unit from Milkyway design library: 'kohm' 
+Warning: Mismatch in the main library and the Milkyway library resistance units. In the main library it is 1000.000 kohm and in the Milkyway design library it is 1.000 kohm. Check and correct the resistance units in the .tf and .db files. (PSYN-476)
+Information: Capacitance Unit from Milkyway design library: 'pf' 
+Warning: Mismatch in the main and the Milkyway library capacitance units. In the main library it is 0.001 pf and in the Milkyway design library it is 1.000 pf. Check and correct the capacitance units in the .tf and .db files. (PSYN-477)
+[begin initializing data for legality checker]
+
+Initializing Data Structure ...
+INFO: legalizer_via_spacing_check_mode 0
+  Reading technology information ...
+    Technology table contains 10 routable metal layers
+    This is considered as a 10-metal-layer design
+    Reading library information from DB ...
+  Reading misc information ...
+    array <unit> has 0 vertical and 39 horizontal rows
+    4 hard placement blockages
+    10 pre-routes for placement blockage/checking
+    106 pre-routes for map congestion calculation
+  Checking information read in ...
+    design style = Horizontal masters, Horizontal rows
+
+  Preprocessing design ...
+    splitting rows by natural obstacles ...
+... design style 0
+... number of base array 1 0
+INFO:... use original rows...
+[end initializing data for legality checker]
+Setting the GR Options
+
+TLU+ File = /home/hoangtrang/Desktop/icc_lab/tluplus/NangateOpenCellLibrary.tluplus
+TLU+ File = /home/hoangtrang/Desktop/icc_lab/tluplus/NangateOpenCellLibrary.tluplus
+
+--------- Sanity Check on TLUPlus Files -------------
+1. Checking the conducting layer names in ITF and mapping file ... 
+[ Passed! ]
+2. Checking the via layer names in ITF and mapping file ... 
+[ Passed! ]
+3. Checking the consistency of Min Width and Min Spacing between MW-tech and ITF ... 
+Warning: minWidth value of layer "metal1" (metal1) does not match : ITF (0.065) vs MW-tech (0.070). (TLUP-004)
+----------------- Check Ends ------------------
+****************************************************************
+Information: TLUPlus based RC computation is enabled. (RCEX-141)
+****************************************************************
+Information: The distance unit in Capacitance and Resistance is 1 micron. (RCEX-007)
+Information: The RC model used is TLU+. (RCEX-015)
+Information: Library Derived Cap for layer metal1 : 0.16 0.16 (RCEX-011)
+Information: Library Derived Res for layer metal1 : 5.4e-06 5.4e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal2 : 0.13 0.13 (RCEX-011)
+Information: Library Derived Res for layer metal2 : 3.6e-06 3.6e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal3 : 0.17 0.17 (RCEX-011)
+Information: Library Derived Res for layer metal3 : 3.6e-06 3.6e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal4 : 0.17 0.17 (RCEX-011)
+Information: Library Derived Res for layer metal4 : 1.5e-06 1.5e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal5 : 0.17 0.17 (RCEX-011)
+Information: Library Derived Res for layer metal5 : 1.5e-06 1.5e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal6 : 0.16 0.16 (RCEX-011)
+Information: Library Derived Res for layer metal6 : 1.5e-06 1.5e-06 (RCEX-011)
+Information: Library Derived Cap for layer metal7 : 0.17 0.17 (RCEX-011)
+Information: Library Derived Res for layer metal7 : 1.9e-07 1.9e-07 (RCEX-011)
+Information: Library Derived Cap for layer metal8 : 0.16 0.16 (RCEX-011)
+Information: Library Derived Res for layer metal8 : 1.9e-07 1.9e-07 (RCEX-011)
+Information: Library Derived Cap for layer metal9 : 0.19 0.19 (RCEX-011)
+Information: Library Derived Res for layer metal9 : 3.8e-08 3.8e-08 (RCEX-011)
+Information: Library Derived Cap for layer metal10 : 0.092 0.092 (RCEX-011)
+Information: Library Derived Res for layer metal10 : 3.7e-08 3.7e-08 (RCEX-011)
+Information: Library Derived Horizontal Cap : 0.17 0.17 (RCEX-011)
+Information: Library Derived Horizontal Res : 2.1e-06 2.1e-06 (RCEX-011)
+Information: Library Derived Vertical Cap : 0.14 0.14 (RCEX-011)
+Information: Library Derived Vertical Res : 1.4e-06 1.4e-06 (RCEX-011)
+Information: Using derived R and C coefficients. (RCEX-008)
+Information: Using region-based R and C coefficients. (RCEX-013)
+Information: Library Derived Via Res : 3.1e-06 3.1e-06 (RCEX-011)
+CTS: Blockage Aware Algorithm
+Top-Level OCV Path Sharing not effective when timing derating is too low
+[begin initializing data for legality checker]
+
+Initializing Data Structure ...
+INFO: legalizer_via_spacing_check_mode 0
+  Reading technology information ...
+    Technology table contains 10 routable metal layers
+    This is considered as a 10-metal-layer design
+    Reading library information from DB ...
+  Reading misc information ...
+    array <unit> has 0 vertical and 39 horizontal rows
+    4 hard placement blockages
+    10 pre-routes for placement blockage/checking
+    106 pre-routes for map congestion calculation
+  Checking information read in ...
+    design style = Horizontal masters, Horizontal rows
+
+  Preprocessing design ...
+    splitting rows by natural obstacles ...
+... design style 0
+... number of base array 1 0
+INFO:... use original rows...
+[end initializing data for legality checker]
+CTS: all inverters have too large rise/fall delay skew
+CTS: inverter INV_X32: rise/fall delay skew = 0.642553 (> 0.200000) 
+CTS: all inverters have too large rise/fall delay skew
+CTS: inverter INV_X32: rise/fall delay skew = 0.642553 (> 0.200000) 
+CTS: Region Aware Algorithm is automatically turned off when design has no region or only has one region.
+CTS-Warning: clock root not found
+CTS: ==================================================
+CTS: Start DRC fixing beyond exceptions
+CTS: Blockage Aware Algorithm
+CTS: Top-Level OCV Path Sharing not effective when timing derating is too low
+[begin initializing data for legality checker]
+
+Initializing Data Structure ...
+INFO: legalizer_via_spacing_check_mode 0
+  Reading technology information ...
+    Technology table contains 10 routable metal layers
+    This is considered as a 10-metal-layer design
+    Reading library information from DB ...
+  Reading misc information ...
+    array <unit> has 0 vertical and 39 horizontal rows
+    4 hard placement blockages
+    10 pre-routes for placement blockage/checking
+    106 pre-routes for map congestion calculation
+  Checking information read in ...
+    design style = Horizontal masters, Horizontal rows
+
+  Preprocessing design ...
+    splitting rows by natural obstacles ...
+... design style 0
+... number of base array 1 0
+INFO:... use original rows...
+[end initializing data for legality checker]
+CTS: all inverters have too large rise/fall delay skew
+CTS: inverter INV_X32: rise/fall delay skew = 0.642553 (> 0.200000) 
+CTS: Region Aware Algorithm is automatically turned off when design has no region or only has one region.
+CTS-Warning: clock root not found
+CTS: DRC fixing initialization error. Abort
+CTS: ==================================================
+
+  Legalizing Placement
+  --------------------
+
+[begin initializing data for legality checker]
+
+Initializing Data Structure ...
+INFO: legalizer_via_spacing_check_mode 0
+  Reading technology information ...
+    Technology table contains 10 routable metal layers
+    This is considered as a 10-metal-layer design
+    Reading library information from DB ...
+  Reading misc information ...
+    array <unit> has 0 vertical and 39 horizontal rows
+    4 hard placement blockages
+    10 pre-routes for placement blockage/checking
+    106 pre-routes for map congestion calculation
+  Checking information read in ...
+    design style = Horizontal masters, Horizontal rows
+
+  Preprocessing design ...
+    splitting rows by natural obstacles ...
+... design style 0
+... number of base array 1 0
+INFO:... use original rows...
+[end initializing data for legality checker]
+ 
+****************************************
+  Report : Chip Summary
+  Design : Booth_Multiplier
+  Version: L-2016.03-SP1
+  Date   : Wed Apr 29 04:34:53 2026
+****************************************
+Std cell utilization: 70.93%  (8022/(11310-0))
+(Non-fixed + Fixed)
+Std cell utilization: 70.93%  (8022/(11310-0))
+(Non-fixed only)
+Chip area:            11310    sites, bbox (8.36 8.40 63.46 63.00) um
+Std cell area:        8022     sites, (non-fixed:8022   fixed:0)
+                      996      cells, (non-fixed:996    fixed:0)
+Macro cell area:      0        sites
+                      0        cells
+Placement blockages:  0        sites, (excluding fixed std cells)
+                      0        sites, (include fixed std cells & chimney area)
+                      0        sites, (complete p/g net blockages)
+Routing blockages:    0        sites, (partial p/g net blockages)
+                      0        sites, (routing blockages and signal pre-route)
+Lib cell count:       28 
+Avg. std cell width:  1.17 um 
+Site array:           unit     (width: 0.19 um, height: 1.40 um, rows: 39)
+Physical DB scale:    2000 db_unit = 1 um 
+
+ 
+****************************************
+  Report : pnet options
+  Design : Booth_Multiplier
+  Version: L-2016.03-SP1
+  Date   : Wed Apr 29 04:34:53 2026
+****************************************
+
+
+--------------------------------------------------------------------
+Layer      Blockage   Min_width   Min_height   Via_additive     Density
+--------------------------------------------------------------------
+metal1     none          ---         ---       via additive      ---
+metal2     none          ---         ---       via additive      ---
+metal3     none          ---         ---       via additive      ---
+metal4     none          ---         ---       via additive      ---
+metal5     none          ---         ---       via additive      ---
+metal6     none          ---         ---       via additive      ---
+metal7     none          ---         ---       via additive      ---
+metal8     none          ---         ---       via additive      ---
+metal9     none          ---         ---       via additive      ---
+metal10    none          ---         ---       via additive      ---
+ 
+****************************************
+  Report : Legalize Displacement
+  Design : Booth_Multiplier
+  Version: L-2016.03-SP1
+  Date   : Wed Apr 29 04:34:53 2026
+****************************************
+
+No cell displacement.
+
+
+  Placement Legalization Complete
+  -------------------------------
+
+Information: Updating database...
+Unsetting the GR Options
+Invalidate design extracted status
+1
+# ==========================================================================
+# 6. REPORT AND SAVE DATABASE
+# ==========================================================================
+echo "==========================================================="
+===========================================================
+echo " CLOCK TREE QUALITY CHECK                                  "
+ CLOCK TREE QUALITY CHECK                                  
+echo "==========================================================="
+===========================================================
+report_clock_tree -summary
+ 
+****************************************
+Report : clock tree
+Design : Booth_Multiplier
+Version: L-2016.03-SP1
+Date   : Wed Apr 29 04:34:53 2026
+****************************************
+
+1
+save_mw_cel -as 04_cts
+Information: Performing CEL netlist consistency check. (MWDC-118)
+Information: CEL consistency check PASSED. (MWDC-119)
+Information: Saved design named 04_cts. (UIG-5)
+1
+close_mw_lib
+Removing physical design 'Booth_Multiplier'
+1
+exit
+
+Memory usage for main task 168 Mbytes.
+Memory usage for this session 168 Mbytes.
+CPU usage for this session 2 seconds ( 0.00 hours ).
+
+Thank you...
+Exit IC Compiler!

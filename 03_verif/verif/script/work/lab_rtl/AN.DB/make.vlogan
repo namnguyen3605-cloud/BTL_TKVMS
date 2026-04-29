@@ -1,0 +1,37 @@
+
+VLOGAN	= vlogan
+VLOGAN_OPT	= -l /home/albert/BTL_TKVMS/03_verif/sim_result/rtl_vlog.log -full64 -sverilog +v2k +define+VCS -work lab_rtl -full64
+
+all :		_VCSgd_yL6ik_1.db \
+	_VCSgd_fLyIdd_1.db \
+	_VCSgd_33nd4b_1.db \
+	_VCSgd_ul19Sc_1.db \
+	_VCSgd_5vYVEe_1.db \
+	_VCSgd_rwXxVd_1.db \
+
+
+
+_VCSgd_yL6ik_1.db :	/home/albert/BTL_TKVMS/02_rtl/Booth_Encoder.sv 
+		${VLOGAN}  ${VLOGAN_OPT} /home/albert/BTL_TKVMS/02_rtl/Booth_Encoder.sv
+
+
+_VCSgd_fLyIdd_1.db :	/home/albert/BTL_TKVMS/02_rtl/Booth_Multiplier.sv 
+		${VLOGAN}  ${VLOGAN_OPT} /home/albert/BTL_TKVMS/02_rtl/Booth_Multiplier.sv
+
+
+_VCSgd_33nd4b_1.db :	/home/albert/BTL_TKVMS/02_rtl/CSA.sv 
+		${VLOGAN}  ${VLOGAN_OPT} /home/albert/BTL_TKVMS/02_rtl/CSA.sv
+
+
+_VCSgd_ul19Sc_1.db :	/home/albert/BTL_TKVMS/02_rtl/FA.sv 
+		${VLOGAN}  ${VLOGAN_OPT} /home/albert/BTL_TKVMS/02_rtl/FA.sv
+
+
+_VCSgd_5vYVEe_1.db :	/home/albert/BTL_TKVMS/02_rtl/KSA_top_level.sv 
+		${VLOGAN}  ${VLOGAN_OPT} /home/albert/BTL_TKVMS/02_rtl/KSA_top_level.sv
+
+
+_VCSgd_rwXxVd_1.db :	/home/albert/BTL_TKVMS/02_rtl/Wallace_Tree.sv 
+		${VLOGAN}  ${VLOGAN_OPT} /home/albert/BTL_TKVMS/02_rtl/Wallace_Tree.sv
+
+

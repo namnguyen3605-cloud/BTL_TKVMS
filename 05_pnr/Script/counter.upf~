@@ -1,0 +1,47 @@
+# ============================================================
+# UPF for counter_16bit
+# Single power domain: always-on
+# ============================================================
+
+# -----------------------------
+# 1. Create power domain
+# -----------------------------
+create_power_domain PD_COUNTER \
+    -elements {counter_16bit}
+
+
+# -----------------------------
+# 2. Create supply ports
+# -----------------------------
+create_supply_port VDD
+create_supply_port VSS
+
+
+# -----------------------------
+# 3. Create supply nets
+# -----------------------------
+create_supply_net VDD
+create_supply_net VSS
+
+
+# -----------------------------
+# 4. Connect supply nets to supply ports
+# -----------------------------
+connect_supply_net VDD -ports {VDD}
+connect_supply_net VSS -ports {VSS}
+
+
+# -----------------------------
+# 5. Define primary power/ground for domain
+# -----------------------------
+set_domain_supply_net PD_COUNTER \
+    -primary_power_net VDD \
+    -primary_ground_net VSS
+
+
+# -----------------------------
+# 6. Define power states
+# -----------------------------
+add_power_state PD_COUNTER \
+    -state ON \
+    -supply_expr {power == `{FULL_ON, VDD} && ground == `{FULL_ON, VSS}}

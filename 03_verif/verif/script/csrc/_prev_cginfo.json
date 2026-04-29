@@ -1,0 +1,182 @@
+{
+    "MlibObjs": {},
+    "PrevCompiledModules": {
+        "Booth_Multiplier_Testbench": {
+            "hDQ8I_d": {
+                "checksum": 0,
+                "bytes": 66314,
+                "mod": "Booth_Multiplier_Testbench",
+                "out": "hDQ8I_d.o",
+                "mode": 4,
+                "archive": "archive.1/_prev_archive_1.a"
+            }
+        },
+        "FA": {
+            "VDQdt_d": {
+                "checksum": 0,
+                "bytes": 8618,
+                "mod": "FA",
+                "out": "VDQdt_d.o",
+                "mode": 4,
+                "archive": "archive.1/_prev_archive_1.a"
+            }
+        },
+        "CSA": {
+            "SrZub_d": {
+                "checksum": 0,
+                "bytes": 31774,
+                "mod": "CSA",
+                "out": "SrZub_d.o",
+                "mode": 4,
+                "archive": "archive.1/_prev_archive_1.a"
+            }
+        },
+        "...MASTER...": {
+            "amcQw_d": {
+                "checksum": 0,
+                "bytes": 7585,
+                "mod": "...MASTER...",
+                "out": "objs/amcQw_d.o",
+                "mode": 4
+            }
+        },
+        "std": {
+            "reYIK_d": {
+                "checksum": 0,
+                "bytes": 33600,
+                "mod": "std",
+                "out": "reYIK_d.o",
+                "mode": 4,
+                "archive": "archive.1/_prev_archive_1.a"
+            }
+        },
+        "KSA_top_level_0000": {
+            "LdAPB_d": {
+                "checksum": 0,
+                "bytes": 145110,
+                "mod": "KSA_top_level_0000",
+                "out": "LdAPB_d.o",
+                "mode": 4,
+                "archive": "archive.1/_prev_archive_1.a"
+            }
+        }
+    },
+    "NameTable": {
+        "...MASTER...": [
+            "SIM",
+            "amcQw",
+            "module",
+            6
+        ],
+        "std": [
+            "std",
+            "reYIK",
+            "module",
+            1
+        ],
+        "CSA": [
+            "CSA",
+            "SrZub",
+            "module",
+            2
+        ],
+        "FA": [
+            "FA",
+            "VDQdt",
+            "module",
+            3
+        ],
+        "KSA_top_level_0000": [
+            "KSA_top_level_0000",
+            "LdAPB",
+            "module",
+            4
+        ],
+        "Booth_Multiplier_Testbench": [
+            "Booth_Multiplier_Testbench",
+            "hDQ8I",
+            "module",
+            5
+        ]
+    },
+    "CurCompileModules": [
+        "...MASTER...",
+        "std",
+        "CSA",
+        "FA",
+        "KSA_top_level_0000",
+        "Booth_Multiplier_Testbench"
+    ],
+    "CompileStrategy": "fullobj",
+    "stat": {
+        "peak_mem_kb": 224448,
+        "CodeGen(%)": 18.446554804629844,
+        "ru_self_cgstart": {
+            "ru_nvcsw": 219,
+            "ru_minflt": 23995,
+            "ru_utime_sec": 0.16797400000000001,
+            "ru_stime_sec": 0.112982,
+            "ru_nivcsw": 66,
+            "ru_maxrss_kb": 71932,
+            "ru_majflt": 167
+        },
+        "ru_childs_end": {
+            "ru_nvcsw": 10,
+            "ru_minflt": 4189,
+            "ru_utime_sec": 0.0,
+            "ru_stime_sec": 0.011998,
+            "ru_nivcsw": 19,
+            "ru_maxrss_kb": 24788,
+            "ru_majflt": 0
+        },
+        "totalObjSize": 100447,
+        "outputSizePerQuad": 10.259115514247778,
+        "nQuads": 9791,
+        "mopSpeed": 704690.2142443544,
+        "ru_childs_cgstart": {
+            "ru_nvcsw": 9,
+            "ru_minflt": 3660,
+            "ru_utime_sec": 0.0,
+            "ru_stime_sec": 0.010998000000000001,
+            "ru_nivcsw": 16,
+            "ru_maxrss_kb": 22052,
+            "ru_majflt": 0
+        },
+        "nMops": 26774,
+        "ru_self_end": {
+            "ru_nvcsw": 285,
+            "ru_minflt": 27859,
+            "ru_utime_sec": 0.20596800000000001,
+            "ru_stime_sec": 0.16997399999999999,
+            "ru_nivcsw": 72,
+            "ru_maxrss_kb": 81148,
+            "ru_majflt": 219
+        },
+        "mop/quad": 2.7345521397201513,
+        "quadSpeed": 257698.5839869453,
+        "Frontend(%)": 81.553445195370145
+    },
+    "SIMBData": {
+        "out": "amcQwB.o",
+        "bytes": 100447,
+        "archive": "archive.1/_3900_archive_1.a"
+    },
+    "CurCompileUdps": {},
+    "PEModules": [],
+    "LVLData": [
+        "SIM"
+    ],
+    "CompileProcesses": [
+        "cgproc.3900.json"
+    ],
+    "CompileStatus": "Successful",
+    "Misc": {
+        "archive_dir": "archive.1",
+        "cwd": "/home/albert/BTL_TKVMS/03_verif/verif/script",
+        "csrc": "csrc",
+        "daidir_abs": "/home/albert/BTL_TKVMS/03_verif/verif/script/simv.daidir",
+        "csrc_abs": "/home/albert/BTL_TKVMS/03_verif/verif/script/csrc",
+        "daidir": "simv.daidir",
+        "default_output_dir": "csrc"
+    }
+}

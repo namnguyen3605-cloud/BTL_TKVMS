@@ -1,0 +1,305 @@
+
+Warning:  Site Information is not available ... Have you run install_site?
+
+
+                                IC Compiler (TM)
+                              IC Compiler-PC (TM)
+                              IC Compiler-XP (TM)
+                              IC Compiler-DP (TM)
+                              IC Compiler-AG (TM)
+
+               Version L-2016.03-SP1 for linux64 - Apr 11, 2016 
+
+                    Copyright (c) 1988 - 2016 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+Initializing...
+#===================================================================
+# SCRIPT: 02_powerplan.tcl (Power Network Synthesis - PNS)
+# ===================================================================
+######################################################################
+# 1. LOAD ENVIRONMENT VARIABLES & DATA FROM FLOORPLAN STEP
+######################################################################
+source ./Script/common_setup.tcl
+1
+open_mw_lib $mw_design_lib
+{Booth_Multiplier_top.mw}
+open_mw_cel 01_floorplan
+Warning: Unit conflict found: Milkyway technology file capacitance unit is pF; main library capacitance unit is fF. (IFS-007)
+Warning: Unit conflict found: Milkyway technology file resistance unit is kOhm; main library resistance unit is MOhm. (IFS-007)
+Warning: Unit conflict found: Milkyway technology file power unit is mW; main library power unit is nW. (IFS-007)
+Information: Opened "01_floorplan.CEL;1" from "/home/hoangtrang/BTL_TKVMS/05_pnr/Booth_Multiplier_top.mw" library. (MWUI-068)
+{01_floorplan}
+######################################################################
+# 2. CREATE POWER RING & BLOCK SHIELDING
+######################################################################
+create_rectangular_rings -nets {VDD VSS} -around core     -left_offset 1.5 -left_segment_layer metal10 -left_segment_width 2.0     -right_offset 1.5 -right_segment_layer metal10 -right_segment_width 2.0     -bottom_offset 1.5 -bottom_segment_layer metal9 -bottom_segment_width 2.0     -top_offset 1.5 -top_segment_layer metal9 -top_segment_width 2.0
+Using [6 x 6] Fat Wire Table for metal1
+Using [6 x 6] Fat Wire Table for metal2
+Using [6 x 6] Fat Wire Table for metal3
+Using [5 x 5] Fat Wire Table for metal4
+Using [5 x 5] Fat Wire Table for metal5
+Using [5 x 5] Fat Wire Table for metal6
+Using [4 x 4] Fat Wire Table for metal7
+Using [4 x 4] Fat Wire Table for metal8
+Using [3 x 3] Fat Wire Table for metal9
+Using [3 x 3] Fat Wire Table for metal10
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal3]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal3]
+
+
+[Prerouter] CPU = 00:00:00, Elapsed = 00:00:00
+	Peak Memory =      110M Data =        0M
+1
+######################################################################
+# 3. CREATE POWER MESH
+######################################################################
+create_power_straps -direction vertical     -nets {VDD VSS}     -layer metal8     -width 2.0 -start_at 20.0 -pitch 26.0 -num_placement 2
+Using [6 x 6] Fat Wire Table for metal1
+Using [6 x 6] Fat Wire Table for metal2
+Using [6 x 6] Fat Wire Table for metal3
+Using [5 x 5] Fat Wire Table for metal4
+Using [5 x 5] Fat Wire Table for metal5
+Using [5 x 5] Fat Wire Table for metal6
+Using [4 x 4] Fat Wire Table for metal7
+Using [4 x 4] Fat Wire Table for metal8
+Using [3 x 3] Fat Wire Table for metal9
+Using [3 x 3] Fat Wire Table for metal10
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal3]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal3]
+
+
+[Prerouter] CPU = 00:00:00, Elapsed = 00:00:00
+	Peak Memory =      110M Data =        0M
+1
+######################################################################
+# 4. CREATE POWER RAIL AND VIA
+######################################################################
+preroute_standard_cells -nets {VDD VSS} -connect horizontal
+Using [6 x 6] Fat Wire Table for metal1
+Using [6 x 6] Fat Wire Table for metal2
+Using [6 x 6] Fat Wire Table for metal3
+Using [5 x 5] Fat Wire Table for metal4
+Using [5 x 5] Fat Wire Table for metal5
+Using [5 x 5] Fat Wire Table for metal6
+Using [4 x 4] Fat Wire Table for metal7
+Using [4 x 4] Fat Wire Table for metal8
+Using [3 x 3] Fat Wire Table for metal9
+Using [3 x 3] Fat Wire Table for metal10
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal3]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal3]
+
+Prerouting standard cells horizontally: 
+ [done] 
+
+[Prerouter] CPU = 00:00:00, Elapsed = 00:00:00
+	Peak Memory =      110M Data =        0M
+1
+######################################################################
+# 5. POWERPLAN CHECKS
+######################################################################
+echo "=================================================="
+==================================================
+echo "          PNS CHECKS                              "
+          PNS CHECKS                              
+echo "=================================================="
+==================================================
+verify_pg_nets
+Create error cell 01_floorplan.err ...
+Using [6 x 6] Fat Wire Table for metal1
+Using [6 x 6] Fat Wire Table for metal2
+Using [6 x 6] Fat Wire Table for metal3
+Using [5 x 5] Fat Wire Table for metal4
+Using [5 x 5] Fat Wire Table for metal5
+Using [5 x 5] Fat Wire Table for metal6
+Using [4 x 4] Fat Wire Table for metal7
+Using [4 x 4] Fat Wire Table for metal8
+Using [3 x 3] Fat Wire Table for metal9
+Using [3 x 3] Fat Wire Table for metal10
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal1]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal2]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal3]
+
+**** WARNING:duplicate Fat Wire Via found for layer[metal3]
+
+Checking [VSS]:
+	There are no floating shapes
+	ERROR: There are 994 floating pins
+Checking [VDD]:
+	There are no floating shapes
+	ERROR: There are 994 floating pins
+Checked 2 nets, 2 have Errors
+Update error cell ...
+1
+######################################################################
+# 6. CREATE ROUTING BLOCKAGE
+######################################################################
+set core_bbox [get_attribute [get_core_area] bbox]
+{8.3600 8.4000} {63.4600 63.0000}
+set c_llx [lindex [lindex $core_bbox 0] 0]
+8.3600
+set c_lly [lindex [lindex $core_bbox 0] 1]
+8.4000
+set c_urx [lindex [lindex $core_bbox 1] 0]
+63.4600
+set c_ury [lindex [lindex $core_bbox 1] 1]
+63.0000
+set d_llx 0.0; set d_lly 0.0
+0.0
+set d_urx [expr {$c_urx + 8.36}]; set d_ury [expr {$c_ury + 8.40}]
+71.4
+set boundaries [list     "LEFT"   [list [list $d_llx $d_lly] [list $c_llx $d_ury]]     "RIGHT"  [list [list $c_urx $d_lly] [list $d_urx $d_ury]]     "BOTTOM" [list [list $c_llx $d_lly] [list $c_urx [expr {$c_lly - 1.0}]]]     "TOP"    [list [list $c_llx [expr {$c_ury + 1.0}]] [list $c_urx $d_ury]] ]
+LEFT {{0.0 0.0} {8.3600 71.4}} RIGHT {{63.4600 0.0} {71.82 71.4}} BOTTOM {{8.3600 0.0} {63.4600 7.4}} TOP {{8.3600 64.0} {63.4600 71.4}}
+foreach {name bbox} $boundaries {
+        create_routing_blockage -bbox $bbox                                 -layers {metal1Blockage metal2Blockage metal3Blockage metal4Blockage metal5Blockage metal6Blockage metal7Blockage metal8Blockage}
+}
+######################################################################
+# 7. SAVE
+######################################################################
+save_mw_cel -as 02_powerplan
+Information: Performing CEL netlist consistency check. (MWDC-118)
+Information: CEL consistency check PASSED. (MWDC-119)
+Information: Saved design named 02_powerplan. (UIG-5)
+Warning: Undo stack cleared by command 'save_mw_cel' (HDUEDIT-104)
+1
+close_mw_lib
+1
+exit
+
+Memory usage for main task 111 Mbytes.
+Memory usage for this session 111 Mbytes.
+CPU usage for this session 1 seconds ( 0.00 hours ).
+
+Thank you...
+Exit IC Compiler!

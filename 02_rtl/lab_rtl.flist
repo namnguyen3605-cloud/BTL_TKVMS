@@ -1,0 +1,6 @@
+$WORKAREA/02_rtl/Booth_Encoder.sv
+$WORKAREA/02_rtl/Booth_Multiplier.sv
+$WORKAREA/02_rtl/CSA.sv
+$WORKAREA/02_rtl/FA.sv
+$WORKAREA/02_rtl/KSA_top_level.sv
+$WORKAREA/02_rtl/Wallace_Tree.sv

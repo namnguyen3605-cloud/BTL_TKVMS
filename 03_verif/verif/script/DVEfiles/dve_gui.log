@@ -1,0 +1,28 @@
+The file '/home/albert/BTL_TKVMS/03_verif/verif/script/verilog.dump.vpd' was opened successfully.
+es/syn/generic.sdb'
+es/syn/vcs.sdb'
+es/syn/vcs.sdb'
+Warning: [DVDB163] 
+The static design database 'libmdb.so' cannot be loaded.
+[DVDB144] 
+Attribute 'SimulatorName' is missing in the VPD file.
+If the VPD file was created from a VCD file, then this information is not available.
+Otherwise, regenerate the VPD file with a newer version of the simulator.
+Warning: [DVDB163] 
+The static design database 'libmdb.so' cannot be loaded.
+[DVDB144] 
+Attribute 'SimulatorName' is missing in the VPD file.
+If the VPD file was created from a VCD file, then this information is not available.
+Otherwise, regenerate the VPD file with a newer version of the simulator.
+Warning: [DVDB163] 
+The static design database 'libmdb.so' cannot be loaded.
+[DVDB144] 
+Attribute 'SimulatorName' is missing in the VPD file.
+If the VPD file was created from a VCD file, then this information is not available.
+Otherwise, regenerate the VPD file with a newer version of the simulator.
+Warning: [DVDB163] 
+The static design database 'libmdb.so' cannot be loaded.
+[DVDB144] 
+Attribute 'SimulatorName' is missing in the VPD file.
+If the VPD file was created from a VCD file, then this information is not available.
+Otherwise, regenerate the VPD file with a newer version of the simulator.

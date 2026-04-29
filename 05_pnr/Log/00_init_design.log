@@ -1,0 +1,477 @@
+
+Warning:  Site Information is not available ... Have you run install_site?
+
+
+                                IC Compiler (TM)
+                              IC Compiler-PC (TM)
+                              IC Compiler-XP (TM)
+                              IC Compiler-DP (TM)
+                              IC Compiler-AG (TM)
+
+               Version L-2016.03-SP1 for linux64 - Apr 11, 2016 
+
+                    Copyright (c) 1988 - 2016 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+Initializing...
+######################################################################
+# 1. LOAD ENVIRONMENT VARIABLES AND DATA
+#######################################################################
+# Directories and Library
+source ./Script/common_setup.tcl
+1
+######################################################################
+# 2. Init MILKYWAY DESIGN LIBRARY
+######################################################################
+if {[file exists $mw_design_lib]} {
+    sh rm -rf $mw_design_lib
+}
+create_mw_lib -technology $tech_file               -mw_reference_library $mw_ref_lib               $mw_design_lib
+Start to load technology file /home/hoangtrang/Desktop/icc_lab/tech/NangateOpenCellLibrary.tf.
+Warning: Layer 'metal1' is missing the attribute 'minArea'. (line 116) (TFCHK-012)
+Warning: Layer 'metal2' is missing the attribute 'minArea'. (line 175) (TFCHK-012)
+Warning: Layer 'metal3' is missing the attribute 'minArea'. (line 234) (TFCHK-012)
+Warning: Layer 'metal4' is missing the attribute 'minArea'. (line 292) (TFCHK-012)
+Warning: Layer 'metal5' is missing the attribute 'minArea'. (line 350) (TFCHK-012)
+Warning: Layer 'metal6' is missing the attribute 'minArea'. (line 408) (TFCHK-012)
+Warning: Layer 'metal7' is missing the attribute 'minArea'. (line 465) (TFCHK-012)
+Warning: Layer 'metal8' is missing the attribute 'minArea'. (line 522) (TFCHK-012)
+Warning: Layer 'metal9' is missing the attribute 'minArea'. (line 578) (TFCHK-012)
+Warning: Layer 'metal10' is missing the attribute 'minArea'. (line 634) (TFCHK-012)
+Warning: Cut layer 'via1' has a non-cross primary default ContactCode 'via1_4'. (line 652) (TFCHK-092)
+Warning: Cut layer 'via2' has a non-cross primary default ContactCode 'via2_8'. (line 742) (TFCHK-092)
+Warning: ContactCode 'via4_0' has undefined or zero enclosures. (line 868). (TFCHK-073)
+Warning: ContactCode 'via5_0' has undefined or zero enclosures. (line 886). (TFCHK-073)
+Warning: ContactCode 'via7_0' has undefined or zero enclosures. (line 922). (TFCHK-073)
+Warning: ContactCode 'via9_0' has undefined or zero enclosures. (line 958). (TFCHK-073)
+Warning: ContactCode 'Via4Array-0' has undefined or zero enclosures. (line 1376). (TFCHK-073)
+Warning: ContactCode 'Via5Array-0' has undefined or zero enclosures. (line 1395). (TFCHK-073)
+Warning: ContactCode 'Via7Array-0' has undefined or zero enclosures. (line 1433). (TFCHK-073)
+Warning: ContactCode 'Via9Array-0' has undefined or zero enclosures. (line 1471). (TFCHK-073)
+Warning: Layer '' is missing the attribute 'maxStackLevel'. (line 1480) (TFCHK-014)
+Warning: Layer '' is missing the attribute 'maxStackLevel'. (line 1489) (TFCHK-014)
+Warning: Layer '' is missing the attribute 'maxStackLevel'. (line 1498) (TFCHK-014)
+Warning: Layer '' is missing the attribute 'maxStackLevel'. (line 1507) (TFCHK-014)
+Warning: Layer '' is missing the attribute 'maxStackLevel'. (line 1516) (TFCHK-014)
+Warning: Layer '' is missing the attribute 'maxStackLevel'. (line 1525) (TFCHK-014)
+Warning: Layer '' is missing the attribute 'maxStackLevel'. (line 1534) (TFCHK-014)
+Warning: Layer '' is missing the attribute 'maxStackLevel'. (line 1543) (TFCHK-014)
+Warning: Layer 'metal1' has a pitch 0.14 that does not match the recommended wire-to-via pitch 0.17. (TFCHK-049)
+Warning: Layer 'metal2' has a pitch 0.19 that does not match the recommended wire-to-via pitch 0.175. (TFCHK-049)
+Warning: Layer 'metal3' has a pitch 0.14 that does not match the recommended wire-to-via pitch 0.175. (TFCHK-049)
+Warning: CapModel sections are missing. Capacitance models should be loaded with a TLU+ file later. (TFCHK-084)
+Technology file /home/hoangtrang/Desktop/icc_lab/tech/NangateOpenCellLibrary.tf has been loaded successfully.
+open_mw_lib $mw_design_lib
+{Booth_Multiplier_top.mw}
+######################################################################
+# 3. IMPORT NETLIST
+######################################################################
+import_designs $netlist_file                -format verilog                -top $top_module
+Loading db file '/home/hoangtrang/Desktop/icc_lab/logical_lib/NangateOpenCellLibrary_typical.db'
+Warning: Unit conflict found: Milkyway technology file capacitance unit is pF; main library capacitance unit is fF. (IFS-007)
+Warning: Unit conflict found: Milkyway technology file resistance unit is kOhm; main library resistance unit is MOhm. (IFS-007)
+Warning: Unit conflict found: Milkyway technology file power unit is mW; main library power unit is nW. (IFS-007)
+
+*****  Verilog HDL translation! *****
+
+*****    Start Pass 1 *****
+Compiling source file /home/hoangtrang/BTL_TKVMS/04_synth/report/lab_synth.netlist.v
+
+*****  Pass 1 Complete *****
+Elapsed =    0:00:00, CPU =    0:00:00
+
+*****  Verilog HDL translation! *****
+
+*****    Start Pass 2 *****
+Compiling source file /home/hoangtrang/BTL_TKVMS/04_synth/report/lab_synth.netlist.v
+
+*****  Pass 2 Complete *****
+
+*****   Verilog HDL translation completed! *****
+Elapsed =    0:00:00, CPU =    0:00:00
+Hierarchy Preservation is turned ON
+The quick-attach skip-search mode has been turned on.
+  Start axu naming escaping style change ...
+  End axu naming escaping style change, status is 1
+Checking single pin net for cell 'Booth_Multiplier.CEL' now...
+Total number of cell instances: 994
+Total number of nets: 1173
+Total number of ports: 66 (include 0 PG ports)
+Total number of hierarchical cell instances: 1
+
+The quick-attach skip-search mode has been turned off.
+INFO:  total find 0 pg nets connected with tie net.
+Elapsed =    0:00:00, CPU =    0:00:00
+Information: Read verilog completed successfully.
+1
+link
+1
+######################################################################
+# 4. UPF
+######################################################################
+reset_upf
+Loading db file '/home/hoangtrang/Tools/L-2016.03-SP1/libraries/syn/gtech.db'
+Loading db file '/home/hoangtrang/Tools/L-2016.03-SP1/libraries/syn/standard.sldb'
+Information: linking reference library : /home/hoangtrang/Desktop/icc_lab/physical_lib/NangateOpenCellLibrary. (PSYN-878)
+Information: linking reference library : /home/hoangtrang/Desktop/icc_lab/physical_lib/RF_2P_ADV64_16. (PSYN-878)
+Information: linking reference library : /home/hoangtrang/Desktop/icc_lab/physical_lib/tpz. (PSYN-878)
+
+  Linking design 'Booth_Multiplier'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  Booth_Multiplier            Booth_Multiplier.CEL
+  NangateOpenCellLibrary_typ (library) /home/hoangtrang/Desktop/icc_lab/logical_lib/NangateOpenCellLibrary_typical.db
+
+# GUI Debug: Building dc from empty. -- Time: 123ms
+Warning: reset_upf will remove all UPF constraints and those dependent on UPF data.  (MWUI-450)
+1
+load_upf $upf_file
+
+
+Loading UPF file Script/counter.upf...
+Error: could not open script file "Script/counter.upf" (CMD-015)
+Error: Errors while reading the UPF file: . Use the error_info command for more information. (UPF-044)
+
+End loading UPF file Script/counter.upf
+0
+######################################################################
+# 5. PG CONNECTION
+######################################################################
+derive_pg_connection -power_net VDD -power_pin VDD                      -ground_net VSS -ground_pin VSS
+Information: connected 994 power ports and 994 ground ports
+1
+derive_pg_connection -tie
+Information: linking reference library : /home/hoangtrang/Desktop/icc_lab/physical_lib/NangateOpenCellLibrary. (PSYN-878)
+Information: linking reference library : /home/hoangtrang/Desktop/icc_lab/physical_lib/RF_2P_ADV64_16. (PSYN-878)
+Information: linking reference library : /home/hoangtrang/Desktop/icc_lab/physical_lib/tpz. (PSYN-878)
+
+  Linking design 'Booth_Multiplier'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  Booth_Multiplier            Booth_Multiplier.CEL
+  NangateOpenCellLibrary_typ (library) /home/hoangtrang/Desktop/icc_lab/logical_lib/NangateOpenCellLibrary_typical.db
+
+# GUI Debug: Building dc for netlist invalid. -- Time: 56ms
+
+Total 0 tie-high pin(s) are reconnected in Milkyway database.
+Total 0 tie-low pin(s) are reconnected in Milkyway database.
+1
+set_voltage 1.1 -object_list VDD
+Warning: Can't find supply nets or internal power pins matching 'VDD' in design 'Booth_Multiplier'. (UID-95)
+Error: Cannot set_voltage on an empty list of supply net(s). (UPF-087)
+0
+set_voltage 0.0 -object_list VSS
+Warning: Can't find supply nets or internal power pins matching 'VSS' in design 'Booth_Multiplier'. (UID-95)
+Error: Cannot set_voltage on an empty list of supply net(s). (UPF-087)
+0
+######################################################################
+# 6. LOAD SDC
+######################################################################
+read_sdc $sdc_file
+ Info: hierarchy_separator was changed to /
+
+Reading SDC version 2.0...
+Error: could not open script file "./../04_synth/report/report.sdc" (CMD-015)
+Error: Errors reading SDC file:
+	.
+	Use error_info for more info. (SDC-5)
+ Info: hierarchy_separator was changed to /
+0
+######################################################################
+# 7. SANITY CHECK
+######################################################################
+check_timing
+Information: Updating graph... (UID-83)
+Information: Updating design information... (UID-85)
+
+Information: Checking generated_clocks...
+
+Information: Checking loops...
+
+Information: Checking no_input_delay...
+
+Information: Checking unconstrained_endpoints...
+
+Warning: The following end-points are not constrained for maximum delay.
+
+End point
+---------------
+M_tmp_reg[0]/D
+M_tmp_reg[1]/D
+M_tmp_reg[2]/D
+M_tmp_reg[3]/D
+M_tmp_reg[4]/D
+M_tmp_reg[5]/D
+M_tmp_reg[6]/D
+M_tmp_reg[7]/D
+M_tmp_reg[8]/D
+M_tmp_reg[9]/D
+M_tmp_reg[10]/D
+M_tmp_reg[11]/D
+M_tmp_reg[12]/D
+M_tmp_reg[13]/D
+M_tmp_reg[14]/D
+M_tmp_reg[15]/D
+PP1_tmp_reg[0]/D
+PP1_tmp_reg[1]/D
+PP1_tmp_reg[2]/D
+PP1_tmp_reg[3]/D
+PP1_tmp_reg[4]/D
+PP1_tmp_reg[5]/D
+PP1_tmp_reg[6]/D
+PP1_tmp_reg[7]/D
+PP1_tmp_reg[8]/D
+PP1_tmp_reg[9]/D
+PP1_tmp_reg[10]/D
+PP1_tmp_reg[11]/D
+PP1_tmp_reg[12]/D
+PP1_tmp_reg[13]/D
+PP1_tmp_reg[14]/D
+PP1_tmp_reg[15]/D
+PP1_tmp_reg[16]/D
+PP1_tmp_reg[23]/D
+PP2_tmp_reg[2]/D
+PP2_tmp_reg[3]/D
+PP2_tmp_reg[4]/D
+PP2_tmp_reg[5]/D
+PP2_tmp_reg[6]/D
+PP2_tmp_reg[7]/D
+PP2_tmp_reg[8]/D
+PP2_tmp_reg[9]/D
+PP2_tmp_reg[10]/D
+PP2_tmp_reg[11]/D
+PP2_tmp_reg[12]/D
+PP2_tmp_reg[13]/D
+PP2_tmp_reg[14]/D
+PP2_tmp_reg[15]/D
+PP2_tmp_reg[16]/D
+PP2_tmp_reg[17]/D
+PP2_tmp_reg[18]/D
+PP2_tmp_reg[23]/D
+PP3_tmp_reg[4]/D
+PP3_tmp_reg[5]/D
+PP3_tmp_reg[6]/D
+PP3_tmp_reg[7]/D
+PP3_tmp_reg[8]/D
+PP3_tmp_reg[9]/D
+PP3_tmp_reg[10]/D
+PP3_tmp_reg[11]/D
+PP3_tmp_reg[12]/D
+PP3_tmp_reg[13]/D
+PP3_tmp_reg[14]/D
+PP3_tmp_reg[15]/D
+PP3_tmp_reg[16]/D
+PP3_tmp_reg[17]/D
+PP3_tmp_reg[18]/D
+PP3_tmp_reg[19]/D
+PP3_tmp_reg[20]/D
+PP3_tmp_reg[28]/D
+PP4_tmp_reg[6]/D
+PP4_tmp_reg[7]/D
+PP4_tmp_reg[8]/D
+PP4_tmp_reg[9]/D
+PP4_tmp_reg[10]/D
+PP4_tmp_reg[11]/D
+PP4_tmp_reg[12]/D
+PP4_tmp_reg[13]/D
+PP4_tmp_reg[14]/D
+PP4_tmp_reg[15]/D
+PP4_tmp_reg[16]/D
+PP4_tmp_reg[17]/D
+PP4_tmp_reg[18]/D
+PP4_tmp_reg[19]/D
+PP4_tmp_reg[20]/D
+PP4_tmp_reg[21]/D
+PP4_tmp_reg[22]/D
+PP4_tmp_reg[30]/D
+PP5_tmp_reg[8]/D
+PP5_tmp_reg[9]/D
+PP5_tmp_reg[10]/D
+PP5_tmp_reg[11]/D
+PP5_tmp_reg[12]/D
+PP5_tmp_reg[13]/D
+PP5_tmp_reg[14]/D
+PP5_tmp_reg[15]/D
+PP5_tmp_reg[16]/D
+PP5_tmp_reg[17]/D
+PP5_tmp_reg[18]/D
+PP5_tmp_reg[19]/D
+PP5_tmp_reg[20]/D
+PP5_tmp_reg[21]/D
+PP5_tmp_reg[22]/D
+PP5_tmp_reg[23]/D
+PP5_tmp_reg[24]/D
+PP5_tmp_reg[31]/D
+PP6_tmp_reg[10]/D
+PP6_tmp_reg[11]/D
+PP6_tmp_reg[12]/D
+PP6_tmp_reg[13]/D
+PP6_tmp_reg[14]/D
+PP6_tmp_reg[15]/D
+PP6_tmp_reg[16]/D
+PP6_tmp_reg[17]/D
+PP6_tmp_reg[18]/D
+PP6_tmp_reg[19]/D
+PP6_tmp_reg[20]/D
+PP6_tmp_reg[21]/D
+PP6_tmp_reg[22]/D
+PP6_tmp_reg[23]/D
+PP6_tmp_reg[24]/D
+PP6_tmp_reg[25]/D
+PP6_tmp_reg[26]/D
+PP6_tmp_reg[31]/D
+PP7_tmp_reg[12]/D
+PP7_tmp_reg[13]/D
+PP7_tmp_reg[14]/D
+PP7_tmp_reg[15]/D
+PP7_tmp_reg[16]/D
+PP7_tmp_reg[17]/D
+PP7_tmp_reg[18]/D
+PP7_tmp_reg[19]/D
+PP7_tmp_reg[20]/D
+PP7_tmp_reg[21]/D
+PP7_tmp_reg[22]/D
+PP7_tmp_reg[23]/D
+PP7_tmp_reg[24]/D
+PP7_tmp_reg[25]/D
+PP7_tmp_reg[26]/D
+PP7_tmp_reg[27]/D
+PP7_tmp_reg[28]/D
+PP7_tmp_reg[31]/D
+PP8_tmp_reg[14]/D
+PP8_tmp_reg[15]/D
+PP8_tmp_reg[16]/D
+PP8_tmp_reg[17]/D
+PP8_tmp_reg[18]/D
+PP8_tmp_reg[19]/D
+PP8_tmp_reg[20]/D
+PP8_tmp_reg[21]/D
+PP8_tmp_reg[22]/D
+PP8_tmp_reg[23]/D
+PP8_tmp_reg[24]/D
+PP8_tmp_reg[25]/D
+PP8_tmp_reg[26]/D
+PP8_tmp_reg[27]/D
+PP8_tmp_reg[28]/D
+PP8_tmp_reg[29]/D
+PP8_tmp_reg[30]/D
+PP8_tmp_reg[31]/D
+Q_tmp_reg[0]/D
+Q_tmp_reg[1]/D
+Q_tmp_reg[2]/D
+Q_tmp_reg[3]/D
+Q_tmp_reg[4]/D
+Q_tmp_reg[5]/D
+Q_tmp_reg[6]/D
+Q_tmp_reg[7]/D
+Q_tmp_reg[8]/D
+Q_tmp_reg[9]/D
+Q_tmp_reg[10]/D
+Q_tmp_reg[11]/D
+Q_tmp_reg[12]/D
+Q_tmp_reg[13]/D
+Q_tmp_reg[14]/D
+Q_tmp_reg[15]/D
+product[0]
+product[1]
+product[2]
+product[3]
+product[4]
+product[5]
+product[6]
+product[7]
+product[8]
+product[9]
+product[10]
+product[11]
+product[12]
+product[13]
+product[14]
+product[15]
+product[16]
+product[17]
+product[18]
+product[19]
+product[20]
+product[21]
+product[22]
+product[23]
+product[24]
+product[25]
+product[26]
+product[27]
+product[28]
+product[29]
+product[30]
+product[31]
+
+Information: Checking pulse_clock_cell_type...
+
+Information: Checking no_driving_cell...
+
+Information: Checking partial_input_delay...
+1
+check_mv_design
+--------------------------------------------------------------------------------
+       Clock Gating Style Checks
+--------------------------------------------------------------------------------
+No clock gating style defined yet.
+
+--------------------------------------------------------------------------------
+                         Target Library Subset Checks
+--------------------------------------------------------------------------------
+No Errors/Warnings Found.
+
+--------------------------------------------------------------------------------
+                             Power Domain Checks
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+                        Cell Operating Condition Checks
+--------------------------------------------------------------------------------
+No Errors/Warnings Found.
+
+--------------------------------------------------------------------------------
+           Power Domain and Operating Condition Consistency Checks
+--------------------------------------------------------------------------------
+No Errors/Warnings Found.
+--------------------------------------------------------------------------------
+       Power/Ground Pin Connection Checks
+--------------------------------------------------------------------------------
+
+Power/Ground Connection Summary:
+
+P/G net name                P/G pin count
+--------------------------------------------------------------------
+Other power nets:                 994
+Unconnected power pins:           0
+
+Other ground nets:                994
+Unconnected ground pins:          0
+--------------------------------------------------------------------
+Warning: Auto derivation of P/G nets for 1988 P/G pins failed. (MV-598)
+
+--------------------------------------------------------------------------------
+       Supply Operating Voltage Checks
+--------------------------------------------------------------------------------
+No Errors/Warnings Found.
+
+Please review report above for warnings and errors.
+1
+save_mw_cel -as 00_init_design
+Information: Performing CEL netlist consistency check. (MWDC-118)
+Information: CEL consistency check PASSED. (MWDC-119)
+Information: Saved design named 00_init_design. (UIG-5)
+1
+close_mw_lib
+1
+exit
+
+Memory usage for main task 130 Mbytes.
+Memory usage for this session 130 Mbytes.
+CPU usage for this session 1 seconds ( 0.00 hours ).
+
+Thank you...
+Exit IC Compiler!

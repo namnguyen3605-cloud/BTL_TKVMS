@@ -1,0 +1,4 @@
+Information: Visibility is turned ON for cells and cell contents because the task is set to Block Implementation (GUI-026)
+Preparing data for query................... 
+Warning: No valid link library found; check the link_library variable. (IFS-008)
+Information: Opened "05_route.CEL;1" from "/home/hoangtrang/BTL_TKVMS/05_pnr/Booth_Multiplier_top.mw" library. (MWUI-068)

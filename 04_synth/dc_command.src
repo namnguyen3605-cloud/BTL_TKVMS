@@ -1,0 +1,60 @@
+#!bin/bash
+
+#==================== SET DIRECTORY ====================
+set search_path ". ./../lib"
+set target_library "NangateOpenCellLibrary_typical.db"
+set link_library "* $target_library"
+
+#==================== SET SVF ==========================
+# Giúp hỗ trợ check Formality sau này
+set_svf ./../report/Booth_Multiplier.svf
+
+#==================== ANALYSE DESIGN ===================
+analyze -format sverilog "./../../02_rtl/FA.sv"
+analyze -format sverilog "./../../02_rtl/CSA.sv"
+analyze -format sverilog "./../../02_rtl/Booth_Encoder.sv"
+analyze -format sverilog "./../../02_rtl/Wallace_Tree.sv"
+analyze -format sverilog "./../../02_rtl/KSA_top_level.sv"
+analyze -format sverilog "./../../02_rtl/Booth_Multiplier.sv"
+
+# Xây dựng cấu trúc thiết kế cho module top-level
+elaborate Booth_Multiplier
+current_design Booth_Multiplier
+
+# Kiểm tra các kết nối thư viện
+link
+check_design
+
+#==================== CONSTRAINT FOR DESIGN ============
+# Tạo xung clock (Ví dụ chu kỳ 10ns - Tần số 100MHz)
+# Bạn có thể điều chỉnh con số 10 tùy theo yêu cầu dự án
+create_clock -name clk -period 10 [get_ports clk]
+
+set_input_delay -max 2 -clock clk [all_inputs]
+set_input_delay -min 0.5 -clock clk [all_inputs]
+set_output_delay -max 2 -clock clk [all_outputs]
+set_output_delay -min 0.5 -clock clk [all_outputs]
+
+#==================== SYNTHESIZE =======================
+# Lệnh tổng hợp mạch mức cao
+compile_ultra
+
+#================== REPORT PERFORMANCE =================
+report_area > ./../report/report.area
+report_timing > ./../report/report.timing
+report_constraint > ./../report/report.constraint
+report_qor > ./../report/report.qor
+
+#==================== WRITE OUTPUT =====================
+# Xuất định dạng ddc của Synopsys
+write -f ddc -o ./../report/report.ddc
+
+# Xuất Netlist Verilog sau tổng hợp
+write -format verilog -hierarchy -output ./../report/lab_synth.netlist.v
+
+# Xuất file Delay (SDF) cho mô phỏng Post-Synthesis
+write_sdf ./../report/report.sdf
+
+# Tắt SVF và thoát
+set_svf -off
+quit

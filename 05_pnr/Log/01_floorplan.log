@@ -1,0 +1,141 @@
+
+Warning:  Site Information is not available ... Have you run install_site?
+
+
+                                IC Compiler (TM)
+                              IC Compiler-PC (TM)
+                              IC Compiler-XP (TM)
+                              IC Compiler-DP (TM)
+                              IC Compiler-AG (TM)
+
+               Version L-2016.03-SP1 for linux64 - Apr 11, 2016 
+
+                    Copyright (c) 1988 - 2016 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+Initializing...
+#####################################################################
+# 1. LOAD ENVIRONMENT VARIABLES & DATA FROM INIT STEP
+######################################################################
+# Directories and Library
+source ./Script/common_setup.tcl
+1
+# Open database
+open_mw_lib $mw_design_lib
+{Booth_Multiplier_top.mw}
+open_mw_cel 00_init_design
+Warning: Unit conflict found: Milkyway technology file capacitance unit is pF; main library capacitance unit is fF. (IFS-007)
+Warning: Unit conflict found: Milkyway technology file resistance unit is kOhm; main library resistance unit is MOhm. (IFS-007)
+Warning: Unit conflict found: Milkyway technology file power unit is mW; main library power unit is nW. (IFS-007)
+Information: Opened "00_init_design.CEL;1" from "/home/hoangtrang/BTL_TKVMS/05_pnr/Booth_Multiplier_top.mw" library. (MWUI-068)
+{00_init_design}
+#####################################################################
+# 2. REMOVE EXISTED FLOORPLAN
+######################################################################
+remove_placement_blockage *
+0
+remove_routing_blockage *
+Warning: no patterns specified for remove routing blockage (MWUI-203)
+0
+######################################################################
+# 3. CREATE CORE AREA
+######################################################################
+create_floorplan -core_utilization 0.7 -core_aspect_ratio 1.0                      -left_io2core 8.36      -bottom_io2core 8.40                      -right_io2core 8.36     -top_io2core 8.40
+0 pads are constrained in TDF table
+There are 0 IO pads 0 corner pads in total
+Start to create wire tracks ...
+Number of terminals created: 66.
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+Name             Original Ports
+00_init_design               66
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+Completed pin assignment.
+Elapsed =    0:00:00, CPU =    0:00:00
+Planner Summary:
+This floorplan is created by using tile name (unit).
+	Row Direction = HORIZONTAL
+	Control Parameter =  Aspect Ratio
+	Core Utilization = 0.709
+	Number Of Rows = 39
+	Core Width = 55.1
+	Core Height = 54.6
+	Aspect Ratio = 0.991
+	Double Back ON
+	Flip First Row = NO
+	Start From First Row = NO
+Planner run through successfully.
+1
+#####################################################################
+# 4. CREATE PORT
+######################################################################
+set signal_width 0.14
+0.14
+set_pin_physical_constraints -side 4 -layers "metal4" -width $signal_width -depth $signal_width [get_ports *]
+1
+set my_clk_port "clk" 
+clk
+if {[sizeof_collection [get_ports -quiet $my_clk_port]] > 0} {
+    set_pin_physical_constraints -side 4 -pin_name $my_clk_port                                  -layers "metal4"                                  -width 0.28 -depth 0.28                                  -pin_spacing 2 
+} else {
+echo "WARNING: Port $my_clk_port not found, skipping specific clk constraints."
+}
+1
+place_fp_pins -block_level
+Warning: Cell instance PP2_tmp_reg[9] is not completely placed inside top block 00_init_design (FPHSM-1800)
+Warning: Current cell: cell placement is incomplete and will be ignored (FPHSM-1829)
+Warning: Violating pin spacing constraints to place pin clk on physical constraint specified edge ... (FPHSM-1802)
+Number of terminals created: 66.
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+Name             Original Ports
+00_init_design               66
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+Completed pin assignment.
+Elapsed =    0:00:00, CPU =    0:00:00
+1
+#####################################################################
+# 5. CREATE BLOCKAGE FOR BOUNDARY REGION
+######################################################################
+set core_bbox [get_attribute [get_core_area] bbox]
+{8.3600 8.4000} {63.4600 63.0000}
+set c_llx [lindex [lindex $core_bbox 0] 0]
+8.3600
+set c_lly [lindex [lindex $core_bbox 0] 1]
+8.4000
+set c_urx [lindex [lindex $core_bbox 1] 0]
+63.4600
+set c_ury [lindex [lindex $core_bbox 1] 1]
+63.0000
+set d_llx 0.0
+0.0
+set d_lly 0.0
+0.0
+set d_urx [expr {$c_urx + 8.36}]
+71.82
+set d_ury [expr {$c_ury + 8.40}]
+71.4
+set boundaries [list     "LEFT"   [list [list $d_llx $d_lly] [list $c_llx $d_ury]]     "RIGHT"  [list [list $c_urx $d_lly] [list $d_urx $d_ury]]     "BOTTOM" [list [list $c_llx $d_lly] [list $c_urx $c_lly]]     "TOP"    [list [list $c_llx $c_ury] [list $c_urx $d_ury]] ]
+LEFT {{0.0 0.0} {8.3600 71.4}} RIGHT {{63.4600 0.0} {71.82 71.4}} BOTTOM {{8.3600 0.0} {63.4600 8.4000}} TOP {{8.3600 63.0000} {63.4600 71.4}}
+foreach {name bbox} $boundaries {
+    create_placement_blockage -bbox $bbox -type hard -name "PB_BOUNDARY_${name}"
+}
+######################################################################
+# 6. SAVE STEP
+######################################################################
+save_mw_cel -as 01_floorplan
+Information: Performing CEL netlist consistency check. (MWDC-118)
+Information: CEL consistency check PASSED. (MWDC-119)
+Information: Saved design named 01_floorplan. (UIG-5)
+Warning: Undo stack cleared by command 'save_mw_cel' (HDUEDIT-104)
+1
+close_mw_lib
+1
+exit
+
+Memory usage for main task 111 Mbytes.
+Memory usage for this session 111 Mbytes.
+CPU usage for this session 1 seconds ( 0.00 hours ).
+
+Thank you...
+Exit IC Compiler!
